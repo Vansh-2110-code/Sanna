@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Manager — Sanna CMS</title>
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-brand">
+      <img src="../sanna_logo_new_trans.png" alt="Sanna Logo">
+      <div class="sidebar-brand-text">Sanna CMS<span>Admin Panel</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <a href="index.html" class="sidebar-nav-item"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+      <a href="../index.html" class="sidebar-nav-item" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Live Site</a>
+      <div class="nav-section-label">Content</div>
+      <a href="seo.html" class="sidebar-nav-item active"><i class="fa-solid fa-magnifying-glass-chart"></i> SEO Manager</a>
+      <a href="blogs.html" class="sidebar-nav-item"><i class="fa-solid fa-newspaper"></i> Blog Posts</a>
+      <a href="testimonials.html" class="sidebar-nav-item"><i class="fa-solid fa-comment-dots"></i> Testimonials</a>
+      <a href="case-studies.html" class="sidebar-nav-item"><i class="fa-solid fa-briefcase"></i> Case Studies</a>
+      <a href="portfolio.html" class="sidebar-nav-item"><i class="fa-solid fa-layer-group"></i> Portfolio</a>
+      <a href="pricing.html" class="sidebar-nav-item"><i class="fa-solid fa-tags"></i> Pricing</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="sidebar-logout" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="admin-main">
+    <header class="admin-header">
+      <span class="admin-header-title">SEO Manager</span>
+      <div class="admin-header-actions">
+        <a href="../index.html" class="view-site-link" target="_blank"><i class="fa-solid fa-eye"></i> View Site</a>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div class="section-hdr">
+        <div class="section-hdr-text">
+          <h1>SEO Manager</h1>
+          <p>Edit meta title and description for each page. Changes apply dynamically on page load.</p>
+        </div>
+      </div>
+
+      <!-- Page Tabs -->
+      <div class="page-tabs" id="page-tabs"></div>
+
+      <!-- Editor Card -->
+      <div class="seo-editor-card">
+        <div class="form-grid single">
+          <div class="field">
+            <label for="seo-title">Meta Title</label>
+            <input type="text" id="seo-title" placeholder="Enter page title (50–60 characters recommended)" maxlength="120">
+            <div class="char-count" id="title-count">0 / 60</div>
+          </div>
+          <div class="field">
+            <label for="seo-desc">Meta Description</label>
+            <textarea id="seo-desc" rows="3" placeholder="Enter meta description (120–160 characters recommended)" maxlength="300"></textarea>
+            <div class="char-count" id="desc-count">0 / 160</div>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:16px; margin-top:20px;">
+          <button class="btn btn-primary" id="seo-save-btn"><i class="fa-solid fa-floppy-disk"></i> Save Changes</button>
+          <span class="seo-save-msg" id="seo-save-msg"><i class="fa-solid fa-circle-check"></i> Saved successfully!</span>
+        </div>
+
+        <!-- Live Preview -->
+        <div style="margin-top: 28px;">
+          <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--admin-text-dim); margin-bottom:10px;">Google Search Preview</div>
+          <div class="seo-preview-box">
+            <div class="seo-preview-url" id="preview-url">https://sannainnovations.com/index.html</div>
+            <div class="seo-preview-title" id="preview-title">Page Title Will Appear Here</div>
+            <div class="seo-preview-desc" id="preview-desc">Meta description will appear here. Write a compelling summary of the page content to improve click-through rates from search results.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- All pages table -->
+      <div class="table-container" style="margin-top: 28px;">
+        <div class="table-header">
+          <span class="table-title">All Pages Overview</span>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Page</th>
+              <th>Title</th>
+              <th>Description</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="seo-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="../js/cms-data.js"></script>
+<script>
+  // Auth guard
+  if (!SannaCMS.auth.isLoggedIn()) window.location.href = 'index.html';
+
+  document.getElementById('logout-btn').addEventListener('click', () => {
+    SannaCMS.auth.logout(); window.location.href = 'index.html';
+  });
+
+  const PAGES = [
+    { key: 'index.html', label: 'Home' },
+    { key: 'solutions.html', label: 'Solutions' },
+    { key: 'astra.html', label: 'Astra Suite' },
+    { key: 'hipapa.html', label: 'Hi Papa' },
+    { key: 'digital.html', label: 'Digital' },
+    { key: 'lab.html', label: 'Innovation Lab' },
+    { key: 'services.html', label: 'Services' },
+    { key: 'industries.html', label: 'Industries' },
+    { key: 'blog.html', label: 'Blog' },
+    { key: 'case-studies.html', label: 'Case Studies' },
+    { key: 'portfolio.html', label: 'Portfolio' },
+  ];
+
+  let currentPage = PAGES[0].key;
+
+  // Build tabs
+  const tabsEl = document.getElementById('page-tabs');
+  PAGES.forEach(p => {
+    const btn = document.createElement('button');
+    btn.className = 'page-tab' + (p.key === currentPage ? ' active' : '');
+    btn.textContent = p.label;
+    btn.addEventListener('click', () => selectPage(p.key));
+    tabsEl.appendChild(btn);
+  });
+
+  function selectPage(key) {
+    currentPage = key;
+    // Update tabs
+    tabsEl.querySelectorAll('.page-tab').forEach((btn, i) => {
+      btn.classList.toggle('active', PAGES[i].key === key);
+    });
+    // Load data
+    const data = SannaCMS.seo.getPage(key);
+    document.getElementById('seo-title').value = data.title || '';
+    document.getElementById('seo-desc').value = data.description || '';
+    document.getElementById('preview-url').textContent = 'https://sannainnovations.com/' + key;
+    updateCounts();
+    updatePreview();
+    // Hide save msg
+    document.getElementById('seo-save-msg').classList.remove('show');
+  }
+
+  function updateCounts() {
+    const title = document.getElementById('seo-title').value;
+    const desc = document.getElementById('seo-desc').value;
+    const tc = document.getElementById('title-count');
+    const dc = document.getElementById('desc-count');
+    tc.textContent = `${title.length} / 60`;
+    tc.className = 'char-count' + (title.length > 70 ? ' over' : title.length > 55 ? ' warn' : '');
+    dc.textContent = `${desc.length} / 160`;
+    dc.className = 'char-count' + (desc.length > 180 ? ' over' : desc.length > 155 ? ' warn' : '');
+  }
+
+  function updatePreview() {
+    const title = document.getElementById('seo-title').value || 'Page Title';
+    const desc = document.getElementById('seo-desc').value || 'Meta description...';
+    document.getElementById('preview-title').textContent = title;
+    document.getElementById('preview-desc').textContent = desc;
+  }
+
+  document.getElementById('seo-title').addEventListener('input', () => { updateCounts(); updatePreview(); });
+  document.getElementById('seo-desc').addEventListener('input', () => { updateCounts(); updatePreview(); });
+
+  document.getElementById('seo-save-btn').addEventListener('click', () => {
+    const title = document.getElementById('seo-title').value.trim();
+    const desc = document.getElementById('seo-desc').value.trim();
+    SannaCMS.seo.setPage(currentPage, title, desc);
+    const msg = document.getElementById('seo-save-msg');
+    msg.classList.add('show');
+    setTimeout(() => msg.classList.remove('show'), 3000);
+    renderTable();
+    showToast('SEO meta saved for ' + currentPage, 'success');
+  });
+
+  function renderTable() {
+    const tbody = document.getElementById('seo-table-body');
+    const allSeo = SannaCMS.seo.getAll();
+    tbody.innerHTML = PAGES.map(p => {
+      const d = allSeo[p.key] || {};
+      const hasTitle = !!(d.title);
+      const hasDesc = !!(d.description);
+      const ok = hasTitle && hasDesc;
+      return `<tr>
+        <td><strong>${p.label}</strong><br><span style="font-size:0.75rem;color:var(--admin-text-dim)">${p.key}</span></td>
+        <td style="max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.title || '<span style="color:var(--admin-text-dim)">Not set</span>'}</td>
+        <td style="max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:0.82rem;color:var(--admin-text-muted);">${d.description || '<span style="color:var(--admin-text-dim)">Not set</span>'}</td>
+        <td>${ok ? '<span class="badge badge-success"><i class="fa-solid fa-circle-check"></i> Complete</span>' : '<span class="badge badge-draft">Incomplete</span>'}</td>
+        <td><button class="action-btn" title="Edit" onclick="selectPage('${p.key}'); window.scrollTo(0,0);"><i class="fa-solid fa-pen"></i></button></td>
+      </tr>`;
+    }).join('');
+  }
+
+  // Toast helper
+  function showToast(msg, type = 'success') {
+    const icons = { success: 'fa-circle-check', error: 'fa-circle-xmark', info: 'fa-circle-info' };
+    const t = document.createElement('div');
+    t.className = `toast ${type}`;
+    t.innerHTML = `<i class="fa-solid ${icons[type]}"></i><span class="toast-text">${msg}</span>`;
+    document.getElementById('toast-container').appendChild(t);
+    setTimeout(() => { t.style.animation = 'toastOut 0.3s ease forwards'; setTimeout(() => t.remove(), 300); }, 3500);
+  }
+
+  // Init
+  selectPage(PAGES[0].key);
+  renderTable();
+</script>
+</body>
+</html>

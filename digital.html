@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Growth — Marketing, SEO &amp; Creative | Sanna Innovations</title>
+  <meta name="description" content="Sanna Innovations Digital Growth — branding, performance marketing, SEO, social media, and creative design that drive measurable results." />
+  <link rel="canonical" href="https://sannainnovations.com/digital.html" />
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Digital Growth — Marketing, SEO &amp; Creative | Sanna Innovations">
+  <meta property="og:description" content="Performance marketing, branding, SEO, social media growth, and creative design by Sanna Innovations.">
+  <meta property="og:url" content="https://sannainnovations.com/digital.html">
+  <meta property="og:image" content="https://sannainnovations.com/sanna_logo_new_trans.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Digital Growth — Marketing &amp; SEO | Sanna Innovations">
+  <meta name="twitter:description" content="Data-driven performance marketing and digital growth services for global enterprises.">
+  <meta name="twitter:image" content="https://sannainnovations.com/sanna_logo_new_trans.png">
+
+  <!-- JSON-LD Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": "https://sannainnovations.com/digital.html#service",
+        "name": "Digital Growth & Performance Marketing",
+        "provider": {
+          "@type": "Organization",
+          "name": "Sanna Innovations",
+          "url": "https://sannainnovations.com"
+        },
+        "description": "Branding, performance marketing, search engine optimization (SEO), social media growth, and digital content creation.",
+        "serviceType": "Digital Marketing",
+        "areaServed": "Global"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://sannainnovations.com/digital.html#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sannainnovations.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Digital Growth", "item": "https://sannainnovations.com/digital.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/global.css" />
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* --- Scroll Animations --- */
+    .animate-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-in.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .animate-left {
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-left.in-view {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .animate-right {
+      opacity: 0;
+      transform: translateX(30px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-right.in-view {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .animate-scale {
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-scale.in-view {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .d1 { transition-delay: 0.1s !important; }
+    .d2 { transition-delay: 0.2s !important; }
+    .d3 { transition-delay: 0.3s !important; }
+    .d4 { transition-delay: 0.4s !important; }
+    .d5 { transition-delay: 0.5s !important; }
+    .d6 { transition-delay: 0.6s !important; }
+
+    /* Showcase banner */
+    .showcase-banner {
+      position: relative;
+      overflow: hidden;
+      height: 320px;
+      background: var(--color-white);
+      display: flex; align-items: center; justify-content: center;
+      border-bottom: 1px solid var(--color-border-light);
+    }
+    .showcase-banner::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(var(--color-primary-dark-rgb), 0.12) 0%, rgba(255, 255, 255, 0.8) 40%, rgba(var(--color-accent-rgb), 0.08) 100%);
+    }
+    /* Sweeping crimson arc animation */
+    .banner-arc {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      border: 3px solid rgba(var(--color-primary-dark-rgb), 0.2);
+      border-left-color: transparent;
+      border-bottom-color: transparent;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: arcSpin 8s linear infinite;
+    }
+    .banner-arc-2 {
+      width: 800px; height: 800px;
+      border-color: rgba(228, 37, 37, 0.15) transparent transparent;
+      animation: arcSpin 12s linear infinite reverse;
+    }
+    .banner-arc-3 {
+      width: 400px; height: 400px;
+      border-color: rgba(var(--color-primary-dark-rgb), 0.3) transparent transparent;
+      animation: arcSpin 6s linear infinite;
+    }
+    @keyframes arcSpin { from{transform:translate(-50%,-50%) rotate(0)} to{transform:translate(-50%,-50%) rotate(360deg)} }
+    
+    .banner-center {
+      position: relative; z-index: 2; text-align: center;
+    }
+    .banner-at {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #b8860b, var(--color-primary-dark) 50%, var(--color-dark-bg));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; color: #fff;
+      margin: 0 auto 1rem;
+      box-shadow: 0 0 30px rgba(var(--color-primary-dark-rgb), 0.3);
+      font-family: var(--font-heading);
+      font-weight: 800;
+      animation: pulseGlow 2s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(var(--color-primary-dark-rgb), 0.3); }
+      50% { transform: scale(1.05); box-shadow: 0 0 35px rgba(var(--color-primary-dark-rgb), 0.5); }
+    }
+
+    /* Service cards */
+    .dg-card {
+      background: var(--glass-bg-light);
+      border: 1px solid var(--glass-border-light);
+      border-radius: var(--border-radius-lg);
+      overflow: hidden;
+      transition: var(--transition-smooth);
+      position: relative;
+      box-shadow: var(--glass-shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .dg-card-top {
+      height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .dg-card-top-icon { font-size: 4rem; position: relative; z-index: 1; }
+    .dg-card-top::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--card-bg, linear-gradient(135deg, rgba(var(--color-primary-dark-rgb), 0.08), rgba(255, 255, 255, 0.5)));
+      transition: opacity 0.35s ease;
+    }
+    .dg-card:hover .dg-card-top::after { opacity: 0.6; }
+    .dg-card:hover {
+      background: var(--color-white);
+      border-color: var(--color-accent);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(var(--color-primary-dark-rgb), 0.15);
+    }
+    .dg-card-body { padding: 30px; flex-grow: 1; display: flex; flex-direction: column; }
+    .dg-card-title { font-family: var(--font-heading); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; color: var(--color-charcoal); }
+    .dg-card-desc  { font-size: 0.95rem; color: var(--color-gray); line-height: 1.65; margin-bottom: 20px; flex-grow: 1; }
+    .dg-card-metrics {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      padding-top: 15px;
+      border-top: 1px solid var(--color-border-light);
+      margin-top: auto;
+    }
+    
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--glass-bg-light);
+      border: 1px solid var(--glass-border-light);
+      color: var(--color-charcoal);
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+    .tag-gold   { border-color: var(--color-primary-dark); color: var(--color-primary-dark); }
+    .tag-crimson{ border-color: var(--color-accent); color: var(--color-accent); }
+    .tag-blue   { border-color: var(--color-primary-dark); color: var(--color-primary-dark); }
+    .tag-silver { border-color: var(--color-gray); color: var(--color-gray); }
+
+    .metric-chip {
+      background: rgba(var(--color-primary-dark-rgb), 0.06);
+      border: 1px solid var(--color-border-light);
+      border-radius: 50px;
+      padding: 4px 12px;
+      font-size: 0.72rem; font-weight: 700; color: var(--color-primary-dark);
+    }
+    .metric-chip.crimson { background:rgba(228, 37, 37, 0.08); border-color:rgba(228,37,37,0.2); color:var(--color-accent); }
+    .metric-chip.blue    { background:rgba(var(--color-primary-dark-rgb), 0.06); border-color:var(--color-border-light); color:var(--color-primary-dark); }
+
+    .results-strip {
+      background: linear-gradient(135deg, rgba(var(--color-primary-dark-rgb), 0.06), rgba(var(--color-accent-rgb), 0.04));
+      border-top: 1px solid var(--color-border-light);
+      border-bottom: 1px solid var(--color-border-light);
+    }
+    .results-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 50px 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      text-align: center;
+    }
+    
+    .stat-value {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      color: var(--color-primary-dark);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--color-gray);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+    }
+
+    @media(max-width:900px){
+      .results-inner { grid-template-columns:repeat(2,1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media(max-width:480px){ .results-inner { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+  <!-- 1. PRE-LOADER -->
+  <div id="preloader">
+    <canvas id="preloader-canvas"></canvas>
+    <div id="preloader-text">Sanna <span>Innovations</span></div>
+  </div>
+
+  <!-- 2. GLOBAL STICKY STICKY NAVIGATION -->
+      <header class="header-nav">
+    <div class="logo-container">
+      <a href="/">
+        <img src="sanna_logo_new_trans.png" alt="Sanna Innovations Logo" class="logo-img">
+      </a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle Menu" id="hamburger-menu">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <ul class="nav-menu">
+      <li><a href="/" class="nav-link">Home</a></li>
+      <li><a href="solutions" class="nav-link">Solutions</a></li>
+      <li><a href="astra" class="nav-link">Astra Suite</a></li>
+      <li><a href="hipapa" class="nav-link">Hi Papa</a></li>
+      <li><a href="digital" class="nav-link active">Digital</a></li>
+      <li><a href="lab" class="nav-link">Lab</a></li>
+      <li><a href="services" class="nav-link">Services</a></li>
+      <li><a href="industries" class="nav-link">Industries</a></li>
+      <li><a href="blog" class="nav-link">Blog</a></li>
+      <li><a href="portfolio" class="nav-link">Portfolio</a></li>
+      <li><a href="case-studies" class="nav-link">Case Studies</a></li>
+      <li><a href="solutions#contact" class="nav-cta">Architects</a></li>
+    </ul>
+  </header>
+
+  <!-- VIDEO SHOWCASE BANNER -->
+  <div style="padding-top: 90px;">
+    <div class="showcase-banner" role="banner" aria-label="Sanna Digital Growth visual identity">
+      <div class="banner-arc" aria-hidden="true"></div>
+      <div class="banner-arc banner-arc-2" aria-hidden="true"></div>
+      <div class="banner-arc banner-arc-3" aria-hidden="true"></div>
+      <div class="banner-center">
+        <div class="banner-at" aria-hidden="true">@</div>
+        <div style="font-family:var(--font-heading);font-size:clamp(1.2rem,4vw,2.2rem);font-weight:800;letter-spacing:0.08em;background:linear-gradient(135deg,var(--color-primary-dark),var(--color-accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+          DIGITAL GROWTH
+        </div>
+        <div style="font-size:0.85rem;color:var(--color-gray);letter-spacing:0.15em;text-transform:uppercase;margin-top:0.5rem;font-weight:700;">
+          Brand · Performance · Scale
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header" style="position:relative; padding:60px 2rem 40px; text-align:center;" aria-label="Digital Growth">
+    <div class="page-header-content">
+      <span class="section-tag animate-in">📈 Digital Growth</span>
+      <h1 class="animate-in d1" style="margin-top:1rem;">
+        From Invisible to <span style="color: var(--color-accent);">Unstoppable</span><br />Digital Presence
+      </h1>
+      <p class="animate-in d2" style="color:var(--color-gray);max-width:620px;margin:1.25rem auto 0;font-size:1.05rem;line-height:1.8;">
+        Comprehensive digital growth strategies crafted by creative strategists, performance marketers,
+        and data analysts — all under one Sanna roof.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <!-- SERVICE CARDS -->
+    <section class="section light-section">
+      <div class="container">
+        <div class="section-header text-center animate-in">
+          <span class="section-tag">Our Services</span>
+          <h2 class="section-title">Five Pillars of <span style="color: var(--color-accent);">Digital Dominance</span></h2>
+        </div>
+        <div class="grid-3" style="gap:1.75rem; display: grid; grid-template-columns: repeat(3, 1fr);">
+
+          <!-- Branding -->
+          <div class="glass-panel dg-card animate-in d1" style="--card-bg:linear-gradient(135deg,rgba(var(--color-primary-dark-rgb),0.08),rgba(255,255,255,0.5));">
+            <div class="dg-card-top" style="background:linear-gradient(135deg,rgba(var(--color-primary-dark-rgb),0.08),rgba(228,37,37,0.06));">
+              <span class="dg-card-top-icon" aria-hidden="true">🎨</span>
+            </div>
+            <div class="dg-card-body">
+              <div class="tag tag-gold">Identity &amp; Branding</div>
+              <div class="dg-card-title">Branding &amp; Identity</div>
+              <p class="dg-card-desc">
+                We craft brand identities that are timeless, distinctive, and strategically built to command market attention — from logo systems and brand guidelines to complete visual identity overhauls.
+              </p>
+              <ul style="font-size:0.83rem;color:var(--color-gray);display:flex;flex-direction:column;gap:0.4rem;margin-bottom:20px;list-style:none;padding:0;">
+                <li>▸ Logo Design &amp; Brand System Development</li>
+                <li>▸ Brand Strategy &amp; Positioning Framework</li>
+                <li>▸ Brand Guideline Documentation</li>
+                <li>▸ Rebranding &amp; Brand Refresh</li>
+                <li>▸ Brand Voice &amp; Messaging Architecture</li>
+              </ul>
+              <div class="dg-card-metrics">
+                <span class="metric-chip">Strategy</span>
+                <span class="metric-chip">Design</span>
+                <span class="metric-chip">Positioning</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Performance Marketing -->
+          <div class="glass-panel dg-card animate-in d2" style="--card-bg:linear-gradient(135deg,rgba(228,37,37,0.08),rgba(255,255,255,0.5));">
+            <div class="dg-card-top" style="background:linear-gradient(135deg,rgba(228,37,37,0.1),rgba(var(--color-primary-dark-rgb),0.06));">
+              <span class="dg-card-top-icon">🎯</span>
+            </div>
+            <div class="dg-card-body">
+              <div class="tag tag-crimson">Paid Advertising</div>
+              <div class="dg-card-title">Performance Marketing</div>
+              <p class="dg-card-desc">
+                Data-driven paid media campaigns across Google, Meta, and programmatic networks — optimized for conversion at every touchpoint with real-time ROI transparency.
+              </p>
+              <ul style="font-size:0.83rem;color:var(--color-gray);display:flex;flex-direction:column;gap:0.4rem;margin-bottom:20px;list-style:none;padding:0;">
+                <li>▸ Google Ads (Search, Display, Shopping)</li>
+                <li>▸ Meta / Instagram Performance Campaigns</li>
+                <li>▸ LinkedIn B2B Lead Generation</li>
+                <li>▸ Programmatic &amp; OTT Advertising</li>
+                <li>▸ Conversion Rate Optimization (CRO)</li>
+              </ul>
+              <div class="dg-card-metrics">
+                <span class="metric-chip crimson">Avg 4.2× ROAS</span>
+                <span class="metric-chip">Google Certified</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SEO -->
+          <div class="glass-panel dg-card animate-in d3" style="--card-bg:linear-gradient(135deg,rgba(var(--color-primary-dark-rgb),0.08),rgba(255,255,255,0.5));">
+            <div class="dg-card-top" style="background:linear-gradient(135deg,rgba(var(--color-primary-dark-rgb),0.08),rgba(228,37,37,0.06));">
+              <span class="dg-card-top-icon">🔍</span>
+            </div>
+            <div class="dg-card-body">
+              <div class="tag tag-blue">Organic Growth</div>
+              <div class="dg-card-title">SEO &amp; Content Marketing</div>
+              <p class="dg-card-desc">
+                Technical SEO, strategic content creation, and authoritative link building that drives sustainable organic traffic growth and establishes your brand as an industry authority.
+              </p>
+              <ul style="font-size:0.83rem;color:var(--color-gray);display:flex;flex-direction:column;gap:0.4rem;margin-bottom:20px;list-style:none;padding:0;">
+                <li>▸ Technical SEO Audit &amp; Optimization</li>
+                <li>▸ Content Strategy &amp; Editorial Calendar</li>
+                <li>▸ Long-form Authority Content Creation</li>
+                <li>▸ Backlink Acquisition &amp; Digital PR</li>
+                <li>▸ Local SEO &amp; Google Business Profile</li>
+              </ul>
+              <div class="dg-card-metrics">
+                <span class="metric-chip blue">Avg 280% Traffic Increase</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Media -->
+          <div class="glass-panel dg-card animate-in d4" style="--card-bg:linear-gradient(135deg,rgba(var(--color-primary-dark-rgb),0.08),rgba(255,255,255,0.5));">
+            <div class="dg-card-top" style="background:linear-gradient(135deg,rgba(var(--color-primary-dark-rgb),0.08),rgba(228,37,37,0.06));">
+              <span class="dg-card-top-icon">📱</span>
+            </div>
+            <div class="dg-card-body">
+              <div class="tag tag-gold">Community Growth</div>
+              <div class="dg-card-title">Social Media Growth</div>
+              <p class="dg-card-desc">
+                Strategic social media management and growth programs that build authentic audiences, drive engagement, and convert followers into loyal brand advocates.
+              </p>
+              <ul style="font-size:0.83rem;color:var(--color-gray);display:flex;flex-direction:column;gap:0.4rem;margin-bottom:20px;list-style:none;padding:0;">
+                <li>▸ Multi-platform Content Strategy</li>
+                <li>▸ Community Management &amp; Engagement</li>
+                <li>▸ Influencer Partnership Management</li>
+                <li>▸ Viral Campaign Ideation &amp; Execution</li>
+                <li>▸ Social Commerce Integration</li>
+              </ul>
+              <div class="dg-card-metrics">
+                <span class="metric-chip">Instagram</span>
+                <span class="metric-chip">LinkedIn</span>
+                <span class="metric-chip">YouTube</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Creative Design -->
+          <div class="glass-panel dg-card animate-in d5" style="--card-bg:linear-gradient(135deg,rgba(var(--color-primary-dark-rgb),0.08),rgba(255,255,255,0.5));">
+            <div class="dg-card-top" style="background:linear-gradient(135deg,rgba(228,37,37,0.08),rgba(var(--color-primary-dark-rgb),0.06));">
+              <span class="dg-card-top-icon">🎬</span>
+            </div>
+            <div class="dg-card-body">
+              <div class="tag tag-silver">Creative Production</div>
+              <div class="dg-card-title">Creative Design &amp; Video</div>
+              <p class="dg-card-desc">
+                Award-winning creative production — from motion graphics and brand films to interactive UI/UX design — that stops the scroll and sparks conversation.
+              </p>
+              <ul style="font-size:0.83rem;color:var(--color-gray);display:flex;flex-direction:column;gap:0.4rem;margin-bottom:20px;list-style:none;padding:0;">
+                <li>▸ Motion Graphics &amp; 3D Animation</li>
+                <li>▸ Brand Film &amp; Commercial Production</li>
+                <li>▸ UI/UX Design &amp; Prototyping</li>
+                <li>▸ Product Photography &amp; Visualization</li>
+                <li>▸ Explainer Video &amp; Reels Creation</li>
+              </ul>
+              <div class="dg-card-metrics">
+                <span class="metric-chip">Motion</span>
+                <span class="metric-chip">3D</span>
+                <span class="metric-chip">Video</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA Card -->
+          <div class="glass-panel dg-card animate-in d6"
+               style="background:linear-gradient(135deg,rgba(var(--color-primary-dark-rgb),0.08),rgba(228,37,37,0.06));border-color:var(--color-border-light);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2.5rem;">
+            <div style="font-size:3rem;margin-bottom:1rem;">🚀</div>
+            <h3 style="margin-bottom:0.75rem; color: var(--color-charcoal);">Ready to <span style="color: var(--color-accent);">Grow?</span></h3>
+            <p style="font-size:0.88rem;color:var(--color-gray);line-height:1.7;margin-bottom:1.5rem;">
+              Get a free digital audit and growth roadmap tailored to your business goals and competitive landscape.
+            </p>
+            <a href="solutions#contact" class="btn btn-primary" id="digital-cta-btn">Get Free Audit</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS STRIP -->
+    <div class="results-strip">
+      <div class="results-inner">
+        <div class="animate-scale d1">
+          <div class="stat-value" data-counter data-target="4" data-suffix=".2×">0×</div>
+          <div class="stat-label">Average ROAS</div>
+        </div>
+        <div class="animate-scale d2">
+          <div class="stat-value" data-counter data-target="280" data-suffix="%">0%</div>
+          <div class="stat-label">Avg SEO Traffic Lift</div>
+        </div>
+        <div class="animate-scale d3">
+          <div class="stat-value" data-counter data-target="150" data-suffix="+">0+</div>
+          <div class="stat-label">Brands Transformed</div>
+        </div>
+        <div class="animate-scale d4">
+          <div class="stat-value" data-counter data-target="48" data-suffix="h">0h</div>
+          <div class="stat-label">Strategy Delivery SLA</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand Info -->
+        <div class="footer-brand animate-in">
+          <img src="sanna_logo_new_trans.png" alt="Sanna Innovations Logo" class="footer-logo">
+          <p class="footer-tagline">Sanna Innovations - Delivering Reality...</p>
+        </div>
+
+        <!-- Ecosystem Links -->
+        <div class="footer-col animate-in d1">
+          <h4>Ecosystem</h4>
+          <ul class="footer-links">
+            <li><a href="solutions">Tech Solutions</a></li>
+            <li><a href="astra">Astra AI Suite</a></li>
+            <li><a href="hipapa">Hi Papa Cloud</a></li>
+            <li><a href="digital">Digital Growth</a></li>
+          </ul>
+        </div>
+
+        <!-- Innovation & Operations Links -->
+        <div class="footer-col animate-in d2">
+          <h4>Innovation &amp; Operations</h4>
+          <ul class="footer-links">
+            <li><a href="lab">Innovation Lab</a></li>
+            <li><a href="services">Business Services</a></li>
+            <li><a href="industries">Industries Served</a></li>
+          </ul>
+        </div>
+
+        <!-- Connect Info -->
+        <div class="footer-col animate-in d3">
+          <h4>Connect</h4>
+          <div class="footer-contact-info">
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span>connect@sannainnovations.com</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-phone"></i>
+              <span>+91 99727 88225</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>1203, 1st A Main Rd, Govindaraja Nagar Ward, MC Layout, Vijayanagar, Bengaluru, Karnataka
+                560040</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom animate-in">
+        <p>&copy; 2026 Sanna Innovations. All Rights Reserved. | <a href="admin/index.html">CMS Dashboard</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
+        <div class="built-badge">BUILT IN INDIA. IMPACTING THE WORLD.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/cms-data.js"></script>
+  <script src="js/seo-injector.js"></script>
+  <script src="js/global.js"></script>
+  <script src="js/canvas-animations.js"></script>
+</body>
+</html>

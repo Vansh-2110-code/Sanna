@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimonials — Sanna CMS</title>
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ── Avatar Upload ──────────────────────────────── */
+    .cover-upload-wrap { display: flex; flex-direction: column; gap: 10px; }
+    .cover-upload-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: var(--radius-sm);
+      border: 1.5px dashed var(--admin-border);
+      background: rgba(255,255,255,0.02);
+      color: var(--admin-text-muted); font-size: 0.87rem; font-weight: 600;
+      cursor: pointer; transition: border-color 0.2s, background 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .cover-upload-btn:hover { border-color: var(--admin-accent); background: rgba(228,37,37,0.04); color: var(--admin-accent); }
+    .cover-upload-btn input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .cover-preview-box {
+      display: none; position: relative;
+      border-radius: var(--radius-sm); overflow: hidden;
+      border: 1px solid var(--admin-border);
+      background: var(--admin-surface-2);
+    }
+    .cover-preview-box.has-img { display: block; }
+    .cover-preview-box img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; display: block; margin: 10px auto; }
+    .cover-preview-actions {
+      position: absolute; top: 8px; right: 8px; display: flex; gap: 6px;
+    }
+    .cover-act-btn {
+      background: rgba(0,0,0,0.65); border: none; border-radius: 6px;
+      color: #fff; font-size: 0.75rem; padding: 5px 10px; cursor: pointer;
+      display: flex; align-items: center; gap: 5px; transition: background 0.2s;
+    }
+    .cover-act-btn:hover { background: var(--admin-danger); }
+    .cover-act-btn.change { background: rgba(228,37,37,0.75); }
+    .cover-act-btn.change:hover { background: var(--admin-accent); }
+  </style>
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="sidebar-brand">
+      <img src="../sanna_logo_new_trans.png" alt="Sanna Logo">
+      <div class="sidebar-brand-text">Sanna CMS<span>Admin Panel</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <a href="index.html" class="sidebar-nav-item"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+      <a href="../index.html" class="sidebar-nav-item" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Live Site</a>
+      <div class="nav-section-label">Content</div>
+      <a href="seo.html" class="sidebar-nav-item"><i class="fa-solid fa-magnifying-glass-chart"></i> SEO Manager</a>
+      <a href="blogs.html" class="sidebar-nav-item"><i class="fa-solid fa-newspaper"></i> Blog Posts</a>
+      <a href="testimonials.html" class="sidebar-nav-item active"><i class="fa-solid fa-comment-dots"></i> Testimonials</a>
+      <a href="case-studies.html" class="sidebar-nav-item"><i class="fa-solid fa-briefcase"></i> Case Studies</a>
+      <a href="portfolio.html" class="sidebar-nav-item"><i class="fa-solid fa-layer-group"></i> Portfolio</a>
+      <a href="pricing.html" class="sidebar-nav-item"><i class="fa-solid fa-tags"></i> Pricing</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="sidebar-logout" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <span class="admin-header-title">Testimonials</span>
+      <div class="admin-header-actions">
+        <a href="../index.html#testimonials" class="view-site-link" target="_blank"><i class="fa-solid fa-eye"></i> View on Site</a>
+        <button class="header-btn primary" id="new-btn"><i class="fa-solid fa-plus"></i> Add Testimonial</button>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div class="section-hdr">
+        <div class="section-hdr-text">
+          <h1>Testimonials</h1>
+          <p>Manage client testimonials displayed on the homepage and throughout the website.</p>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <div class="table-header">
+          <span class="table-title">All Testimonials</span>
+          <div class="table-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="search-input" placeholder="Search testimonials...">
+          </div>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Role & Company</th>
+              <th>Industry</th>
+              <th>Rating</th>
+              <th>Excerpt</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Form Modal -->
+<div class="modal-overlay" id="form-modal">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <span class="modal-title" id="modal-title-text">Add Testimonial</span>
+      <button class="modal-close" id="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="item-id">
+      <div class="form-grid">
+        <div class="field">
+          <label>Client Name *</label>
+          <input type="text" id="f-name" placeholder="e.g. Rajesh Menon">
+        </div>
+        <div class="field">
+          <label>Job Title / Role *</label>
+          <input type="text" id="f-role" placeholder="e.g. Chief Technology Officer">
+        </div>
+        <div class="field">
+          <label>Company *</label>
+          <input type="text" id="f-company" placeholder="e.g. Apex Manufacturing Ltd.">
+        </div>
+        <div class="field">
+          <label>Industry</label>
+          <input type="text" id="f-industry" placeholder="e.g. Manufacturing, Healthcare">
+        </div>
+        <div class="field full">
+          <label>Testimonial Content *</label>
+          <textarea id="f-content" rows="5" placeholder="Client's full testimonial text..."></textarea>
+        </div>
+        <div class="field full">
+          <label>Rating</label>
+          <div class="star-rating-input" id="star-input">
+            <input type="radio" name="rating" id="s5" value="5"><label for="s5">★</label>
+            <input type="radio" name="rating" id="s4" value="4"><label for="s4">★</label>
+            <input type="radio" name="rating" id="s3" value="3"><label for="s3">★</label>
+            <input type="radio" name="rating" id="s2" value="2"><label for="s2">★</label>
+            <input type="radio" name="rating" id="s1" value="1"><label for="s1">★</label>
+          </div>
+        </div>
+        <div class="field full">
+          <label>Avatar / Client Photo</label>
+          <div class="cover-upload-wrap">
+            <label class="cover-upload-btn">
+              <i class="fa-solid fa-image"></i> Upload Avatar Image from Device
+              <input type="file" id="t-avatar-file" accept="image/*">
+            </label>
+            <div class="cover-preview-box" id="cover-preview-box">
+              <img id="cover-preview-img" src="" alt="Avatar preview">
+              <div class="cover-preview-actions">
+                <label class="cover-act-btn change">
+                  <i class="fa-solid fa-pen"></i> Change
+                  <input type="file" id="t-avatar-change" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer;">
+                </label>
+                <button class="cover-act-btn" id="cover-clear-btn" type="button">
+                  <i class="fa-solid fa-xmark"></i> Remove
+                </button>
+              </div>
+            </div>
+            <input type="hidden" id="f-avatar">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="cancel-btn">Cancel</button>
+      <button class="btn btn-primary" id="save-btn"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Delete -->
+<div class="confirm-overlay" id="confirm-overlay">
+  <div class="confirm-box">
+    <div class="confirm-icon">🗑️</div>
+    <div class="confirm-title">Delete Testimonial?</div>
+    <div class="confirm-desc">This will permanently remove this testimonial. This action cannot be undone.</div>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" id="confirm-cancel">Cancel</button>
+      <button class="btn btn-danger" id="confirm-delete">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="../js/cms-data.js"></script>
+<script>
+  if (!SannaCMS.auth.isLoggedIn()) window.location.href = 'index.html';
+  document.getElementById('logout-btn').addEventListener('click', () => { SannaCMS.auth.logout(); window.location.href = 'index.html'; });
+
+  // --- Avatar Image Upload ---
+  function setAvatarPreview(src) {
+    const previewBox = document.getElementById('cover-preview-box');
+    const previewImg = document.getElementById('cover-preview-img');
+    const hiddenInput = document.getElementById('f-avatar');
+    if (src) {
+      previewImg.src = src;
+      previewBox.classList.add('has-img');
+      hiddenInput.value = src;
+    } else {
+      previewImg.src = '';
+      previewBox.classList.remove('has-img');
+      hiddenInput.value = '';
+    }
+  }
+
+  function handleAvatarFile(file) {
+    if (!file || !file.type.startsWith('image/')) { showToast('Please select a valid image file.', 'error'); return; }
+    if (file.size > 8 * 1024 * 1024) { showToast('Image too large (max 8MB).', 'error'); return; }
+    const reader = new FileReader();
+    reader.onload = e => { setAvatarPreview(e.target.result); showToast('Avatar uploaded!', 'success'); };
+    reader.readAsDataURL(file);
+  }
+
+  document.getElementById('t-avatar-file').addEventListener('change', (e) => {
+    if (e.target.files[0]) handleAvatarFile(e.target.files[0]);
+    e.target.value = '';
+  });
+  document.getElementById('t-avatar-change').addEventListener('change', (e) => {
+    if (e.target.files[0]) handleAvatarFile(e.target.files[0]);
+    e.target.value = '';
+  });
+  document.getElementById('cover-clear-btn').addEventListener('click', () => setAvatarPreview(''));
+
+  function showToast(msg, type = 'success') {
+    const icons = { success: 'fa-circle-check', error: 'fa-circle-xmark', info: 'fa-circle-info' };
+    const t = document.createElement('div');
+    t.className = `toast ${type}`;
+    t.innerHTML = `<i class="fa-solid ${icons[type]}"></i><span class="toast-text">${msg}</span>`;
+    document.getElementById('toast-container').appendChild(t);
+    setTimeout(() => { t.style.animation = 'toastOut 0.3s ease forwards'; setTimeout(() => t.remove(), 300); }, 3500);
+  }
+
+  function starsHTML(n) { return '★'.repeat(n) + '☆'.repeat(5 - n); }
+
+  function renderTable(filter = '') {
+    const tbody = document.getElementById('table-body');
+    let list = SannaCMS.testimonials.list();
+    if (filter) list = list.filter(t => t.name.toLowerCase().includes(filter) || (t.company || '').toLowerCase().includes(filter));
+    if (!list.length) {
+      tbody.innerHTML = `<tr class="empty-row"><td colspan="6"><i class="fa-solid fa-comment-dots" style="font-size:2rem;margin-bottom:12px;display:block;color:var(--admin-text-dim)"></i>No testimonials yet. Add your first!</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = list.map(t => `
+      <tr>
+        <td>
+          ${t.avatar ? `<img src="${t.avatar}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--admin-border);margin-bottom:4px;display:block;">` : `<div style="width:36px;height:36px;border-radius:50%;background:var(--admin-accent-glow);border:2px solid rgba(228,37,37,0.2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.75rem;color:var(--admin-accent);margin-bottom:4px;">${(t.name||'?')[0]}</div>`}
+          <strong>${t.name}</strong>
+        </td>
+        <td style="font-size:0.85rem;color:var(--admin-text-muted);">${t.role || '—'}<br><span style="font-size:0.8rem;">${t.company || ''}</span></td>
+        <td>${t.industry ? `<span class="badge badge-accent">${t.industry}</span>` : '—'}</td>
+        <td><span class="stars" title="${t.rating} stars">${starsHTML(t.rating||5)}</span></td>
+        <td style="max-width:260px;font-size:0.82rem;color:var(--admin-text-muted);">${(t.content||'').substring(0,80)}${(t.content||'').length > 80 ? '...' : ''}</td>
+        <td>
+          <div class="row-actions">
+            <button class="action-btn" title="Edit" onclick="openEdit('${t.id}')"><i class="fa-solid fa-pen"></i></button>
+            <button class="action-btn danger" title="Delete" onclick="confirmDelete('${t.id}')"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </td>
+      </tr>`).join('');
+  }
+
+  function openModal() { document.getElementById('form-modal').classList.add('open'); }
+  function closeModal() { document.getElementById('form-modal').classList.remove('open'); resetForm(); }
+  function resetForm() {
+    ['item-id','f-name','f-role','f-company','f-industry','f-content'].forEach(id => document.getElementById(id).value = '');
+    setAvatarPreview('');
+    document.getElementById('s5').checked = true;
+    document.getElementById('modal-title-text').textContent = 'Add Testimonial';
+  }
+
+  document.getElementById('new-btn').addEventListener('click', () => { resetForm(); openModal(); });
+  document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+  document.getElementById('cancel-btn').addEventListener('click', closeModal);
+  document.getElementById('form-modal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeModal(); });
+
+  window.openEdit = function(id) {
+    const t = SannaCMS.testimonials.get(id);
+    if (!t) return;
+    document.getElementById('item-id').value = t.id;
+    document.getElementById('f-name').value = t.name || '';
+    document.getElementById('f-role').value = t.role || '';
+    document.getElementById('f-company').value = t.company || '';
+    document.getElementById('f-industry').value = t.industry || '';
+    document.getElementById('f-content').value = t.content || '';
+    setAvatarPreview(t.avatar || '');
+    const ratingInput = document.querySelector(`input[name="rating"][value="${t.rating || 5}"]`);
+    if (ratingInput) ratingInput.checked = true;
+    document.getElementById('modal-title-text').textContent = 'Edit Testimonial';
+    openModal();
+  };
+
+  document.getElementById('save-btn').addEventListener('click', () => {
+    const name = document.getElementById('f-name').value.trim();
+    const role = document.getElementById('f-role').value.trim();
+    const company = document.getElementById('f-company').value.trim();
+    const content = document.getElementById('f-content').value.trim();
+    if (!name || !content) { showToast('Name and content are required.', 'error'); return; }
+    const ratingEl = document.querySelector('input[name="rating"]:checked');
+    const data = {
+      name, role, company,
+      industry: document.getElementById('f-industry').value.trim(),
+      content,
+      avatar: document.getElementById('f-avatar').value.trim(),
+      rating: ratingEl ? parseInt(ratingEl.value) : 5,
+    };
+    const id = document.getElementById('item-id').value;
+    if (id) { SannaCMS.testimonials.update(id, data); showToast('Testimonial updated!', 'success'); }
+    else { SannaCMS.testimonials.create(data); showToast('Testimonial added!', 'success'); }
+    closeModal();
+    renderTable(document.getElementById('search-input').value.toLowerCase());
+  });
+
+  window.confirmDelete = function(id) { deleteTargetId = id; document.getElementById('confirm-overlay').classList.add('open'); };
+  document.getElementById('confirm-cancel').addEventListener('click', () => { document.getElementById('confirm-overlay').classList.remove('open'); deleteTargetId = null; });
+  document.getElementById('confirm-delete').addEventListener('click', () => {
+    if (deleteTargetId) { SannaCMS.testimonials.delete(deleteTargetId); showToast('Testimonial deleted.', 'error'); renderTable(); }
+    document.getElementById('confirm-overlay').classList.remove('open'); deleteTargetId = null;
+  });
+
+  document.getElementById('search-input').addEventListener('input', (e) => renderTable(e.target.value.toLowerCase()));
+  renderTable();
+</script>
+</body>
+</html>

@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise Software &amp; AI Portfolio | Sanna Innovations</title>
+  <meta name="description" content="Explore our portfolio of enterprise software, Astra AI platform implementations, custom web applications, branding, and corporate brochures." />
+  <link rel="canonical" href="https://sannainnovations.com/portfolio.html" />
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Enterprise Software &amp; AI Portfolio | Sanna Innovations">
+  <meta property="og:description" content="Explore enterprise software, AI platforms, branding identities, and cloud solutions built by Sanna Innovations.">
+  <meta property="og:url" content="https://sannainnovations.com/portfolio.html">
+  <meta property="og:image" content="https://sannainnovations.com/sanna_logo_new_trans.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Enterprise Software &amp; AI Portfolio | Sanna Innovations">
+  <meta name="twitter:description" content="Showcase of enterprise digital transformation projects and AI platform implementations.">
+  <meta name="twitter:image" content="https://sannainnovations.com/sanna_logo_new_trans.png">
+
+  <!-- JSON-LD Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://sannainnovations.com/portfolio.html#collection",
+        "name": "Sanna Innovations Project Portfolio",
+        "description": "Portfolio of enterprise AI software, web platforms, branding identity systems, and corporate brochures.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Sanna Innovations",
+          "url": "https://sannainnovations.com"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://sannainnovations.com/portfolio.html#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sannainnovations.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://sannainnovations.com/portfolio.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .portfolio-hero {
+      background: radial-gradient(circle at bottom, var(--color-white) 0%, #fffcfc 100%);
+      border-bottom: 1px solid var(--color-border-light);
+      padding: 120px 0 60px; text-align: center;
+    }
+    .portfolio-hero h1 { font-family: var(--font-heading); font-size: clamp(2.2rem,5vw,3.5rem); font-weight: 800; color: var(--color-charcoal); margin-bottom: 16px; }
+    .portfolio-hero p { color: var(--color-gray); font-size: 1.05rem; max-width: 600px; margin: 0 auto 32px; }
+    .filter-bar { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; padding: 20px 0 0; }
+    .filter-btn { padding: 10px 24px; border-radius: 50px; font-size: 0.88rem; font-weight: 700; border: 1px solid var(--color-border-light); background: var(--color-white); color: var(--color-charcoal); cursor: pointer; transition: all 0.25s ease; display: inline-flex; align-items: center; gap: 8px; }
+    .filter-btn.active, .filter-btn:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-white); box-shadow: 0 8px 20px rgba(228,37,37,0.25); }
+
+    /* Portfolio Grid */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 40px;
+    }
+    .portfolio-card {
+      background: var(--glass-bg-light);
+      border: 1px solid var(--glass-border-light);
+      border-radius: var(--border-radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+    .portfolio-card:hover { transform: translateY(-8px); box-shadow: 0 24px 48px rgba(var(--color-primary-dark-rgb),0.12); border-color: var(--color-accent); }
+    .portfolio-card.featured { grid-column: span 2; }
+
+    .p-card-visual {
+      height: 220px;
+      background: linear-gradient(135deg, #ffffff 0%, rgba(228,37,37,0.05) 100%);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px; border-bottom: 1px solid var(--color-border-light);
+    }
+    .portfolio-card.featured .p-card-visual { height: 260px; }
+    .p-card-visual img { max-width: 90%; max-height: 90%; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.08)); transition: transform 0.3s ease; }
+    .portfolio-card:hover .p-card-visual img { transform: scale(1.04); }
+
+    .p-featured-badge {
+      position: absolute; top: 14px; right: 14px;
+      background: var(--color-accent); color: #fff;
+      padding: 4px 12px; border-radius: 50px;
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em;
+    }
+    .p-cat-badge {
+      position: absolute; top: 14px; left: 14px;
+      background: rgba(30,30,34,0.85); color: #fff;
+      backdrop-filter: blur(8px);
+      padding: 4px 12px; border-radius: 50px;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em;
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    .p-card-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .p-card-client { font-size: 0.78rem; color: var(--color-gray); margin-bottom: 8px; letter-spacing: 0.02em; }
+    .p-card-title { font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; color: var(--color-charcoal); margin-bottom: 10px; line-height: 1.35; }
+    .portfolio-card.featured .p-card-title { font-size: 1.35rem; }
+    .p-card-desc { font-size: 0.88rem; color: var(--color-gray); line-height: 1.65; flex: 1; margin-bottom: 20px; }
+    .p-tech-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--color-border-light); }
+    .p-tech-tag { background: rgba(var(--color-primary-dark-rgb),0.06); border: 1px solid rgba(var(--color-primary-dark-rgb),0.1); border-radius: 4px; padding: 3px 10px; font-size: 0.72rem; font-weight: 600; color: var(--color-primary-dark); }
+
+    /* Action Buttons (Websites & Brochures) */
+    .p-actions-row {
+      display: flex; gap: 10px; margin-top: auto; padding-top: 16px; flex-wrap: wrap;
+    }
+    .p-btn {
+      padding: 9px 18px; border-radius: var(--border-radius-sm); font-size: 0.82rem; font-weight: 700; font-family: var(--font-heading);
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; transition: var(--transition-fast);
+      border: 1px solid transparent;
+    }
+    .p-btn-primary { background: var(--color-accent); color: #fff; }
+    .p-btn-primary:hover { background: #b00d24; color: #fff; transform: translateY(-2px); }
+    .p-btn-secondary { background: transparent; border-color: var(--color-charcoal); color: var(--color-charcoal); }
+    .p-btn-secondary:hover { border-color: var(--color-accent); color: var(--color-accent); transform: translateY(-2px); }
+
+    /* Pure Frameless Logo Grid for Branding */
+    .pure-logos-wrapper {
+      padding: 20px 0 60px 0;
+      width: 100%;
+    }
+    .pure-logos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 32px;
+      padding: 15px 5px;
+    }
+    .pure-logo-card {
+      background: #ffffff;
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--border-radius-md);
+      height: 160px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+    }
+    .pure-logo-card:hover {
+      transform: translateY(-6px) scale(1.04);
+      border-color: var(--color-accent);
+      box-shadow: 0 20px 40px rgba(228, 37, 37, 0.16);
+    }
+    .pure-logo-card img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      padding: 10px;
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.06));
+    }
+
+    /* Branding Bulk Logo Grid */
+    .branding-logo-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; margin-top: 16px; padding: 14px; background: rgba(0,0,0,0.02); border-radius: 10px; border: 1px solid var(--color-border-light);
+    }
+    .branding-logo-item {
+      height: 90px; background: #fff; border: 1px solid var(--color-border-light); border-radius: 8px; padding: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.25s ease;
+    }
+    .branding-logo-item:hover { border-color: var(--color-accent); transform: scale(1.05); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+    .branding-logo-item img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+    /* Portfolio Gallery Strip */
+    .p-gallery-strip {
+      display: flex; gap: 8px; padding: 10px 14px; background: rgba(0,0,0,0.03); border-top: 1px solid var(--color-border-light); overflow-x: auto; scrollbar-width: thin;
+    }
+    .p-gallery-thumb {
+      width: 56px; height: 42px; border-radius: 6px; overflow: hidden; border: 2px solid transparent; cursor: pointer; flex-shrink: 0; transition: all 0.2s; opacity: 0.7; background: #fff; padding: 3px;
+    }
+    .p-gallery-thumb:hover { opacity: 1; transform: scale(1.06); }
+    .p-gallery-thumb.active { border-color: var(--color-accent); opacity: 1; }
+    .p-gallery-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    .empty-state { grid-column: 1/-1; text-align: center; padding: 80px 20px; color: var(--color-gray); }
+    .empty-state i { font-size: 3rem; margin-bottom: 16px; color: var(--color-border-light); display: block; }
+
+    @media (max-width: 990px) { .portfolio-grid { grid-template-columns: 1fr 1fr; } .portfolio-card.featured { grid-column: span 1; } }
+    @media (max-width: 650px) { .portfolio-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <header class="header-nav">
+    <div class="logo-container">
+      <a href="/">
+        <img src="sanna_logo_new_trans.png" alt="Sanna Innovations Logo" class="logo-img">
+      </a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle Menu" id="hamburger-menu">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <ul class="nav-menu">
+      <li><a href="/" class="nav-link">Home</a></li>
+      <li><a href="solutions" class="nav-link">Solutions</a></li>
+      <li><a href="astra" class="nav-link">Astra Suite</a></li>
+      <li><a href="hipapa" class="nav-link">Hi Papa</a></li>
+      <li><a href="digital" class="nav-link">Digital</a></li>
+      <li><a href="lab" class="nav-link">Lab</a></li>
+      <li><a href="services" class="nav-link">Services</a></li>
+      <li><a href="industries" class="nav-link">Industries</a></li>
+      <li><a href="blog" class="nav-link">Blog</a></li>
+      <li class="nav-item-dropdown">
+        <a href="portfolio" class="nav-link active">Portfolio <i class="fa-solid fa-chevron-down" style="font-size:0.65rem;margin-left:3px;"></i></a>
+        <ul class="nav-dropdown-menu">
+          <li class="nav-dropdown-item"><a href="portfolio.html#branding" class="nav-dropdown-link" onclick="switchFilterTab('branding')"><i class="fa-solid fa-palette"></i> Branding</a></li>
+          <li class="nav-dropdown-item"><a href="portfolio.html#websites" class="nav-dropdown-link" onclick="switchFilterTab('website')"><i class="fa-solid fa-globe"></i> Websites</a></li>
+          <li class="nav-dropdown-item"><a href="portfolio.html#brochures" class="nav-dropdown-link" onclick="switchFilterTab('brochure')"><i class="fa-solid fa-file-pdf"></i> Brochures</a></li>
+        </ul>
+      </li>
+      <li><a href="case-studies" class="nav-link">Case Studies</a></li>
+      <li><a href="solutions#contact" class="nav-cta">Architects</a></li>
+    </ul>
+  </header>
+
+  <section class="portfolio-hero">
+    <div class="container">
+      <span class="section-tag">Our Showcase</span>
+      <h1>Enterprise Portfolio</h1>
+      <p>Explore our work across <strong>Branding &amp; Visual Identity</strong>, <strong>Websites &amp; Platforms</strong>, and <strong>Corporate Brochures &amp; Publications</strong>.</p>
+      
+      <!-- Category Filter Tabs -->
+      <div class="filter-bar" id="filter-bar">
+        <button class="filter-btn active" data-type="all" onclick="switchFilterTab('all')"><i class="fa-solid fa-layer-group"></i> All Work</button>
+        <button class="filter-btn" data-type="branding" onclick="switchFilterTab('branding')"><i class="fa-solid fa-palette"></i> Branding</button>
+        <button class="filter-btn" data-type="website" onclick="switchFilterTab('website')"><i class="fa-solid fa-globe"></i> Websites</button>
+        <button class="filter-btn" data-type="brochure" onclick="switchFilterTab('brochure')"><i class="fa-solid fa-file-pdf"></i> Brochures</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light-section">
+    <div class="container">
+      <div class="portfolio-grid" id="portfolio-grid"></div>
+    </div>
+  </section>
+
+  <!-- Interactive Brochure Reader Modal -->
+  <div class="brochure-modal-overlay" id="brochure-modal">
+    <div class="brochure-modal-box">
+      <div class="brochure-modal-header">
+        <h3 id="brochure-modal-title"><i class="fa-solid fa-file-pdf"></i> Reading Brochure</h3>
+        <button class="brochure-modal-close" onclick="closeBrochureReader()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="brochure-modal-body" id="brochure-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox Image Modal -->
+  <div class="brochure-modal-overlay" id="lightbox-modal">
+    <div class="brochure-modal-box" style="max-width:800px;height:auto;background:transparent;box-shadow:none;">
+      <div style="position:relative;background:#fff;border-radius:16px;padding:24px;text-align:center;">
+        <button class="brochure-modal-close" onclick="closeLightbox()" style="position:absolute;top:12px;right:12px;color:#1e1e22;"><i class="fa-solid fa-xmark"></i></button>
+        <img id="lightbox-img" src="" style="max-width:100%;max-height:70vh;object-fit:contain;margin:0 auto;display:block;">
+        <div id="lightbox-caption" style="margin-top:16px;font-weight:700;font-family:var(--font-heading);color:var(--color-charcoal);"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta-banner" id="contact" style="text-align:center;padding:100px 8%;background:radial-gradient(circle at bottom left, var(--color-white) 0%, #f7f8fa 100%);">
+    <div class="cta-banner-inner animate-in" style="max-width:900px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;">
+      <span class="cta-banner-badge" style="margin:0 auto 20px auto;">🚀 Have a Project in Mind?</span>
+      <h2 class="section-title" style="text-align:center;width:100%;">Let's Build Something <span style="color:var(--color-accent)">Extraordinary</span></h2>
+      <p class="section-desc" style="max-width:580px;margin:0 auto 32px auto;text-align:center;color:var(--color-gray);">From brand identity to custom web development and enterprise brochures, we bring your vision to reality.</p>
+      <div style="display:flex;gap:20px;justify-content:center;align-items:center;flex-wrap:wrap;width:100%;">
+        <a href="mailto:connect@sannainnovations.com" class="btn btn-primary">Start a Project <i class="fa-solid fa-arrow-right btn-icon"></i></a>
+        <a href="case-studies" class="btn btn-secondary">View Case Studies</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand animate-in">
+          <img src="sanna_logo_new_trans.png" alt="Sanna Innovations Logo" class="footer-logo">
+          <p class="footer-tagline">Sanna Innovations - Delivering Reality...</p>
+        </div>
+        <div class="footer-col animate-in d1">
+          <h4>Ecosystem</h4>
+          <ul class="footer-links">
+            <li><a href="solutions">Tech Solutions</a></li>
+            <li><a href="astra">Astra AI Suite</a></li>
+            <li><a href="hipapa">Hi Papa Cloud</a></li>
+            <li><a href="digital">Digital Growth</a></li>
+          </ul>
+        </div>
+        <div class="footer-col animate-in d2">
+          <h4>Innovation &amp; Operations</h4>
+          <ul class="footer-links">
+            <li><a href="lab">Innovation Lab</a></li>
+            <li><a href="services">Business Services</a></li>
+            <li><a href="industries">Industries Served</a></li>
+          </ul>
+        </div>
+        <div class="footer-col animate-in d3">
+          <h4>Connect</h4>
+          <div class="footer-contact-info">
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span>connect@sannainnovations.com</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-phone"></i>
+              <span>+91 99727 88225</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>1203, 1st A Main Rd, MC Layout, Vijayanagar, Bengaluru, Karnataka 560040</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom animate-in">
+        <p>&copy; 2026 Sanna Innovations. All Rights Reserved. | <a href="admin/index.html">CMS Dashboard</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
+        <div class="built-badge">BUILT IN INDIA. IMPACTING THE WORLD.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/cms-data.js"></script>
+  <script src="js/seo-injector.js"></script>
+  <script src="js/global.js"></script>
+  <script>
+    let currentFilterType = 'all';
+
+    function renderGrid(filterType) {
+      currentFilterType = filterType;
+      const list = SannaCMS.portfolio.list();
+      const grid = document.getElementById('portfolio-grid');
+
+      if (!list || !list.length) {
+        grid.innerHTML = `<div class="empty-state"><i class="fa-solid fa-layer-group"></i><p>No projects found for this category.</p></div>`;
+        return;
+      }
+
+      // Collect all branding logos across all branding items
+      const brandingItems = list.filter(p => {
+        const pType = p.type || (p.category && p.category.toLowerCase().includes('brand') ? 'branding' : (p.category && p.category.toLowerCase().includes('brochure') ? 'brochure' : 'website'));
+        return pType === 'branding';
+      });
+
+      const allBrandingLogos = [];
+      brandingItems.forEach(p => {
+        const imgs = (Array.isArray(p.images) && p.images.length) ? p.images : (p.image ? [p.image] : []);
+        imgs.forEach(img => {
+          if (img && !allBrandingLogos.some(l => l.src === img)) {
+            allBrandingLogos.push({ src: img, title: p.title || 'Brand Logo' });
+          }
+        });
+      });
+
+      // FILTER = BRANDING (Pure logo grid with no frames or card boxes)
+      if (filterType === 'branding') {
+        if (!allBrandingLogos.length) {
+          grid.innerHTML = `<div class="empty-state"><i class="fa-solid fa-palette"></i><p>No brand logos uploaded yet.</p></div>`;
+          return;
+        }
+
+        grid.innerHTML = `
+          <div class="pure-logos-wrapper" style="grid-column: 1 / -1;">
+            <div style="text-align: center; margin-bottom: 35px;">
+              <h2 style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 800; color: var(--color-charcoal); margin-bottom: 8px;">Brand Logos Showcase</h2>
+              <p style="color: var(--color-gray); font-size: 0.95rem;">All corporate logos and brand assets. Click any logo to view in full resolution.</p>
+            </div>
+            <div class="pure-logos-grid">
+              ${allBrandingLogos.map((logo, idx) => {
+                const srcAttr = logo.src.startsWith('data:') ? logo.src : encodeURI(logo.src);
+                return `
+                <div class="pure-logo-card animate-in" title="${logo.title}">
+                  <img src="${srcAttr}" alt="${logo.title}" loading="lazy" onclick="openLightbox(this.src, '${logo.title.replace(/'/g, "\\'")}')" onerror="this.onerror=null;this.parentElement.innerHTML='<i class=\\'fa-solid fa-palette\\' style=\\'font-size:2.5rem;color:var(--color-accent);\\'></i>';">
+                </div>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // FILTER = WEBSITE or BROCHURE or ALL
+      let displayItems = list;
+      if (filterType === 'website') {
+        displayItems = list.filter(p => (p.type || (p.category && p.category.toLowerCase().includes('brand') ? 'branding' : (p.category && p.category.toLowerCase().includes('brochure') ? 'brochure' : 'website'))) === 'website');
+      } else if (filterType === 'brochure') {
+        displayItems = list.filter(p => (p.type || (p.category && p.category.toLowerCase().includes('brand') ? 'branding' : (p.category && p.category.toLowerCase().includes('brochure') ? 'brochure' : 'website'))) === 'brochure');
+      }
+
+      let html = '';
+
+      if (filterType === 'all' && allBrandingLogos.length) {
+        html += `
+          <div style="grid-column: 1 / -1; width: 100%; margin-bottom: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--color-border-light);">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+              <h3 style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 800; color: var(--color-charcoal);"><i class="fa-solid fa-palette" style="color:var(--color-accent);margin-right:8px;"></i> Brand Logos Showcase</h3>
+              <button onclick="switchFilterTab('branding')" style="background:none;border:none;color:var(--color-accent);font-weight:700;cursor:pointer;font-size:0.85rem;">View All Logos (${allBrandingLogos.length}) &rarr;</button>
+            </div>
+            <div class="pure-logos-grid">
+              ${allBrandingLogos.slice(0, 12).map(logo => {
+                const srcAttr = logo.src.startsWith('data:') ? logo.src : encodeURI(logo.src);
+                return `
+                <div class="pure-logo-card animate-in" title="${logo.title}">
+                  <img src="${srcAttr}" alt="${logo.title}" loading="lazy" onclick="openLightbox(this.src, '${logo.title.replace(/'/g, "\\'")}')" onerror="this.onerror=null;this.parentElement.innerHTML='<i class=\\'fa-solid fa-palette\\' style=\\'font-size:2.5rem;color:var(--color-accent);\\'></i>';">
+                </div>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      const otherCards = displayItems.filter(p => {
+        const pType = p.type || (p.category && p.category.toLowerCase().includes('brand') ? 'branding' : (p.category && p.category.toLowerCase().includes('brochure') ? 'brochure' : 'website'));
+        return filterType === 'all' ? pType !== 'branding' : true;
+      });
+
+      if (!otherCards.length && filterType !== 'all') {
+        grid.innerHTML = `<div class="empty-state"><i class="fa-solid fa-layer-group"></i><p>No projects found for this category.</p></div>`;
+        return;
+      }
+
+      html += otherCards.map(p => {
+        const pType = p.type || (p.category && p.category.toLowerCase().includes('brand') ? 'branding' : (p.category && p.category.toLowerCase().includes('brochure') ? 'brochure' : 'website'));
+        const allImages = (Array.isArray(p.images) && p.images.length) ? p.images : (p.image ? [p.image] : []);
+        const primaryImg = allImages[0] || '';
+
+        // 🌐 WEBSITE CARD
+        if (pType === 'website') {
+          return `
+          <article class="portfolio-card ${p.featured ? 'featured' : ''} animate-in">
+            <div class="p-card-visual">
+              ${primaryImg ? `<img src="${primaryImg}" alt="${p.title}">` : `<i class="fa-solid fa-globe" style="font-size:3rem;color:var(--color-accent);"></i>`}
+              ${p.featured ? '<span class="p-featured-badge">⭐ Featured</span>' : ''}
+              <span class="p-cat-badge"><i class="fa-solid fa-globe"></i> Website</span>
+            </div>
+            <div class="p-card-body">
+              ${p.client ? `<div class="p-card-client"><i class="fa-solid fa-building" style="color:var(--color-accent);margin-right:5px;"></i>${p.client}</div>` : ''}
+              <h2 class="p-card-title">${p.title}</h2>
+              <p class="p-card-desc">${p.description}</p>
+              ${p.techStack && p.techStack.length ? `
+                <div class="p-tech-stack">
+                  ${p.techStack.slice(0,5).map(t => `<span class="p-tech-tag">${t}</span>`).join('')}
+                </div>` : ''}
+              <div class="p-actions-row">
+                ${p.liveUrl && p.liveUrl !== '#' ? `
+                  <a href="${p.liveUrl}" class="p-btn p-btn-primary" target="_blank">
+                    Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>` : ''}
+              </div>
+            </div>
+          </article>`;
+        }
+
+        // 📄 BROCHURE CARD
+        if (pType === 'brochure') {
+          const docUrl = p.fileUrl || 'Sanna corporate profile.pdf';
+          const docName = p.fileName || `${p.title}.pdf`;
+          return `
+          <article class="portfolio-card ${p.featured ? 'featured' : ''} animate-in">
+            <div class="p-card-visual">
+              ${primaryImg ? `<img src="${primaryImg}" alt="${p.title}">` : `<i class="fa-solid fa-file-pdf" style="font-size:3.5rem;color:#ef4444;"></i>`}
+              ${p.featured ? '<span class="p-featured-badge">⭐ Featured</span>' : ''}
+              <span class="p-cat-badge" style="background:#ef4444;"><i class="fa-solid fa-file-pdf"></i> Brochure</span>
+            </div>
+            <div class="p-card-body">
+              ${p.client ? `<div class="p-card-client"><i class="fa-solid fa-building" style="color:var(--color-accent);margin-right:5px;"></i>${p.client}</div>` : ''}
+              <h2 class="p-card-title">${p.title}</h2>
+              <p class="p-card-desc">${p.description}</p>
+              <div style="font-size:0.8rem;color:var(--color-gray);margin-bottom:14px;">
+                <i class="fa-solid fa-file-arrow-down" style="color:var(--color-accent);margin-right:4px;"></i> <strong>${docName}</strong> ${p.fileSize ? `(${p.fileSize})` : ''}
+              </div>
+              <div class="p-actions-row">
+                <button class="p-btn p-btn-primary" onclick="readBrochure('${docUrl}', '${p.title.replace(/'/g, "\\'")}')">
+                  <i class="fa-solid fa-book-open"></i> Read Brochure
+                </button>
+                <a href="${docUrl}" download="${docName}" class="p-btn p-btn-secondary">
+                  <i class="fa-solid fa-download"></i> Download
+                </a>
+              </div>
+            </div>
+          </article>`;
+        }
+      }).join('');
+
+      grid.innerHTML = html;
+    }
+
+    window.switchPortfolioImg = function(id, src, thumbEl) {
+      const mainImg = document.getElementById('main-img-' + id);
+      if (mainImg) mainImg.src = src;
+      const strip = document.getElementById('strip-' + id);
+      if (strip) strip.querySelectorAll('.p-gallery-thumb').forEach(t => t.classList.remove('active'));
+      if (thumbEl) thumbEl.classList.add('active');
+    };
+
+    window.switchFilterTab = function(type) {
+      currentFilterType = type;
+      const bar = document.getElementById('filter-bar');
+      bar.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.type === type);
+      });
+      renderGrid(type);
+    };
+
+    // Interactive Brochure Reader Modal
+    window.readBrochure = function(fileUrl, title) {
+      document.getElementById('brochure-modal-title').innerHTML = `<i class="fa-solid fa-file-pdf"></i> Reading: ${title}`;
+      const body = document.getElementById('brochure-modal-body');
+      body.innerHTML = `<iframe src="${fileUrl}" title="${title}"></iframe>`;
+      document.getElementById('brochure-modal').classList.add('open');
+    };
+
+    window.closeBrochureReader = function() {
+      document.getElementById('brochure-modal').classList.remove('open');
+      document.getElementById('brochure-modal-body').innerHTML = '';
+    };
+
+    // Lightbox image preview
+    window.openLightbox = function(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption || '';
+      document.getElementById('lightbox-modal').classList.add('open');
+    };
+    window.closeLightbox = function() {
+      document.getElementById('lightbox-modal').classList.remove('open');
+    };
+
+    // Hash change handler for dropdown links (#branding, #websites, #brochures)
+    function handleHashChange() {
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      if (hash === 'branding') switchFilterTab('branding');
+      else if (hash === 'websites' || hash === 'website') switchFilterTab('website');
+      else if (hash === 'brochures' || hash === 'brochure') switchFilterTab('brochure');
+      else switchFilterTab('all');
+    }
+
+    window.addEventListener('hashchange', handleHashChange);
+
+    document.addEventListener('cms-loaded', () => {
+      handleHashChange();
+    });
+
+    handleHashChange();
+  </script>
+</body>
+</html>

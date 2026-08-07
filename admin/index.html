@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Sanna Innovations CMS</title>
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .dashboard-welcome {
+      background: linear-gradient(135deg, rgba(228,37,37,0.08) 0%, rgba(200,169,110,0.04) 100%);
+      border: 1px solid var(--admin-border);
+      border-radius: var(--radius-md);
+      padding: 28px 32px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .welcome-text h2 { font-family: var(--font-heading); font-size: 1.4rem; font-weight: 800; margin-bottom: 6px; }
+    .welcome-text p { color: var(--admin-text-muted); font-size: 0.9rem; }
+    .welcome-badge {
+      background: var(--admin-accent-glow);
+      border: 1px solid rgba(228,37,37,0.25);
+      color: var(--admin-accent);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--admin-text-dim);
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div class="login-page" id="login-screen">
+    <div class="login-box">
+      <div class="login-logo">
+        <img src="../sanna_logo_new_trans.png" alt="Sanna Logo">
+        <div class="login-logo-text">
+          Sanna Innovations
+          <span>Admin CMS</span>
+        </div>
+      </div>
+      <h1 class="login-title">Welcome Back</h1>
+      <p class="login-sub">Enter your admin password to access the CMS.</p>
+      <form class="login-form" id="login-form">
+        <div class="form-group">
+          <label for="admin-password">Admin Password</label>
+          <input type="password" id="admin-password" placeholder="Enter password" autocomplete="current-password">
+        </div>
+        <div class="login-error" id="login-error">
+          <i class="fa-solid fa-triangle-exclamation"></i> Incorrect password. Please try again.
+        </div>
+        <button type="submit" class="btn-login">
+          <i class="fa-solid fa-unlock-keyhole"></i> Access Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD (hidden until logged in) -->
+  <div class="admin-layout" id="admin-app" style="display:none;">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="sidebar-brand">
+        <img src="../sanna_logo_new_trans.png" alt="Sanna Logo">
+        <div class="sidebar-brand-text">
+          Sanna CMS
+          <span>Admin Panel</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Overview</div>
+        <a href="index.html" class="sidebar-nav-item active">
+          <i class="fa-solid fa-gauge-high"></i> Dashboard
+        </a>
+        <a href="../index.html" class="sidebar-nav-item" target="_blank">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> View Live Site
+        </a>
+
+        <div class="nav-section-label">Content</div>
+        <a href="seo.html" class="sidebar-nav-item">
+          <i class="fa-solid fa-magnifying-glass-chart"></i> SEO Manager
+        </a>
+        <a href="blogs.html" class="sidebar-nav-item">
+          <i class="fa-solid fa-newspaper"></i> Blog Posts
+        </a>
+        <a href="testimonials.html" class="sidebar-nav-item">
+          <i class="fa-solid fa-comment-dots"></i> Testimonials
+        </a>
+        <a href="case-studies.html" class="sidebar-nav-item">
+          <i class="fa-solid fa-briefcase"></i> Case Studies
+        </a>
+        <a href="portfolio.html" class="sidebar-nav-item">
+          <i class="fa-solid fa-layer-group"></i> Portfolio
+        </a>
+        <a href="pricing.html" class="sidebar-nav-item">
+          <i class="fa-solid fa-tags"></i> Pricing
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="sidebar-logout" id="logout-btn">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="admin-main">
+      <header class="admin-header">
+        <span class="admin-header-title">Dashboard</span>
+        <div class="admin-header-actions">
+          <a href="../index.html" class="view-site-link" target="_blank">
+            <i class="fa-solid fa-eye"></i> View Site
+          </a>
+        </div>
+      </header>
+
+      <div class="admin-content">
+
+        <!-- Welcome Banner -->
+        <div class="dashboard-welcome">
+          <div class="welcome-text">
+            <h2>Welcome to Sanna CMS 👋</h2>
+            <p>Manage your website content — blogs, testimonials, case studies, portfolio, and SEO meta tags — all from one place.</p>
+          </div>
+          <div class="welcome-badge">🟢 Sanna Innovations</div>
+        </div>
+
+        <!-- Stats -->
+        <div class="section-label">Content Overview</div>
+        <div class="stats-grid" id="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-icon" style="background: rgba(228,37,37,0.12); color: var(--admin-accent);">
+              <i class="fa-solid fa-newspaper"></i>
+            </div>
+            <div class="stat-card-value" id="stat-blogs">—</div>
+            <div class="stat-card-label">Blog Posts</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon" style="background: rgba(52,211,153,0.1); color: #34d399;">
+              <i class="fa-solid fa-comment-dots"></i>
+            </div>
+            <div class="stat-card-value" id="stat-testimonials">—</div>
+            <div class="stat-card-label">Testimonials</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon" style="background: rgba(96,165,250,0.1); color: #60a5fa;">
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <div class="stat-card-value" id="stat-cases">—</div>
+            <div class="stat-card-label">Case Studies</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon" style="background: rgba(200,169,110,0.1); color: var(--admin-gold);">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <div class="stat-card-value" id="stat-portfolio">—</div>
+            <div class="stat-card-label">Portfolio Items</div>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="section-label" style="margin-top: 28px;">Quick Actions</div>
+        <div class="quick-links">
+          <a href="seo.html" class="quick-link-card">
+            <div class="quick-link-icon" style="background: rgba(228,37,37,0.1); color: var(--admin-accent);">
+              <i class="fa-solid fa-magnifying-glass-chart"></i>
+            </div>
+            <div class="quick-link-info">
+              <h4>SEO Manager</h4>
+              <p>Edit meta titles &amp; descriptions per page</p>
+            </div>
+          </a>
+          <a href="blogs.html" class="quick-link-card">
+            <div class="quick-link-icon" style="background: rgba(52,211,153,0.08); color: #34d399;">
+              <i class="fa-solid fa-newspaper"></i>
+            </div>
+            <div class="quick-link-info">
+              <h4>Blog Posts</h4>
+              <p>Create, edit and publish blog articles</p>
+            </div>
+          </a>
+          <a href="testimonials.html" class="quick-link-card">
+            <div class="quick-link-icon" style="background: rgba(251,191,36,0.08); color: #fbbf24;">
+              <i class="fa-solid fa-comment-dots"></i>
+            </div>
+            <div class="quick-link-info">
+              <h4>Testimonials</h4>
+              <p>Manage client reviews and ratings</p>
+            </div>
+          </a>
+          <a href="case-studies.html" class="quick-link-card">
+            <div class="quick-link-icon" style="background: rgba(96,165,250,0.08); color: #60a5fa;">
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <div class="quick-link-info">
+              <h4>Case Studies</h4>
+              <p>Manage project success stories</p>
+            </div>
+          </a>
+          <a href="portfolio.html" class="quick-link-card">
+            <div class="quick-link-icon" style="background: rgba(200,169,110,0.08); color: var(--admin-gold);">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <div class="quick-link-info">
+              <h4>Portfolio</h4>
+              <p>Manage featured projects gallery</p>
+            </div>
+          </a>
+          <a href="pricing.html" class="quick-link-card">
+            <div class="quick-link-icon" style="background: rgba(52,211,153,0.08); color: #34d399;">
+              <i class="fa-solid fa-tags"></i>
+            </div>
+            <div class="quick-link-info">
+              <h4>Pricing</h4>
+              <p>Manage Hi Papa Cloud plans</p>
+            </div>
+          </a>
+          <a href="../index.html" class="quick-link-card" target="_blank">
+            <div class="quick-link-icon" style="background: rgba(255,255,255,0.04); color: var(--admin-text-muted);">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </div>
+            <div class="quick-link-info">
+              <h4>Live Website</h4>
+              <p>Preview sannainnovations.com</p>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="../js/cms-data.js"></script>
+  <script>
+    const loginScreen = document.getElementById('login-screen');
+    const adminApp = document.getElementById('admin-app');
+    const loginForm = document.getElementById('login-form');
+    const loginError = document.getElementById('login-error');
+    const logoutBtn = document.getElementById('logout-btn');
+
+    function showDashboard() {
+      loginScreen.style.display = 'none';
+      adminApp.style.display = 'flex';
+      loadStats();
+    }
+
+    // Check if already logged in
+    if (SannaCMS.auth.isLoggedIn()) {
+      showDashboard();
+    }
+
+    // Login form submit
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pw = document.getElementById('admin-password').value;
+      const success = await SannaCMS.auth.login(pw);
+      if (success) {
+        loginError.classList.remove('show');
+        showDashboard();
+      } else {
+        loginError.classList.add('show');
+        document.getElementById('admin-password').value = '';
+        document.getElementById('admin-password').focus();
+      }
+    });
+
+    // Logout
+    logoutBtn.addEventListener('click', () => {
+      SannaCMS.auth.logout();
+      adminApp.style.display = 'none';
+      loginScreen.style.display = 'flex';
+    });
+
+    // Load dashboard stats
+    function loadStats() {
+      document.getElementById('stat-blogs').textContent = SannaCMS.blogs.list().length;
+      document.getElementById('stat-testimonials').textContent = SannaCMS.testimonials.list().length;
+      document.getElementById('stat-cases').textContent = SannaCMS.caseStudies.list().length;
+      document.getElementById('stat-portfolio').textContent = SannaCMS.portfolio.list().length;
+    }
+  </script>
+</body>
+</html>

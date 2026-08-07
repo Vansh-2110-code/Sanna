@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Innovation Lab — AI &amp; Deep Tech R&amp;D | Sanna Innovations</title>
+  <meta name="description" content="Sanna Innovations R&amp;D Lab — frontier research in AI/ML, blockchain, quantitative trading algorithms, and computer vision computer vision automation." />
+  <link rel="canonical" href="https://sannainnovations.com/lab.html" />
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Innovation Lab — AI &amp; Deep Tech R&amp;D | Sanna Innovations">
+  <meta property="og:description" content="Frontier R&D research in Artificial Intelligence, Quantitative Models, and Computer Vision by Sanna Innovations.">
+  <meta property="og:url" content="https://sannainnovations.com/lab.html">
+  <meta property="og:image" content="https://sannainnovations.com/sanna_logo_new_trans.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Innovation Lab — AI R&amp;D | Sanna Innovations">
+  <meta name="twitter:description" content="Deep tech research powering the next generation of enterprise AI applications.">
+  <meta name="twitter:image" content="https://sannainnovations.com/sanna_logo_new_trans.png">
+
+  <!-- JSON-LD Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ResearchOrganization",
+        "@id": "https://sannainnovations.com/lab.html#research",
+        "name": "Sanna Innovation Lab R&D",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Sanna Innovations",
+          "url": "https://sannainnovations.com"
+        },
+        "description": "Frontier research unit specializing in Machine Learning, Computer Vision, Quantitative Finance, and Distributed Systems.",
+        "url": "https://sannainnovations.com/lab.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://sannainnovations.com/lab.html#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sannainnovations.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Innovation Lab", "item": "https://sannainnovations.com/lab.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/global.css" />
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* --- Scroll Animations --- */
+    .animate-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-in.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .animate-left {
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-left.in-view {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .animate-right {
+      opacity: 0;
+      transform: translateX(30px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-right.in-view {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .animate-scale {
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-scale.in-view {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .d1 { transition-delay: 0.1s !important; }
+    .d2 { transition-delay: 0.2s !important; }
+    .d3 { transition-delay: 0.3s !important; }
+    .d4 { transition-delay: 0.4s !important; }
+    .d5 { transition-delay: 0.5s !important; }
+
+    /* Neural network hero background */
+    .lab-hero {
+      position: relative;
+      padding: 160px 2rem 80px;
+      text-align: center;
+      overflow: hidden;
+      background: radial-gradient(circle at bottom left, var(--color-primary-light) 0%, #e2e4e8 100%);
+    }
+    .neural-hero-wrapper { position:absolute; inset:0; pointer-events:none; }
+    #neural-canvas { width: 100%; height: 100%; display: block; opacity: 0.85; }
+
+    /* Capability matrix cards */
+    .capability-card {
+      background: var(--glass-bg-light);
+      border: 1px solid var(--glass-border-light);
+      border-radius: var(--border-radius-lg);
+      overflow: hidden;
+      transition: var(--transition-smooth);
+      position: relative;
+      box-shadow: var(--glass-shadow);
+    }
+    .capability-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 4px;
+      background: var(--cap-color, var(--color-primary-dark));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.45s ease;
+    }
+    .capability-card:hover::before { transform: scaleX(1); }
+    .capability-card:hover {
+      background: var(--color-white);
+      transform: translateY(-8px);
+      border-color: var(--color-accent);
+      box-shadow: 0 20px 50px rgba(var(--color-primary-dark-rgb), 0.12);
+    }
+    .cap-header {
+      padding: 30px;
+      border-bottom: 1px solid var(--color-border-light);
+      display: flex; gap: 20px; align-items: flex-start;
+    }
+    .cap-icon {
+      width: 60px; height: 60px;
+      border-radius: var(--border-radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      background: rgba(var(--color-primary-dark-rgb), 0.06);
+      border: 1px solid var(--color-border-light);
+      flex-shrink: 0;
+    }
+    .cap-body { padding: 30px; }
+    
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--glass-bg-light);
+      border: 1px solid var(--glass-border-light);
+      color: var(--color-charcoal);
+      margin-bottom: 8px;
+    }
+    .tag-gold   { border-color: var(--color-primary-dark); color: var(--color-primary-dark); }
+    .tag-crimson{ border-color: var(--color-accent); color: var(--color-accent); }
+    .tag-blue   { border-color: var(--color-primary-dark); color: var(--color-primary-dark); }
+
+    .cap-tech-list { display:flex;flex-wrap:wrap;gap:8px;margin-top:20px; }
+    .cap-tech {
+      background: rgba(var(--color-primary-dark-rgb), 0.04);
+      border: 1px solid var(--color-border-light);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--color-primary-dark);
+      font-family: monospace;
+    }
+
+    .research-area {
+      background: var(--glass-bg-light);
+      border: 1px solid var(--glass-border-light);
+      border-radius: var(--border-radius-md);
+      padding: 20px 24px;
+      display: flex; align-items: center; gap: 15px;
+      transition: var(--transition-smooth);
+      box-shadow: var(--glass-shadow);
+    }
+    .research-area:hover {
+      background: var(--color-white);
+      border-color: var(--color-accent);
+      transform: translateX(8px);
+      box-shadow: 0 10px 20px rgba(var(--color-primary-dark-rgb), 0.08);
+    }
+    .research-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: neuralPulse 2s ease-in-out infinite;
+    }
+    @keyframes neuralPulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.3); opacity: 1; }
+    }
+
+    .patent-card {
+      background: var(--glass-bg-light);
+      border: 1px solid var(--glass-border-light);
+      border-radius: var(--border-radius-md);
+      padding: 25px;
+      text-align: center;
+      transition: var(--transition-smooth);
+      box-shadow: var(--glass-shadow);
+    }
+    .patent-card:hover {
+      background: var(--color-white);
+      border-color: var(--color-accent);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 25px rgba(var(--color-primary-dark-rgb), 0.08);
+    }
+
+    @media (max-width: 990px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .lab-hero-grid {
+        grid-template-columns: 1fr !important;
+        gap: 40px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. PRE-LOADER -->
+  <div id="preloader">
+    <canvas id="preloader-canvas"></canvas>
+    <div id="preloader-text">Sanna <span>Innovations</span></div>
+  </div>
+
+  <!-- 2. GLOBAL STICKY STICKY NAVIGATION -->
+      <header class="header-nav">
+    <div class="logo-container">
+      <a href="/">
+        <img src="sanna_logo_new_trans.png" alt="Sanna Innovations Logo" class="logo-img">
+      </a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle Menu" id="hamburger-menu">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <ul class="nav-menu">
+      <li><a href="/" class="nav-link">Home</a></li>
+      <li><a href="solutions" class="nav-link">Solutions</a></li>
+      <li><a href="astra" class="nav-link">Astra Suite</a></li>
+      <li><a href="hipapa" class="nav-link">Hi Papa</a></li>
+      <li><a href="digital" class="nav-link">Digital</a></li>
+      <li><a href="lab" class="nav-link active">Lab</a></li>
+      <li><a href="services" class="nav-link">Services</a></li>
+      <li><a href="industries" class="nav-link">Industries</a></li>
+      <li><a href="blog" class="nav-link">Blog</a></li>
+      <li><a href="portfolio" class="nav-link">Portfolio</a></li>
+      <li><a href="case-studies" class="nav-link">Case Studies</a></li>
+      <li><a href="solutions#contact" class="nav-cta">Architects</a></li>
+    </ul>
+  </header>
+
+  <!-- HERO with Neural Network Canvas -->
+  <header class="lab-hero" aria-label="Innovation Lab">
+    <div class="neural-hero-wrapper">
+      <canvas id="neural-canvas" aria-hidden="true"></canvas>
+    </div>
+    <div style="position:relative;z-index:2;">
+      <span class="section-tag animate-in">🔬 Innovation Lab — R&amp;D</span>
+      <h1 class="animate-in d1" style="margin-top:1rem;">
+        The Engine of <span style="color: var(--color-accent);">Tomorrow's Intelligence</span>
+      </h1>
+      <p class="animate-in d2" style="color:var(--color-gray);max-width:640px;margin:1.25rem auto 0;font-size:1.05rem;line-height:1.8;">
+        Our Research &amp; Development division operates at the absolute frontier — pushing the boundaries of AI, blockchain, algorithmic trading, and computer vision to build the technologies that will define the next decade of enterprise intelligence.
+      </p>
+      <div style="display:flex;gap:1.5rem;justify-content:center;margin-top:2rem;flex-wrap:wrap;" class="animate-in d3">
+        <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.9rem;color:var(--color-charcoal);font-weight:700;">
+          <span style="color:var(--color-accent);">●</span> 40+ Research Scientists
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.9rem;color:var(--color-charcoal);font-weight:700;">
+          <span style="color:var(--color-primary-dark);">●</span> 15 Active R&amp;D Projects
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.9rem;color:var(--color-charcoal);font-weight:700;">
+          <span style="color:var(--color-accent);">●</span> 8 Patent Applications Filed
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- CAPABILITY MATRIX -->
+    <section class="section light-section">
+      <div class="container">
+        <div class="section-header text-center animate-in">
+          <span class="section-tag">Technical Capabilities</span>
+          <h2 class="section-title">Deep-Tech <span style="color: var(--color-accent);">Capability Matrix</span></h2>
+          <p class="section-desc">Four frontier domains where Sanna's R&amp;D team is actively building tomorrow's enterprise solutions.</p>
+        </div>
+
+        <div class="grid-2" style="gap:24px; display: grid; grid-template-columns: repeat(2, 1fr);">
+
+          <!-- AI & ML -->
+          <div class="capability-card animate-in d1" style="--cap-color: var(--color-primary-dark);">
+            <div class="cap-header">
+              <div class="cap-icon">🧠</div>
+              <div>
+                <span class="tag tag-gold">Primary Domain</span>
+                <h3 style="font-family: var(--font-heading); font-size:1.4rem; font-weight: 700; color: var(--color-charcoal);">Artificial Intelligence &amp; Machine Learning</h3>
+              </div>
+            </div>
+            <div class="cap-body">
+              <p style="color:var(--color-gray);line-height:1.75;margin-bottom:20px;font-size:0.95rem;">
+                From classical ML to large language models — our AI research team engineers models that solve complex real-world problems with state-of-the-art accuracy, interpretability, and efficiency.
+              </p>
+              <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px;">
+                <div style="display:flex;align-items:flex-start;gap:10px;font-size:0.88rem;color:var(--color-gray);">
+                  <span style="color:var(--color-accent);flex-shrink:0;margin-top:2px;">◆</span>
+                  <div><strong style="color:var(--color-primary-dark);">Large Language Models (LLM)</strong> — Fine-tuned domain-specific models for enterprise use cases including legal, medical, and financial verticals</div>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:10px;font-size:0.88rem;color:var(--color-gray);">
+                  <span style="color:var(--color-accent);flex-shrink:0;margin-top:2px;">◆</span>
+                  <div><strong style="color:var(--color-primary-dark);">Reinforcement Learning</strong> — Autonomous decision-making systems for supply chain, logistics, and resource optimization</div>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:10px;font-size:0.88rem;color:var(--color-gray);">
+                  <span style="color:var(--color-accent);flex-shrink:0;margin-top:2px;">◆</span>
+                  <div><strong style="color:var(--color-primary-dark);">Federated Learning</strong> — Privacy-preserving distributed AI training without exposing raw data</div>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:10px;font-size:0.88rem;color:var(--color-gray);">
+                  <span style="color:var(--color-accent);flex-shrink:0;margin-top:2px;">◆</span>
+                  <div><strong style="color:var(--color-primary-dark);">Explainable AI (XAI)</strong> — Making AI decisions transparent, auditable, and regulatory compliant</div>
+                </div>
+              </div>
+              <div class="cap-tech-list">
+                <span class="cap-tech">PyTorch</span><span class="cap-tech">TensorFlow</span>
+                <span class="cap-tech">LangChain</span><span class="cap-tech">HuggingFace</span>
+                <span class="cap-tech">ONNX</span><span class="cap-tech">Ray</span>
+                <span class="cap-tech">MLflow</span><span class="cap-tech">Triton Inference</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Blockchain & Web3 -->
+          <div class="capability-card animate-in d2" style="--cap-color: var(--color-accent);">
+            <div class="cap-header">
+              <div class="cap-icon">⛓️</div>
+              <div>
+                <span class="tag tag-crimson">Decentralized Tech</span>
+                <h3 style="font-family: var(--font-heading); font-size:1.4rem; font-weight: 700; color: var(--color-charcoal);">Blockchain &amp; Web3</h3>
+              </div>
+            </div>
+            <div class="cap-body">
+              <p style="color:var(--color-gray);line-height:1.75;margin-bottom:20px;font-size:0.95rem;">
+                Building the decentralized infrastructure of tomorrow — from enterprise-grade smart contracts to cross-chain interoperability protocols and tokenized asset management platforms.
+              </p>
+              <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px;">
+                <div style="display:flex;align-items:flex-start;gap:10px;font-size:0.88rem;color:var(--color-gray);">
+                  <span style="color:var(--color-accent);flex-shrink:0;margin-top:2px;">◆</span>
+                  <div><strong style="color:var(--color-accent);">Smart Contract Engineering</strong> — Audited, gas-optimized contracts for DeFi, NFT, and enterprise supply chain applications</div>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:10px;font-size:0.88rem;color:var(--color-gray);">
+                  <span style="color:var(--color-accent);flex-shrink:0;margin-top:2px;">◆</span>
+                  <div><strong style="color:var(--color-accent);">Private Blockchain Networks</strong> — Hyperledger Fabric and Quorum implementations for enterprise consortiums</div>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:10px;font-size:0.88rem;color:var(--color-gray);">
+                  <span style="color:var(--color-accent);flex-shrink:0;margin-top:2px;">◆</span>
+                  <div><strong style="color:var(--color-accent);">Tokenization Platforms</strong> — Real-world asset (RWA) tokenization for real estate, commodities, and equity</div>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:10px;font-size:0.88rem;color:var(--color-gray);">
+                  <span style="color:var(--color-accent);flex-shrink:0;margin-top:2px;">◆</span>
+                  <div><strong style="color:var(--color-accent);">Zero-Knowledge Proofs</strong> — Privacy-preserving verification for identity, payments, and compliance</div>
+                </div>
+              </div>
+              <div class="cap-tech-list">
+                <span class="cap-tech">Solidity</span><span class="cap-tech">Ethereum / Polygon</span>
+                <span class="cap-tech">Hyperledger</span><span class="cap-tech">Rust (Solana)</span>
+                <span class="cap-tech">IPFS</span><span class="cap-tech">The Graph</span>
+                <span class="cap-tech">Hardhat</span><span class="cap-tech">ZK-SNARKs</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trading Algorithms -->
+          <div class="capability-card animate-in d3" style="--cap-color: var(--color-primary-dark);">
+            <div class="cap-header">
+              <div class="cap-icon">📊</div>
+              <div>
+                <span class="tag tag-blue">FinTech Research</span>
+                <h3 style="font-family: var(--font-heading); font-size:1.4rem; font-weight: 700; color: var(--color-charcoal);">Trading Algorithms</h3>
+              </div>
+            </div>
+            <div class="cap-body">
+              <p style="color:var(--color-gray);line-height:1.75;margin-bottom:20px;font-size:0.95rem;">
+                Quantitative research meets institutional-grade algorithmic execution — our Astra Quant team builds alpha-generating strategies at microsecond latency with AI-driven signal intelligence.
+              </p>
+              <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px;">
+                <div style="display:flex;align-items:flex-start;gap:10px;font-size:0.88rem;color:var(--color-gray);">
+                  <span style="color:var(--color-accent);flex-shrink:0;margin-top:2px;">◆</span>
+                  <div><strong style="color:var(--color-primary-dark);">High-Frequency Trading (HFT)</strong> — Sub-millisecond execution engines with co-location support for equity markets</div>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:10px;font-size:0.88rem;color:var(--color-gray);">
+                  <span style="color:var(--color-accent);flex-shrink:0;margin-top:2px;">◆</span>
+                  <div><strong style="color:var(--color-primary-dark);">Statistical Arbitrage</strong> — Pair trading, mean reversion, and momentum strategies with adaptive risk controls</div>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:10px;font-size:0.88rem;color:var(--color-gray);">
+                  <span style="color:var(--color-accent);flex-shrink:0;margin-top:2px;">◆</span>
+                  <div><strong style="color:var(--color-primary-dark);">AI-Powered Signal Generation</strong> — NLP-driven sentiment analysis and alternative data integration for alpha discovery</div>
+                </div>
+              </div>
+              <div class="cap-tech-list">
+                <span class="cap-tech">Python (Quantlib)</span><span class="cap-tech">C++ (Execution)</span>
+                <span class="cap-tech">FIX Protocol</span><span class="cap-tech">CUDA (GPU)</span>
+                <span class="cap-tech">Kafka</span><span class="cap-tech">Redis</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Computer Vision -->
+          <div class="capability-card animate-in d4" style="--cap-color: var(--color-accent);">
+            <div class="cap-header">
+              <div class="cap-icon">👁️</div>
+              <div>
+                <span class="tag tag-gold">Perception AI</span>
+                <h3 style="font-family: var(--font-heading); font-size:1.4rem; font-weight: 700; color: var(--color-charcoal);">Computer Vision &amp; Automation</h3>
+              </div>
+            </div>
+            <div class="cap-body">
+              <p style="color:var(--color-gray);line-height:1.75;margin-bottom:20px;font-size:0.95rem;">
+                Teaching machines to see and understand the physical world — enabling intelligent automation for manufacturing, security, healthcare, and retail inspection at enterprise scale.
+              </p>
+              <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px;">
+                <div style="display:flex;align-items:flex-start;gap:10px;font-size:0.88rem;color:var(--color-gray);">
+                  <span style="color:var(--color-accent);flex-shrink:0;margin-top:2px;">◆</span>
+                  <div><strong style="color:var(--color-accent);">Object Detection &amp; Tracking</strong> — Real-time multi-object tracking with YOLO v9 and transformer-based architectures</div>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:10px;font-size:0.88rem;color:var(--color-gray);">
+                  <span style="color:var(--color-accent);flex-shrink:0;margin-top:2px;">◆</span>
+                  <div><strong style="color:var(--color-accent);">Quality Inspection Systems</strong> — Automated defect detection for manufacturing lines with &gt;99.5% precision</div>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:10px;font-size:0.88rem;color:var(--color-gray);">
+                  <span style="color:var(--color-accent);flex-shrink:0;margin-top:2px;">◆</span>
+                  <div><strong style="color:var(--color-accent);">Intelligent Surveillance</strong> — Behavior analysis, crowd monitoring, and anomaly detection for smart cities</div>
+                </div>
+              </div>
+              <div class="cap-tech-list">
+                <span class="cap-tech">OpenCV</span><span class="cap-tech">YOLO v9</span>
+                <span class="cap-tech">PyTorch Vision</span><span class="cap-tech">NVIDIA Jetson</span>
+                <span class="cap-tech">MediaPipe</span><span class="cap-tech">TensorRT</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH AREAS -->
+    <section class="section dark-section">
+      <div class="container">
+        <div class="lab-hero-grid" style="display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center;">
+          <div class="animate-left">
+            <span class="section-tag">🔭 Active Research</span>
+            <h2 class="section-title" style="margin-top:1rem;">Current <span style="color: var(--color-accent);">Research Frontiers</span></h2>
+            <p style="color:var(--color-gray);font-size:0.95rem;line-height:1.8;margin-bottom:2rem;">
+              Our scientists are actively publishing and prototyping across these emerging domains — research that will become tomorrow's Sanna product features.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:15px;">
+              <div class="research-area animate-in d1">
+                <div class="research-dot" style="background:var(--color-primary-dark);"></div>
+                <div>
+                  <div style="font-weight:700;font-size:0.95rem;color:var(--color-charcoal);">Multimodal AI Agents</div>
+                  <div style="font-size:0.82rem;color:var(--color-gray);">LLM + vision + action — autonomous enterprise agents</div>
+                </div>
+              </div>
+              <div class="research-area animate-in d2">
+                <div class="research-dot" style="background:var(--color-accent);"></div>
+                <div>
+                  <div style="font-weight:700;font-size:0.95rem;color:var(--color-charcoal);">Quantum-Resistant Cryptography</div>
+                  <div style="font-size:0.82rem;color:var(--color-gray);">Post-quantum security for enterprise infrastructure</div>
+                </div>
+              </div>
+              <div class="research-area animate-in d3">
+                <div class="research-dot" style="background:var(--color-primary-dark);"></div>
+                <div>
+                  <div style="font-weight:700;font-size:0.95rem;color:var(--color-charcoal);">AI for Drug Discovery</div>
+                  <div style="font-size:0.82rem;color:var(--color-gray);">Protein folding &amp; molecular simulation for pharma</div>
+                </div>
+              </div>
+              <div class="research-area animate-in d4">
+                <div class="research-dot" style="background:var(--color-accent);"></div>
+                <div>
+                  <div style="font-weight:700;font-size:0.95rem;color:var(--color-charcoal);">Edge AI Inference</div>
+                  <div style="font-size:0.82rem;color:var(--color-gray);">Sub-5ms model inference on IoT &amp; edge devices</div>
+                </div>
+              </div>
+              <div class="research-area animate-in d5">
+                <div class="research-dot" style="background:var(--color-primary-dark);"></div>
+                <div>
+                  <div style="font-weight:700;font-size:0.95rem;color:var(--color-charcoal);">Synthetic Data Generation</div>
+                  <div style="font-size:0.82rem;color:var(--color-gray);">GAN &amp; diffusion-based training data for privacy-safe ML</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="animate-right">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+              <div class="patent-card">
+                <div style="font-size:2rem;margin-bottom:10px;">📜</div>
+                <div style="font-family:var(--font-heading);font-size:2.2rem;font-weight:800;color: var(--color-primary-dark);line-height:1.1;">8</div>
+                <div style="font-size:0.85rem;color:var(--color-gray);margin-top:6px;font-weight:600;">Patents Filed</div>
+              </div>
+              <div class="patent-card">
+                <div style="font-size:2rem;margin-bottom:10px;">📄</div>
+                <div style="font-family:var(--font-heading);font-size:2.2rem;font-weight:800;color: var(--color-primary-dark);line-height:1.1;">23</div>
+                <div style="font-size:0.85rem;color:var(--color-gray);margin-top:6px;font-weight:600;">Papers Published</div>
+              </div>
+              <div class="patent-card">
+                <div style="font-size:2rem;margin-bottom:10px;">🏆</div>
+                <div style="font-family:var(--font-heading);font-size:2.2rem;font-weight:800;color: var(--color-primary-dark);line-height:1.1;">5</div>
+                <div style="font-size:0.85rem;color:var(--color-gray);margin-top:6px;font-weight:600;">Industry Awards</div>
+              </div>
+              <div class="patent-card">
+                <div style="font-size:2rem;margin-bottom:10px;">🔬</div>
+                <div style="font-family:var(--font-heading);font-size:2.2rem;font-weight:800;color: var(--color-primary-dark);line-height:1.1;">15</div>
+                <div style="font-size:0.85rem;color:var(--color-gray);margin-top:6px;font-weight:600;">Active Projects</div>
+              </div>
+            </div>
+            <div class="glass-panel" style="margin-top:25px;padding:30px;border-color:var(--color-border-light);">
+              <div style="font-size:0.8rem;color:var(--color-accent);font-weight:700;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:10px;">Innovation Partnership</div>
+              <p style="font-size:0.92rem;color:var(--color-gray);line-height:1.65;margin-bottom:20px;">
+                Partner with our R&amp;D lab to co-develop breakthrough solutions. We offer research partnerships, proof-of-concept sprints, and technology licensing.
+              </p>
+              <a href="solutions#contact" class="btn btn-primary" id="lab-partner-btn">Become a Research Partner</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand Info -->
+        <div class="footer-brand animate-in">
+          <img src="sanna_logo_new_trans.png" alt="Sanna Innovations Logo" class="footer-logo">
+          <p class="footer-tagline">Sanna Innovations - Delivering Reality...</p>
+        </div>
+
+        <!-- Ecosystem Links -->
+        <div class="footer-col animate-in d1">
+          <h4>Ecosystem</h4>
+          <ul class="footer-links">
+            <li><a href="solutions">Tech Solutions</a></li>
+            <li><a href="astra">Astra AI Suite</a></li>
+            <li><a href="hipapa">Hi Papa Cloud</a></li>
+            <li><a href="digital">Digital Growth</a></li>
+          </ul>
+        </div>
+
+        <!-- Innovation & Operations Links -->
+        <div class="footer-col animate-in d2">
+          <h4>Innovation &amp; Operations</h4>
+          <ul class="footer-links">
+            <li><a href="lab">Innovation Lab</a></li>
+            <li><a href="services">Business Services</a></li>
+            <li><a href="industries">Industries Served</a></li>
+          </ul>
+        </div>
+
+        <!-- Connect Info -->
+        <div class="footer-col animate-in d3">
+          <h4>Connect</h4>
+          <div class="footer-contact-info">
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span>connect@sannainnovations.com</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-phone"></i>
+              <span>+91 99727 88225</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>1203, 1st A Main Rd, Govindaraja Nagar Ward, MC Layout, Vijayanagar, Bengaluru, Karnataka
+                560040</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom animate-in">
+        <p>&copy; 2026 Sanna Innovations. All Rights Reserved. | <a href="admin/index.html">CMS Dashboard</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
+        <div class="built-badge">BUILT IN INDIA. IMPACTING THE WORLD.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/cms-data.js"></script>
+  <script src="js/seo-injector.js"></script>
+  <script src="js/global.js"></script>
+  <script src="js/canvas-animations.js"></script>
+  <script src="js/neural-canvas.js"></script>
+</body>
+</html>

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Posts — Sanna CMS</title>
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ── Blog Cover Image Upload ──────────────────────────────── */
+    .cover-upload-wrap { display: flex; flex-direction: column; gap: 10px; }
+    .cover-upload-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: var(--radius-sm);
+      border: 1.5px dashed var(--admin-border);
+      background: rgba(255,255,255,0.02);
+      color: var(--admin-text-muted); font-size: 0.87rem; font-weight: 600;
+      cursor: pointer; transition: border-color 0.2s, background 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .cover-upload-btn:hover { border-color: var(--admin-accent); background: rgba(228,37,37,0.04); color: var(--admin-accent); }
+    .cover-upload-btn input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .cover-preview-box {
+      display: none; position: relative;
+      border-radius: var(--radius-sm); overflow: hidden;
+      border: 1px solid var(--admin-border);
+      background: var(--admin-surface-2);
+    }
+    .cover-preview-box.has-img { display: block; }
+    .cover-preview-box img { width: 100%; max-height: 180px; object-fit: cover; display: block; }
+    .cover-preview-actions {
+      position: absolute; top: 8px; right: 8px; display: flex; gap: 6px;
+    }
+    .cover-act-btn {
+      background: rgba(0,0,0,0.65); border: none; border-radius: 6px;
+      color: #fff; font-size: 0.75rem; padding: 5px 10px; cursor: pointer;
+      display: flex; align-items: center; gap: 5px; transition: background 0.2s;
+    }
+    .cover-act-btn:hover { background: var(--admin-danger); }
+    .cover-act-btn.change { background: rgba(228,37,37,0.75); }
+    .cover-act-btn.change:hover { background: var(--admin-accent); }
+  </style>
+</head>
+<body>
+<div class="admin-layout">
+
+  <aside class="admin-sidebar">
+    <div class="sidebar-brand">
+      <img src="../sanna_logo_new_trans.png" alt="Sanna Logo">
+      <div class="sidebar-brand-text">Sanna CMS<span>Admin Panel</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <a href="index.html" class="sidebar-nav-item"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+      <a href="../index.html" class="sidebar-nav-item" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Live Site</a>
+      <div class="nav-section-label">Content</div>
+      <a href="seo.html" class="sidebar-nav-item"><i class="fa-solid fa-magnifying-glass-chart"></i> SEO Manager</a>
+      <a href="blogs.html" class="sidebar-nav-item active"><i class="fa-solid fa-newspaper"></i> Blog Posts</a>
+      <a href="testimonials.html" class="sidebar-nav-item"><i class="fa-solid fa-comment-dots"></i> Testimonials</a>
+      <a href="case-studies.html" class="sidebar-nav-item"><i class="fa-solid fa-briefcase"></i> Case Studies</a>
+      <a href="portfolio.html" class="sidebar-nav-item"><i class="fa-solid fa-layer-group"></i> Portfolio</a>
+      <a href="pricing.html" class="sidebar-nav-item"><i class="fa-solid fa-tags"></i> Pricing</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="sidebar-logout" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <span class="admin-header-title">Blog Posts</span>
+      <div class="admin-header-actions">
+        <button class="header-btn" id="sync-server-btn" onclick="syncServerData()" style="background: rgba(52,211,153,0.15); color: #10b981; border: 1px solid rgba(52,211,153,0.3); padding: 8px 16px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;" title="Push all browser posts to live server database"><i class="fa-solid fa-cloud-arrow-up"></i> Sync to Live Server</button>
+        <a href="../blog.html" class="view-site-link" target="_blank"><i class="fa-solid fa-eye"></i> View Blog</a>
+        <button class="header-btn primary" id="new-post-btn"><i class="fa-solid fa-plus"></i> New Post</button>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div class="section-hdr">
+        <div class="section-hdr-text">
+          <h1>Blog Posts</h1>
+          <p>Create, edit, and manage all blog articles. Toggle publish status to show/hide on the website.</p>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <div class="table-header">
+          <span class="table-title">All Posts</span>
+          <div class="table-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="search-input" placeholder="Search posts...">
+          </div>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Author</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="blogs-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Blog Form Modal -->
+<div class="modal-overlay" id="blog-modal">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <span class="modal-title" id="modal-title-text">New Blog Post</span>
+      <button class="modal-close" id="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="blog-id">
+      <div class="form-grid">
+        <div class="field full">
+          <label>Post Title *</label>
+          <input type="text" id="blog-title" placeholder="Enter blog post title">
+        </div>
+        <div class="field full">
+          <label>URL Slug *</label>
+          <input type="text" id="blog-slug" placeholder="url-friendly-slug">
+          <div class="field-hint">Auto-generated from title. Edit manually if needed.</div>
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <input type="text" id="blog-category" list="category-list" placeholder="e.g. Artificial Intelligence">
+          <datalist id="category-list"></datalist>
+        </div>
+        <div class="field">
+          <label>Author</label>
+          <input type="text" id="blog-author" placeholder="Author name">
+        </div>
+        <div class="field full">
+          <label>Excerpt / Summary *</label>
+          <textarea id="blog-excerpt" rows="3" placeholder="Short description shown in blog listing (2-3 sentences)"></textarea>
+        </div>
+        <div class="field full">
+          <label>Body Content (HTML supported)</label>
+          <textarea id="blog-body" class="tall" placeholder="Full blog post content. You can use HTML tags like &lt;h2&gt;, &lt;p&gt;, &lt;strong&gt;, &lt;ul&gt; etc."></textarea>
+        </div>
+        <div class="field full">
+          <label>Cover Image</label>
+          <div class="cover-upload-wrap">
+            <label class="cover-upload-btn">
+              <i class="fa-solid fa-image"></i> Upload Cover Image from Device
+              <input type="file" id="blog-cover-file" accept="image/*">
+            </label>
+            <div class="cover-preview-box" id="cover-preview-box">
+              <img id="cover-preview-img" src="" alt="Cover preview">
+              <div class="cover-preview-actions">
+                <label class="cover-act-btn change">
+                  <i class="fa-solid fa-pen"></i> Change
+                  <input type="file" id="blog-cover-change" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer;">
+                </label>
+                <button class="cover-act-btn" id="cover-clear-btn" type="button">
+                  <i class="fa-solid fa-xmark"></i> Remove
+                </button>
+              </div>
+            </div>
+            <input type="hidden" id="blog-cover">
+          </div>
+        </div>
+        <div class="field full">
+          <label>Tags (press Enter or comma to add)</label>
+          <div class="tags-input-wrap" id="tags-wrap">
+            <input type="text" class="tag-actual-input" id="tags-input" placeholder="Add tag...">
+          </div>
+          <input type="hidden" id="blog-tags">
+        </div>
+        <div class="field full">
+          <div class="toggle-field">
+            <label class="toggle-switch">
+              <input type="checkbox" id="blog-published">
+              <span class="toggle-slider"></span>
+            </label>
+            <span class="toggle-label">Publish this post (visible on website)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="cancel-btn">Cancel</button>
+      <button class="btn btn-primary" id="save-btn"><i class="fa-solid fa-floppy-disk"></i> Save Post</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Delete Dialog -->
+<div class="confirm-overlay" id="confirm-overlay">
+  <div class="confirm-box">
+    <div class="confirm-icon">🗑️</div>
+    <div class="confirm-title">Delete Post?</div>
+    <div class="confirm-desc">This will permanently delete this blog post. This action cannot be undone.</div>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" id="confirm-cancel">Cancel</button>
+      <button class="btn btn-danger" id="confirm-delete">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="../js/cms-data.js"></script>
+<script>
+  if (!SannaCMS.auth.isLoggedIn()) window.location.href = 'index.html';
+  document.getElementById('logout-btn').addEventListener('click', () => { SannaCMS.auth.logout(); window.location.href = 'index.html'; });
+
+  window.syncServerData = function() {
+    showToast('Syncing all blog posts to live server database...', 'info');
+    if (typeof SannaCMS.syncAllToServer === 'function') {
+      SannaCMS.syncAllToServer()
+        .then(() => showToast('All blog posts successfully synced & saved to server!', 'success'))
+        .catch(err => showToast('Sync failed: ' + err.message, 'error'));
+    } else {
+      showToast('Sync method ready.', 'info');
+    }
+  };
+
+  let tags = [];
+  let deleteTargetId = null;
+
+  // --- Toast ---
+  function showToast(msg, type = 'success') {
+    const icons = { success: 'fa-circle-check', error: 'fa-circle-xmark', info: 'fa-circle-info' };
+    const t = document.createElement('div');
+    t.className = `toast ${type}`;
+    t.innerHTML = `<i class="fa-solid ${icons[type]}"></i><span class="toast-text">${msg}</span>`;
+    document.getElementById('toast-container').appendChild(t);
+    setTimeout(() => { t.style.animation = 'toastOut 0.3s ease forwards'; setTimeout(() => t.remove(), 300); }, 3500);
+  }
+
+  // --- Cover Image Upload ---
+  function setCoverPreview(src) {
+    const previewBox = document.getElementById('cover-preview-box');
+    const previewImg = document.getElementById('cover-preview-img');
+    const hiddenInput = document.getElementById('blog-cover');
+    if (src) {
+      previewImg.src = src;
+      previewBox.classList.add('has-img');
+      hiddenInput.value = src;
+    } else {
+      previewImg.src = '';
+      previewBox.classList.remove('has-img');
+      hiddenInput.value = '';
+    }
+  }
+
+  function handleCoverFile(file) {
+    if (!file || !file.type.startsWith('image/')) { showToast('Please select a valid image file.', 'error'); return; }
+    if (file.size > 8 * 1024 * 1024) { showToast('Image too large (max 8MB).', 'error'); return; }
+    const reader = new FileReader();
+    reader.onload = e => { setCoverPreview(e.target.result); showToast('Cover image uploaded!', 'success'); };
+    reader.readAsDataURL(file);
+  }
+
+  document.getElementById('blog-cover-file').addEventListener('change', (e) => {
+    if (e.target.files[0]) handleCoverFile(e.target.files[0]);
+    e.target.value = '';
+  });
+  document.getElementById('blog-cover-change').addEventListener('change', (e) => {
+    if (e.target.files[0]) handleCoverFile(e.target.files[0]);
+    e.target.value = '';
+  });
+  document.getElementById('cover-clear-btn').addEventListener('click', () => setCoverPreview(''));
+
+  // --- Slug helper ---
+  function slugify(str) {
+    return str.toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').trim();
+  }
+
+  // --- Tags UI ---
+  function renderTags() {
+    const wrap = document.getElementById('tags-wrap');
+    const input = document.getElementById('tags-input');
+    wrap.querySelectorAll('.tag-chip').forEach(el => el.remove());
+    tags.forEach((tag, i) => {
+      const chip = document.createElement('div');
+      chip.className = 'tag-chip';
+      chip.innerHTML = `${tag} <button onclick="removeTag(${i})"><i class="fa-solid fa-xmark"></i></button>`;
+      wrap.insertBefore(chip, input);
+    });
+    document.getElementById('blog-tags').value = JSON.stringify(tags);
+  }
+
+  window.removeTag = function(i) { tags.splice(i, 1); renderTags(); };
+
+  document.getElementById('tags-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ',') {
+      e.preventDefault();
+      const val = e.target.value.trim().replace(/,$/, '');
+      if (val && !tags.includes(val)) { tags.push(val); renderTags(); }
+      e.target.value = '';
+    }
+  });
+  document.getElementById('tags-wrap').addEventListener('click', () => document.getElementById('tags-input').focus());
+
+  // --- Auto-slug from title ---
+  document.getElementById('blog-title').addEventListener('input', (e) => {
+    if (!document.getElementById('blog-id').value) {
+      document.getElementById('blog-slug').value = slugify(e.target.value);
+    }
+  });
+
+  // --- Render Table ---
+  function renderTable(filter = '') {
+    const tbody = document.getElementById('blogs-table-body');
+    let list = SannaCMS.blogs.list();
+    if (filter) list = list.filter(b => b.title.toLowerCase().includes(filter) || (b.category || '').toLowerCase().includes(filter));
+    
+    // Update category datalist
+    const dl = document.getElementById('category-list');
+    dl.innerHTML = SannaCMS.blogs.categories().map(c => `<option value="${c}">`).join('');
+
+    if (!list.length) {
+      tbody.innerHTML = `<tr class="empty-row"><td colspan="6"><i class="fa-solid fa-newspaper" style="font-size:2rem;margin-bottom:12px;display:block;color:var(--admin-text-dim)"></i>No blog posts yet. Create your first post!</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = list.map(b => `
+      <tr>
+        <td>
+          <strong style="display:block;margin-bottom:3px;">${b.title}</strong>
+          <span style="font-size:0.75rem;color:var(--admin-text-dim)">${b.slug}</span>
+        </td>
+        <td>${b.category ? `<span class="badge badge-accent">${b.category}</span>` : '—'}</td>
+        <td style="color:var(--admin-text-muted);font-size:0.88rem;">${b.author || '—'}</td>
+        <td>${b.published ? '<span class="badge badge-success">Published</span>' : '<span class="badge badge-draft">Draft</span>'}</td>
+        <td style="font-size:0.82rem;color:var(--admin-text-muted);white-space:nowrap;">${new Date(b.createdAt).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' })}</td>
+        <td>
+          <div class="row-actions">
+            <button class="action-btn" title="Edit" onclick="openEdit('${b.id}')"><i class="fa-solid fa-pen"></i></button>
+            <button class="action-btn" title="Toggle Publish" onclick="togglePublish('${b.id}')" style="color: ${b.published ? '#f59e0b' : '#34d399'}">
+              <i class="fa-solid ${b.published ? 'fa-eye-slash' : 'fa-eye'}"></i>
+            </button>
+            <button class="action-btn danger" title="Delete" onclick="confirmDelete('${b.id}')"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </td>
+      </tr>`).join('');
+  }
+
+  // --- Modal open/close ---
+  function openModal() { document.getElementById('blog-modal').classList.add('open'); }
+  function closeModal() { document.getElementById('blog-modal').classList.remove('open'); resetForm(); }
+
+  function resetForm() {
+    document.getElementById('blog-id').value = '';
+    document.getElementById('blog-title').value = '';
+    document.getElementById('blog-slug').value = '';
+    document.getElementById('blog-category').value = '';
+    document.getElementById('blog-author').value = '';
+    document.getElementById('blog-excerpt').value = '';
+    document.getElementById('blog-body').value = '';
+    setCoverPreview('');  // clear cover image preview
+    document.getElementById('blog-published').checked = true;
+    tags = []; renderTags();
+    document.getElementById('modal-title-text').textContent = 'New Blog Post';
+  }
+
+  document.getElementById('new-post-btn').addEventListener('click', () => { resetForm(); openModal(); });
+  document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+  document.getElementById('cancel-btn').addEventListener('click', closeModal);
+  document.getElementById('blog-modal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeModal(); });
+
+  window.openEdit = function(id) {
+    const b = SannaCMS.blogs.get(id);
+    if (!b) return;
+    document.getElementById('blog-id').value = b.id;
+    document.getElementById('blog-title').value = b.title;
+    document.getElementById('blog-slug').value = b.slug;
+    document.getElementById('blog-category').value = b.category || '';
+    document.getElementById('blog-author').value = b.author || '';
+    document.getElementById('blog-excerpt').value = b.excerpt || '';
+    document.getElementById('blog-body').value = b.body || '';
+    setCoverPreview(b.coverImage || '');  // show existing cover image
+    document.getElementById('blog-published').checked = !!b.published;
+    tags = Array.isArray(b.tags) ? [...b.tags] : [];
+    renderTags();
+    document.getElementById('modal-title-text').textContent = 'Edit Blog Post';
+    openModal();
+  };
+
+  // --- Save ---
+  document.getElementById('save-btn').addEventListener('click', () => {
+    const title = document.getElementById('blog-title').value.trim();
+    const slug = document.getElementById('blog-slug').value.trim();
+    const excerpt = document.getElementById('blog-excerpt').value.trim();
+    if (!title || !slug || !excerpt) { showToast('Title, slug, and excerpt are required.', 'error'); return; }
+
+    const data = {
+      title, slug,
+      category: document.getElementById('blog-category').value.trim(),
+      author: document.getElementById('blog-author').value.trim(),
+      excerpt,
+      body: document.getElementById('blog-body').value.trim(),
+      coverImage: document.getElementById('blog-cover').value.trim(),
+      tags: JSON.parse(document.getElementById('blog-tags').value || '[]'),
+      published: document.getElementById('blog-published').checked,
+    };
+
+    const id = document.getElementById('blog-id').value;
+    if (id) {
+      SannaCMS.blogs.update(id, data);
+      showToast('Blog post updated & synced!', 'success');
+    } else {
+      SannaCMS.blogs.create(data);
+      showToast('Blog post created & published!', 'success');
+    }
+    
+    if (typeof SannaCMS.syncAllToServer === 'function') {
+      SannaCMS.syncAllToServer();
+    }
+
+    closeModal();
+    renderTable(document.getElementById('search-input').value.toLowerCase());
+  });
+
+  // --- Toggle Publish ---
+  window.togglePublish = function(id) {
+    const b = SannaCMS.blogs.get(id);
+    if (b) {
+      const updated = SannaCMS.blogs.update(id, { published: !b.published });
+      if (typeof SannaCMS.syncAllToServer === 'function') SannaCMS.syncAllToServer();
+      showToast(`Post ${updated.published ? 'published' : 'unpublished'}.`, 'info');
+      renderTable(document.getElementById('search-input').value.toLowerCase());
+    }
+  };// --- Delete ---
+  window.confirmDelete = function(id) {
+    deleteTargetId = id;
+    document.getElementById('confirm-overlay').classList.add('open');
+  };
+  document.getElementById('confirm-cancel').addEventListener('click', () => {
+    document.getElementById('confirm-overlay').classList.remove('open');
+    deleteTargetId = null;
+  });
+  document.getElementById('confirm-delete').addEventListener('click', () => {
+    if (deleteTargetId) {
+      SannaCMS.blogs.delete(deleteTargetId);
+      showToast('Post deleted.', 'error');
+      renderTable(document.getElementById('search-input').value.toLowerCase());
+    }
+    document.getElementById('confirm-overlay').classList.remove('open');
+    deleteTargetId = null;
+  });
+
+  // --- Search ---
+  document.getElementById('search-input').addEventListener('input', (e) => renderTable(e.target.value.toLowerCase()));
+
+  renderTable();
+</script>
+</body>
+</html>

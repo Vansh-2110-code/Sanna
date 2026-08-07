@@ -1,0 +1,4 @@
+extracted_images/
+extracted_images_pil/
+__pycache__/
+*.pyc

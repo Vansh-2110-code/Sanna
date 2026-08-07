@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Case Studies &amp; Success Stories | Sanna Innovations</title>
+  <meta name="description" content="Real-world digital transformation success stories — how Sanna Innovations helped manufacturing, healthcare, retail, and fintech enterprises scale with AI." />
+  <link rel="canonical" href="https://sannainnovations.com/case-studies.html" />
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Client Case Studies &amp; Success Stories | Sanna Innovations">
+  <meta property="og:description" content="Real-world enterprise case studies and quantitative results achieved by Sanna Innovations.">
+  <meta property="og:url" content="https://sannainnovations.com/case-studies.html">
+  <meta property="og:image" content="https://sannainnovations.com/sanna_logo_new_trans.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Client Case Studies | Sanna Innovations">
+  <meta name="twitter:description" content="Detailed case studies demonstrating how Sanna Innovations delivers digital transformation.">
+  <meta name="twitter:image" content="https://sannainnovations.com/sanna_logo_new_trans.png">
+
+  <!-- JSON-LD Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://sannainnovations.com/case-studies.html#collection",
+        "name": "Sanna Innovations Enterprise Case Studies",
+        "description": "Real-world case studies detailing AI ERP transformations, patient engagement platforms, and quantitative trading systems.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Sanna Innovations",
+          "url": "https://sannainnovations.com"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://sannainnovations.com/case-studies.html#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sannainnovations.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Case Studies", "item": "https://sannainnovations.com/case-studies.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .cs-hero {
+      background: radial-gradient(circle at bottom, var(--color-white) 0%, #fffcfc 100%);
+      border-bottom: 1px solid var(--color-border-light);
+      padding: 120px 0 70px; text-align: center;
+    }
+    .cs-hero h1 { font-family: var(--font-heading); font-size: clamp(2.2rem,5vw,3.5rem); font-weight: 800; color: var(--color-charcoal); margin-bottom: 16px; }
+    .cs-hero p { color: var(--color-gray); font-size: 1.05rem; max-width: 560px; margin: 0 auto 32px; }
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; padding: 30px 0 0; }
+    .filter-btn { padding: 8px 20px; border-radius: 50px; font-size: 0.83rem; font-weight: 700; border: 1px solid var(--color-border-light); background: transparent; color: var(--color-charcoal); cursor: pointer; transition: all 0.25s ease; }
+    .filter-btn.active, .filter-btn:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-white); }
+
+    /* Case Study Cards */
+    .cs-grid { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 50px; }
+    .cs-card {
+      background: var(--glass-bg-light); border: 1px solid var(--glass-border-light);
+      border-radius: var(--border-radius-md); overflow: hidden;
+      display: grid; grid-template-columns: 320px 1fr;
+      transition: var(--transition-smooth);
+    }
+    .cs-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(var(--color-primary-dark-rgb),0.12); border-color: var(--color-accent); }
+    .cs-card-visual {
+      background: linear-gradient(135deg, var(--color-primary-dark) 0%, rgba(228,37,37,0.2) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem; opacity: 0.5; min-height: 260px;
+      position: relative; overflow: hidden;
+    }
+    .cs-card-visual img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+    .cs-featured-badge {
+      position: absolute; top: 16px; left: 16px;
+      background: var(--color-accent); color: #fff;
+      padding: 4px 12px; border-radius: 50px;
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em;
+    }
+    .cs-card-body { padding: 36px; display: flex; flex-direction: column; }
+    .cs-industry-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(var(--color-primary-dark-rgb),0.08);
+      color: var(--color-primary-dark); border: 1px solid rgba(var(--color-primary-dark-rgb),0.12);
+      padding: 4px 12px; border-radius: 4px; font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 16px; width: fit-content;
+    }
+    .cs-title { font-family: var(--font-heading); font-size: 1.35rem; font-weight: 700; color: var(--color-charcoal); margin-bottom: 8px; }
+    .cs-client { font-size: 0.85rem; color: var(--color-gray); margin-bottom: 20px; }
+    .cs-section-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-accent); margin-bottom: 8px; margin-top: 16px; }
+    .cs-text { font-size: 0.9rem; color: var(--color-gray); line-height: 1.65; }
+    .cs-results { margin-top: 20px; }
+    .cs-result-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; font-size: 0.88rem; color: var(--color-charcoal); }
+    .cs-result-item::before { content: '✓'; color: var(--color-accent); font-weight: 800; flex-shrink: 0; margin-top: 1px; }
+    .cs-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+    .cs-tag { background: var(--glass-bg-light); border: 1px solid var(--glass-border-light); border-radius: 4px; padding: 3px 10px; font-size: 0.72rem; font-weight: 600; color: var(--color-gray); }
+
+    .empty-state { text-align: center; padding: 80px 20px; color: var(--color-gray); }
+    .empty-state i { font-size: 3rem; margin-bottom: 16px; color: var(--color-border-light); display: block; }
+
+    @media (max-width: 768px) { .cs-card { grid-template-columns: 1fr; } .cs-card-visual { min-height: 200px; } }
+  </style>
+</head>
+<body>
+
+      <header class="header-nav">
+    <div class="logo-container">
+      <a href="/">
+        <img src="sanna_logo_new_trans.png" alt="Sanna Innovations Logo" class="logo-img">
+      </a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle Menu" id="hamburger-menu">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <ul class="nav-menu">
+      <li><a href="/" class="nav-link">Home</a></li>
+      <li><a href="solutions" class="nav-link">Solutions</a></li>
+      <li><a href="astra" class="nav-link">Astra Suite</a></li>
+      <li><a href="hipapa" class="nav-link">Hi Papa</a></li>
+      <li><a href="digital" class="nav-link">Digital</a></li>
+      <li><a href="lab" class="nav-link">Lab</a></li>
+      <li><a href="services" class="nav-link">Services</a></li>
+      <li><a href="industries" class="nav-link">Industries</a></li>
+      <li><a href="blog" class="nav-link">Blog</a></li>
+      <li><a href="portfolio" class="nav-link">Portfolio</a></li>
+      <li><a href="case-studies" class="nav-link active">Case Studies</a></li>
+      <li><a href="solutions#contact" class="nav-cta">Architects</a></li>
+    </ul>
+  </header>
+
+  <section class="cs-hero">
+    <div class="container">
+      <span class="section-tag">Success Stories</span>
+      <h1>Case Studies</h1>
+      <p>Real digital transformation stories — the challenges, solutions, and measurable results we delivered for our partners.</p>
+      <div class="filter-bar" id="filter-bar">
+        <button class="filter-btn active" data-ind="all">All Industries</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light-section">
+    <div class="container">
+      <div class="cs-grid" id="cs-grid"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner" id="contact">
+    <div class="cta-banner-inner animate-in">
+      <span class="cta-banner-badge">🏆 Ready for Your Success Story?</span>
+      <h2 class="section-title">Let's Build Your <span style="color:var(--color-accent)">Case Study</span> Next</h2>
+      <p class="section-desc" style="max-width:560px;margin:0 auto 30px;color:var(--color-gray);">Join 500+ enterprises who trusted Sanna Innovations to transform their digital operations and deliver measurable results.</p>
+      <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;">
+        <a href="mailto:connect@sannainnovations.com" class="btn btn-primary">Start a Conversation <i class="fa-solid fa-envelope btn-icon"></i></a>
+        <a href="/" class="btn btn-secondary">Explore Ecosystem</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand Info -->
+        <div class="footer-brand animate-in">
+          <img src="sanna_logo_new_trans.png" alt="Sanna Innovations Logo" class="footer-logo">
+          <p class="footer-tagline">Sanna Innovations - Delivering Reality...</p>
+        </div>
+
+        <!-- Ecosystem Links -->
+        <div class="footer-col animate-in d1">
+          <h4>Ecosystem</h4>
+          <ul class="footer-links">
+            <li><a href="solutions">Tech Solutions</a></li>
+            <li><a href="astra">Astra AI Suite</a></li>
+            <li><a href="hipapa">Hi Papa Cloud</a></li>
+            <li><a href="digital">Digital Growth</a></li>
+          </ul>
+        </div>
+
+        <!-- Innovation & Operations Links -->
+        <div class="footer-col animate-in d2">
+          <h4>Innovation &amp; Operations</h4>
+          <ul class="footer-links">
+            <li><a href="lab">Innovation Lab</a></li>
+            <li><a href="services">Business Services</a></li>
+            <li><a href="industries">Industries Served</a></li>
+          </ul>
+        </div>
+
+        <!-- Connect Info -->
+        <div class="footer-col animate-in d3">
+          <h4>Connect</h4>
+          <div class="footer-contact-info">
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span>connect@sannainnovations.com</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-phone"></i>
+              <span>+91 99727 88225</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>1203, 1st A Main Rd, Govindaraja Nagar Ward, MC Layout, Vijayanagar, Bengaluru, Karnataka
+                560040</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom animate-in">
+        <p>&copy; 2026 Sanna Innovations. All Rights Reserved. | <a href="admin/index.html">CMS Dashboard</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
+        <div class="built-badge">BUILT IN INDIA. IMPACTING THE WORLD.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/cms-data.js"></script>
+  <script src="js/seo-injector.js"></script>
+  <script src="js/global.js"></script>
+  <script>
+    const industryIcons = { Manufacturing: '⚙️', Healthcare: '🏥', Retail: '🛍️', Education: '📚', Fintech: '💹', Government: '🏛️', Startup: '🚀' };
+
+    function renderGrid(ind) {
+      const list = ind === 'all' ? SannaCMS.caseStudies.list() : SannaCMS.caseStudies.list().filter(c => c.industry === ind);
+      const grid = document.getElementById('cs-grid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state"><i class="fa-solid fa-briefcase"></i><p>No case studies found.</p></div>`;
+        return;
+      }
+      grid.innerHTML = list.map(c => `
+        <article class="cs-card animate-in">
+          <div class="cs-card-visual">
+            ${c.image ? `<img src="${c.image}" alt="${c.title}">` : (industryIcons[c.industry] || '🌐')}
+            ${c.featured ? '<span class="cs-featured-badge">⭐ Featured</span>' : ''}
+          </div>
+          <div class="cs-card-body">
+            ${c.industry ? `<span class="cs-industry-tag"><i class="fa-solid fa-industry"></i> ${c.industry}</span>` : ''}
+            <h2 class="cs-title">${c.title}</h2>
+            <p class="cs-client"><i class="fa-solid fa-building" style="color:var(--color-accent);margin-right:6px;"></i>${c.client || ''}</p>
+            ${c.challenge ? `<div class="cs-section-label">The Challenge</div><p class="cs-text">${c.challenge}</p>` : ''}
+            ${c.solution ? `<div class="cs-section-label">Our Solution</div><p class="cs-text">${c.solution.substring(0,180)}${c.solution.length>180?'...':''}</p>` : ''}
+            ${c.results && c.results.length ? `
+              <div class="cs-section-label">Key Results</div>
+              <div class="cs-results">
+                ${c.results.slice(0,3).map(r => `<div class="cs-result-item">${r}</div>`).join('')}
+              </div>` : ''}
+            ${c.tags && c.tags.length ? `<div class="cs-tags">${c.tags.map(t => `<span class="cs-tag">${t}</span>`).join('')}</div>` : ''}
+          </div>
+        </article>`).join('');
+    }
+
+    let currentInd = 'all';
+
+    function buildFilters() {
+      const bar = document.getElementById('filter-bar');
+      bar.innerHTML = '<button class="filter-btn active" data-ind="all">All Case Studies</button>';
+
+      const industries = SannaCMS.caseStudies.industries();
+      industries.forEach(ind => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn'; btn.textContent = ind; btn.dataset.ind = ind;
+        btn.addEventListener('click', () => {
+          currentInd = ind;
+          bar.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.ind === ind));
+          renderGrid(ind);
+        });
+        bar.appendChild(btn);
+      });
+      bar.querySelector('[data-ind="all"]').addEventListener('click', () => {
+        currentInd = 'all';
+        bar.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.ind === 'all'));
+        renderGrid('all');
+      });
+    }
+
+    document.addEventListener('cms-loaded', () => {
+      buildFilters();
+      const industries = SannaCMS.caseStudies.industries();
+      if (currentInd !== 'all' && !industries.includes(currentInd)) {
+        currentInd = 'all';
+      }
+      const bar = document.getElementById('filter-bar');
+      bar.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.ind === currentInd));
+      renderGrid(currentInd);
+    });
+
+    buildFilters();
+    renderGrid('all');
+  </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Extracted Images Viewer</title>
+  <style>
+    body { font-family: sans-serif; background: #222; color: #fff; padding: 20px; }
+    h1 { text-align: center; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+    .card { background: #333; border: 1px solid #444; border-radius: 8px; padding: 10px; text-align: center; }
+    .card img { max-width: 100%; max-height: 200px; object-fit: contain; background: #444; display: block; margin: 0 auto 10px; }
+    .filename { font-size: 12px; word-break: break-all; margin-top: 5px; font-weight: bold; }
+    .dims { font-size: 11px; color: #aaa; }
+  </style>
+</head>
+<body>
+  <h1>Extracted PDF Images</h1>
+  <div class="grid" id="grid"></div>
+
+  <script>
+    // List of images extracted
+    const images = [
+      "page_1_0_X4.jpg.jpeg", "page_1_1_X7.png", "page_1_2_X7.png", "page_1_3_X21.png", "page_1_4_X23.png",
+      "page_2_0_X4.png", "page_2_1_X8.png", "page_2_2_X10.png", "page_2_3_X12.png", "page_2_4_X20.png",
+      "page_3_0_X4.png", "page_3_1_X11.jpg.jpeg", "page_3_2_X15.jpg.jpeg", "page_3_3_X17.png",
+      "page_4_0_X9.png", "page_4_1_X13.png", "page_4_2_X15.jpg.jpeg",
+      "page_5_0_X5.png", "page_5_1_X10.png", "page_5_2_X13.png", "page_5_3_X16.png", "page_5_4_X19.png", "page_5_5_X21.png", "page_5_6_X26.png",
+      "page_6_0_X4.jpg.jpeg",
+      "page_7_0_X4.png", "page_7_1_X11.png", "page_7_2_X18.png", "page_7_3_X20.png", "page_7_4_X22.png", "page_7_5_X24.png",
+      "page_8_0_X4.png", "page_8_1_X6.png", "page_8_2_X7.png",
+      "page_9_0_X4.png", "page_9_1_X8.png", "page_9_2_X11.png", "page_9_3_X13.png",
+      "page_10_0_X4.png",
+      "page_11_0_X12.png", "page_11_1_X16.png", "page_11_2_X19.png", "page_11_3_X21.png",
+      "page_12_0_X4.png",
+      "page_13_0_X10.png", "page_13_1_X14.png", "page_13_2_X16.png",
+      "page_14_0_X5.jpg.jpeg", "page_14_1_X9.png", "page_14_2_X107.png", "page_14_3_X110.png",
+      "page_15_0_X4.png", "page_15_1_X4.png", "page_15_2_X4.png", "page_15_3_X4.png", "page_15_4_X4.png", "page_15_5_X4.png", "page_15_6_X4.png", "page_15_7_X22.png", "page_15_8_X25.jpg.jpeg",
+      "page_16_0_X5.png", "page_16_1_X9.png", "page_16_2_X14.png", "page_16_3_X18.png", "page_16_4_X23.png", "page_16_5_X26.png", "page_16_6_X30.png", "page_16_7_X34.png", "page_16_8_X37.png", "page_16_9_X40.png", "page_16_10_X43.png", "page_16_11_X46.png", "page_16_12_X49.png", "page_16_13_X52.png", "page_16_14_X55.png",
+      "page_17_0_X4.png",
+      "page_18_0_X4.jpg.jpeg", "page_18_1_X7.png", "page_18_2_X11.png", "page_18_3_X19.png"
+    ];
+
+    const grid = document.getElementById("grid");
+    images.forEach(img => {
+      const card = document.createElement("div");
+      card.className = "card";
+      
+      const elImg = document.createElement("img");
+      elImg.src = "extracted_images_pil/" + img;
+      
+      const elName = document.createElement("div");
+      elName.className = "filename";
+      elName.textContent = img;
+      
+      card.appendChild(elImg);
+      card.appendChild(elName);
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+{
+  "seo": {
+    "index.html": {
+      "title": "Sanna Innovations | One Ecosystem. Endless Possibilities.",
+      "description": "Sanna Innovations is a deep-tech enterprise delivering AI-driven solutions, scalable technology, and exceptional digital transformation for businesses worldwide."
+    },
+    "solutions.html": {
+      "title": "Technology Solutions | Sanna Innovations",
+      "description": "Custom software, web & mobile development, ERP systems, enterprise portals and government-grade secure digital platforms built to scale."
+    },
+    "astra.html": {
+      "title": "Astra AI Suite | Sanna Innovations",
+      "description": "Purpose-built AI platforms — Astra Quant, Astra CRM, Astra Flow & Astra Ads — for intelligent trading, sales automation and advertising."
+    },
+    "hipapa.html": {
+      "title": "Hi Papa Cloud | Sanna Innovations",
+      "description": "Enterprise-grade cloud hosting, SSD servers, SSL security, domain management, daily backups, and 24/7 technical support."
+    },
+    "digital.html": {
+      "title": "Digital Growth | Sanna Innovations",
+      "description": "Performance marketing, branding, SEO, social media growth, and creative design driving measurable digital presence for your business."
+    },
+    "lab.html": {
+      "title": "Innovation Lab R&D | Sanna Innovations",
+      "description": "Frontier research in AI/ML, blockchain, advanced trading algorithms and computer vision powering next-generation products."
+    },
+    "services.html": {
+      "title": "Business Services | Sanna Innovations",
+      "description": "End-to-end business services including consulting, digital strategy, managed IT, and enterprise transformation programs."
+    },
+    "industries.html": {
+      "title": "Industries Served | Sanna Innovations",
+      "description": "Tailored solutions for manufacturing, healthcare, education, retail, government, fintech and startups across 12+ countries."
+    },
+    "blog.html": {
+      "title": "Insights & Blog | Sanna Innovations",
+      "description": "Expert insights, industry trends, AI research, and technology deep-dives from the Sanna Innovations team."
+    },
+    "case-studies.html": {
+      "title": "Case Studies | Sanna Innovations",
+      "description": "Real-world digital transformation success stories — how Sanna Innovations helped enterprises scale, automate, and grow."
+    },
+    "portfolio.html": {
+      "title": "Portfolio | Sanna Innovations",
+      "description": "Explore our portfolio of enterprise software, AI platforms, web applications, and digital transformation projects."
+    }
+  },
+  "blogs": [
+    {
+      "id": "mrrv5cxpxwho3a3xr",
+      "title": "How AI is Reshaping Enterprise Decision-Making in 2026",
+      "slug": "ai-reshaping-enterprise-decision-making-2026",
+      "category": "Artificial Intelligence",
+      "author": "Sanna Research Team",
+      "excerpt": "From predictive analytics to autonomous workflows, discover how AI is transforming how enterprises make decisions at every level — from supply chain optimization to real-time customer insights.",
+      "body": "<p>The enterprise landscape has undergone a seismic shift in the way decisions are made. Where intuition and historical reports once dominated boardrooms, AI-driven intelligence now powers real-time, data-backed decisions across every department.</p>\n<h2>The Rise of Predictive Intelligence</h2>\n<p>Predictive analytics has evolved from a specialized tool into a core operating layer for forward-thinking enterprises. By ingesting historical patterns, market signals, and behavioral data, modern AI models can forecast demand, detect churn, and flag operational bottlenecks before they become critical failures.</p>\n<h2>Autonomous Workflows & Agentic AI</h2>\n<p>Agentic AI — systems capable of planning, reasoning, and taking multi-step actions without human intervention — is no longer a research concept. At Sanna Innovations, our Astra Suite embeds autonomous decision loops into sales pipelines, trading strategies, and marketing campaigns, cutting manual overhead by up to 70%.</p>\n<h2>The Human-AI Partnership</h2>\n<p>The future isn't AI replacing humans — it's AI amplifying human judgment. The most successful organizations are those building hybrid decision frameworks where AI handles pattern recognition and routine optimization, while humans focus on strategy, ethics, and stakeholder relationships.</p>\n<p>As we look ahead, enterprises that invest in AI literacy alongside AI infrastructure will hold the decisive competitive edge in every vertical.</p>",
+      "coverImage": "",
+      "tags": [
+        "AI",
+        "Enterprise",
+        "Decision-Making",
+        "Automation"
+      ],
+      "published": true,
+      "createdAt": "2026-07-14T14:00:38.077Z",
+      "updatedAt": "2026-07-14T14:00:38.078Z"
+    },
+    {
+      "id": "mrrv5cxq7pblct6oy",
+      "title": "Building Scalable SaaS Architecture: Lessons from 200+ Deployments",
+      "slug": "scalable-saas-architecture-lessons",
+      "category": "Technology",
+      "author": "Sanna Engineering",
+      "excerpt": "After architecting and deploying over 200 enterprise SaaS platforms, our engineering team shares the key architectural principles that separate platforms that scale from those that collapse under pressure.",
+      "body": "<p>Scalability isn't a feature you add later — it's a first-principle design decision. After delivering 200+ enterprise SaaS platforms, we've distilled our engineering philosophy into a set of non-negotiable architectural tenets.</p>\n<h2>Principle 1: Microservices from Day One</h2>\n<p>Monolithic applications are technical debt waiting to materialize. Every platform we build is decomposed into bounded-context microservices from the initial commit. This allows teams to deploy, scale, and maintain individual services independently — without cascading failure risk.</p>\n<h2>Principle 2: Event-Driven Communication</h2>\n<p>Synchronous API calls create tight coupling and single points of failure. Our preferred pattern is event-driven architecture using message queues, enabling loose coupling, replay capability, and horizontal scaling under variable load profiles.</p>\n<h2>Principle 3: Observability as Infrastructure</h2>\n<p>You cannot optimize what you cannot observe. Every platform we deploy includes distributed tracing, structured logging, and real-time alerting baked in from the start — not bolted on as an afterthought.</p>",
+      "coverImage": "",
+      "tags": [
+        "SaaS",
+        "Architecture",
+        "Cloud",
+        "Scalability"
+      ],
+      "published": true,
+      "createdAt": "2026-07-07T14:00:38.078Z",
+      "updatedAt": "2026-07-07T14:00:38.078Z"
+    },
+    {
+      "id": "mrrv5cxqh2h8bocms",
+      "title": "Digital Growth Playbook: How Indian SMEs Can Win Online in 2026",
+      "slug": "digital-growth-playbook-indian-smes-2026",
+      "category": "Digital Marketing",
+      "author": "Sanna Digital Team",
+      "excerpt": "India has the second largest internet user base on the planet. Yet most SMEs still treat digital as an afterthought. Here's the exact playbook we use to grow our clients' digital revenue by 3x in under 12 months.",
+      "body": "<p>India's digital economy is accelerating at an unprecedented pace. With 900M+ internet users and deepening smartphone penetration in Tier 2 and 3 cities, the opportunity for SMEs has never been larger — or more competitive.</p>\n<h2>Step 1: Build a Conversion-First Digital Foundation</h2>\n<p>Before any marketing spend, your digital foundation must convert. This means a performance-optimized website with clear CTAs, mobile-first design, sub-2-second load times, and trust signals (testimonials, certifications, case studies) prominently placed.</p>\n<h2>Step 2: SEO as a Long-Term Revenue Engine</h2>\n<p>Paid ads provide volume but burn budget. SEO compounds. Our clients who invest 6-12 months in structured content, technical SEO, and local authority building see 40-60% of their qualified leads coming from organic search — at near-zero marginal cost per lead.</p>\n<h2>Step 3: Leverage AI-Powered Personalization</h2>\n<p>Generic messaging converts poorly. Using behavioral data and AI-segmented audiences, we craft personalized email sequences, landing pages, and ad creatives that speak directly to the prospect's industry, pain point, and stage in the buying journey.</p>",
+      "coverImage": "",
+      "tags": [
+        "Digital Marketing",
+        "SEO",
+        "SME",
+        "India",
+        "Growth"
+      ],
+      "published": true,
+      "createdAt": "2026-06-29T14:00:38.078Z",
+      "updatedAt": "2026-06-29T14:00:38.078Z"
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "mrrv5cxqbuu4gdsw8",
+      "name": "Rajesh Menon",
+      "role": "Chief Technology Officer",
+      "company": "Apex Manufacturing Ltd.",
+      "content": "Sanna Innovations completely transformed our production ERP. What used to be a 3-day monthly reporting cycle now runs in under 4 hours — fully automated. The team's architectural rigor and attention to business outcomes is unlike any vendor we've worked with before.",
+      "rating": 5,
+      "avatar": "",
+      "industry": "Manufacturing",
+      "createdAt": "2026-07-19T14:00:38.078Z"
+    },
+    {
+      "id": "mrrv5cxqgfw7baozf",
+      "name": "Priya Sharma",
+      "role": "CEO",
+      "company": "NexHealth Diagnostics",
+      "content": "The AI-powered patient engagement platform they built for us has been a game-changer. Patient retention improved by 34% in the first quarter, and our clinical teams spend less time on admin and more time on care. Truly a strategic technology partner.",
+      "rating": 5,
+      "avatar": "",
+      "industry": "Healthcare",
+      "createdAt": "2026-07-19T14:00:38.078Z"
+    },
+    {
+      "id": "mrrv5cxqc9q05k7zk",
+      "name": "Arjun Kapoor",
+      "role": "VP Digital Strategy",
+      "company": "RetailEdge Group",
+      "content": "We launched our entire omnichannel retail platform — 50,000 SKUs, 12 distribution centers — in just 8 weeks. The Sanna team delivered on an impossibly tight deadline without compromising quality. Their Astra CRM integration alone doubled our sales team productivity.",
+      "rating": 5,
+      "avatar": "",
+      "industry": "Retail",
+      "createdAt": "2026-07-19T14:00:38.078Z"
+    },
+    {
+      "id": "mrrv5cxqiato6hzv3",
+      "name": "Dr. Sunita Rao",
+      "role": "Director, Digital Initiatives",
+      "company": "EduFuture Academy",
+      "content": "From a static website to a full-featured LMS serving 80,000 students in under 3 months. The scalability and uptime have been impeccable — zero downtime during our peak exam season. Sanna's cloud infrastructure (via Hi Papa) gave us confidence we couldn't find elsewhere.",
+      "rating": 5,
+      "avatar": "",
+      "industry": "Education",
+      "createdAt": "2026-07-19T14:00:38.078Z"
+    },
+    {
+      "id": "mrrv5cxqrobupuicv",
+      "name": "Vikram Iyer",
+      "role": "Founder & Managing Director",
+      "company": "FinWave Capital",
+      "content": "Astra Quant gave our trading desk a genuine edge. The AI-driven signal generation and risk management layer processed 2.4 million data points per second during live market hours. Our risk-adjusted returns improved by 22% in the first trading quarter post-deployment.",
+      "rating": 5,
+      "avatar": "",
+      "industry": "Fintech",
+      "createdAt": "2026-07-19T14:00:38.078Z"
+    }
+  ],
+  "caseStudies": [
+    {
+      "id": "mrrv5cxq1xw0j0828",
+      "title": "AI-Powered ERP Transformation for Apex Manufacturing",
+      "client": "Apex Manufacturing Ltd.",
+      "industry": "Manufacturing",
+      "challenge": "Apex operated across 8 plants with siloed data systems — no unified visibility into production, inventory, or financials. Monthly reporting took 3 days and was riddled with reconciliation errors.",
+      "solution": "We architected a cloud-native ERP platform with real-time data pipelines connecting all 8 plants. AI modules automated demand forecasting, predictive maintenance scheduling, and financial reconciliation. A unified executive dashboard gave leadership live operational intelligence.",
+      "results": [
+        "Reporting cycle reduced from 72 hours to 4 hours",
+        "Inventory carrying costs reduced by 28%",
+        "Machine downtime reduced by 41% through predictive maintenance",
+        "ERP adoption rate: 98% across 1,200 users within 60 days"
+      ],
+      "image": "",
+      "tags": [
+        "ERP",
+        "AI",
+        "Manufacturing",
+        "Cloud",
+        "Automation"
+      ],
+      "featured": true,
+      "createdAt": "2026-07-19T14:00:38.078Z"
+    },
+    {
+      "id": "mrrv5cxqi9rdxe4ct",
+      "title": "Patient Engagement Platform — NexHealth Diagnostics",
+      "client": "NexHealth Diagnostics",
+      "industry": "Healthcare",
+      "challenge": "NexHealth struggled with patient no-shows (28% rate), poor follow-up compliance, and fragmented patient records across 14 diagnostic centers. Manual appointment reminders consumed 3 FTEs daily.",
+      "solution": "Built an AI-powered patient engagement platform with automated appointment reminders (WhatsApp + SMS + Email), intelligent rescheduling, and a unified health record portal. Integrated with their existing LIMS for seamless lab result delivery.",
+      "results": [
+        "Patient no-show rate reduced from 28% to 9%",
+        "Patient retention increased by 34%",
+        "3 FTEs redeployed to clinical roles",
+        "Lab result delivery time cut from 48 hours to real-time"
+      ],
+      "image": "",
+      "tags": [
+        "Healthcare",
+        "AI",
+        "Patient Engagement",
+        "WhatsApp",
+        "Automation"
+      ],
+      "featured": true,
+      "createdAt": "2026-07-19T14:00:38.078Z"
+    },
+    {
+      "id": "mrrv5cxqlyn3yabys",
+      "title": "Omnichannel Retail Platform — RetailEdge Group",
+      "client": "RetailEdge Group",
+      "industry": "Retail",
+      "challenge": "RetailEdge needed to launch a complete omnichannel commerce platform — covering 50,000+ SKUs, 12 distribution centers, and 300+ retail points — within an 8-week deadline ahead of the festive season.",
+      "solution": "Deployed a modular e-commerce + inventory + CRM platform using microservices architecture. Astra CRM integration gave the sales team a 360° customer view. Real-time inventory sync across all channels prevented oversell and stockout scenarios.",
+      "results": [
+        "Full platform live in 8 weeks, ahead of schedule",
+        "Sales team productivity doubled via Astra CRM",
+        "Zero oversell incidents during peak festive season (1.2M orders)",
+        "Avg. order fulfillment time reduced by 37%"
+      ],
+      "image": "",
+      "tags": [
+        "Retail",
+        "E-commerce",
+        "CRM",
+        "Omnichannel",
+        "Inventory"
+      ],
+      "featured": false,
+      "createdAt": "2026-07-19T14:00:38.078Z"
+    }
+  ],
+  "portfolio": [
+    {
+      "id": "branding-seed-1",
+      "type": "branding",
+      "title": "Sanna Innovations & Astra AI Suite Brand Identity",
+      "category": "Branding",
+      "client": "Sanna Corporate",
+      "description": "Complete corporate visual identity system, vector logotypes, color palettes, and digital brand collateral for Sanna Innovations and the Astra AI product suite.",
+      "image": "sanna_logo_new_trans.png",
+      "images": [
+        "sanna_logo_new_trans.png",
+        "ASTRA LOGO.png",
+        "astra_crm_logo_trans.png",
+        "astra_flow_logo_trans.png",
+        "astra_ads_logo_trans.png",
+        "astra_quant_logo_trans.png",
+        "sanna_logo_golden_New.png"
+      ],
+      "featured": true,
+      "createdAt": "2026-07-19T14:00:38.078Z"
+    },
+    {
+      "id": "website-seed-1",
+      "type": "website",
+      "title": "Astra AI Suite Official Portal",
+      "category": "Websites",
+      "client": "Sanna Enterprise",
+      "description": "High-conversion web platform showcasing Astra AI modules, real-time trading metrics, interactive demos, and automated CRM integrations.",
+      "image": "astra_logo_cropped.png",
+      "images": [
+        "astra_logo_cropped.png"
+      ],
+      "liveUrl": "astra.html",
+      "techStack": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Node.js"
+      ],
+      "featured": true,
+      "createdAt": "2026-07-19T14:00:38.078Z"
+    },
+    {
+      "id": "website-seed-2",
+      "type": "website",
+      "title": "Hi Papa Cloud Infrastructure Portal",
+      "category": "Websites",
+      "client": "Hi Papa Cloud Services",
+      "description": "Enterprise cloud hosting portal featuring interactive server configurators, domain management, SSL provisioning, and SSD pricing calculators.",
+      "image": "sanna_ecosystem.png",
+      "images": [
+        "sanna_ecosystem.png"
+      ],
+      "liveUrl": "hipapa.html",
+      "techStack": [
+        "JavaScript",
+        "CSS Grid",
+        "Cloud Hosting"
+      ],
+      "featured": true,
+      "createdAt": "2026-07-19T14:00:38.078Z"
+    },
+    {
+      "id": "brochure-seed-1",
+      "type": "brochure",
+      "title": "Sanna Innovations Corporate Profile 2026",
+      "category": "Brochures",
+      "client": "Sanna Corporate",
+      "description": "Comprehensive 2026 corporate overview detailing company capabilities, deep-tech AI research, software engineering services, cloud hosting, and client success stories.",
+      "image": "sanna_logo_new_trans.png",
+      "images": [
+        "sanna_logo_new_trans.png"
+      ],
+      "fileUrl": "Sanna corporate profile.pdf",
+      "fileName": "Sanna Corporate Profile 2026.pdf",
+      "fileSize": "22.6 MB",
+      "featured": true,
+      "createdAt": "2026-07-19T14:00:38.078Z"
+    },
+    {
+      "id": "brochure-seed-2",
+      "type": "brochure",
+      "title": "Astra AI Product Suite Capabilities Guide",
+      "category": "Brochures",
+      "client": "Sanna AI Research",
+      "description": "Technical brochure outlining Astra Quant, Astra CRM, Astra Flow, and Astra Ads features, deployment architecture, and enterprise security SLAs.",
+      "image": "ASTRA LOGO.png",
+      "images": [
+        "ASTRA LOGO.png"
+      ],
+      "fileUrl": "Sanna corporate profile.pdf",
+      "fileName": "Astra_AI_Suite_Guide.pdf",
+      "fileSize": "8.4 MB",
+      "featured": false,
+      "createdAt": "2026-07-19T14:00:38.078Z"
+    }
+  ],
+  "pricing": {
+    "starter": {
+      "monthly": "799",
+      "annual": "639"
+    },
+    "pro": {
+      "monthly": "2,499",
+      "annual": "1,999"
+    },
+    "enterprise": {
+      "monthly": "Custom",
+      "annual": "Custom"
+    }
+  },
+  "sanna_cms_auth": {
+    "loggedIn": true,
+    "ts": "2026-07-19T10:03:32.032Z"
+  }
+}

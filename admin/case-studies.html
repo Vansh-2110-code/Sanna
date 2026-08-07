@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Studies — Sanna CMS</title>
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ── Cover Image Upload ──────────────────────────────── */
+    .cover-upload-wrap { display: flex; flex-direction: column; gap: 10px; }
+    .cover-upload-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: var(--radius-sm);
+      border: 1.5px dashed var(--admin-border);
+      background: rgba(255,255,255,0.02);
+      color: var(--admin-text-muted); font-size: 0.87rem; font-weight: 600;
+      cursor: pointer; transition: border-color 0.2s, background 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .cover-upload-btn:hover { border-color: var(--admin-accent); background: rgba(228,37,37,0.04); color: var(--admin-accent); }
+    .cover-upload-btn input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .cover-preview-box {
+      display: none; position: relative;
+      border-radius: var(--radius-sm); overflow: hidden;
+      border: 1px solid var(--admin-border);
+      background: var(--admin-surface-2);
+    }
+    .cover-preview-box.has-img { display: block; }
+    .cover-preview-box img { width: 100%; max-height: 180px; object-fit: cover; display: block; }
+    .cover-preview-actions {
+      position: absolute; top: 8px; right: 8px; display: flex; gap: 6px;
+    }
+    .cover-act-btn {
+      background: rgba(0,0,0,0.65); border: none; border-radius: 6px;
+      color: #fff; font-size: 0.75rem; padding: 5px 10px; cursor: pointer;
+      display: flex; align-items: center; gap: 5px; transition: background 0.2s;
+    }
+    .cover-act-btn:hover { background: var(--admin-danger); }
+    .cover-act-btn.change { background: rgba(228,37,37,0.75); }
+    .cover-act-btn.change:hover { background: var(--admin-accent); }
+  </style>
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="sidebar-brand">
+      <img src="../sanna_logo_new_trans.png" alt="Sanna Logo">
+      <div class="sidebar-brand-text">Sanna CMS<span>Admin Panel</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <a href="index.html" class="sidebar-nav-item"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+      <a href="../index.html" class="sidebar-nav-item" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Live Site</a>
+      <div class="nav-section-label">Content</div>
+      <a href="seo.html" class="sidebar-nav-item"><i class="fa-solid fa-magnifying-glass-chart"></i> SEO Manager</a>
+      <a href="blogs.html" class="sidebar-nav-item"><i class="fa-solid fa-newspaper"></i> Blog Posts</a>
+      <a href="testimonials.html" class="sidebar-nav-item"><i class="fa-solid fa-comment-dots"></i> Testimonials</a>
+      <a href="case-studies.html" class="sidebar-nav-item active"><i class="fa-solid fa-briefcase"></i> Case Studies</a>
+      <a href="portfolio.html" class="sidebar-nav-item"><i class="fa-solid fa-layer-group"></i> Portfolio</a>
+      <a href="pricing.html" class="sidebar-nav-item"><i class="fa-solid fa-tags"></i> Pricing</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="sidebar-logout" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <span class="admin-header-title">Case Studies</span>
+      <div class="admin-header-actions">
+        <a href="../case-studies.html" class="view-site-link" target="_blank"><i class="fa-solid fa-eye"></i> View Page</a>
+        <button class="header-btn primary" id="new-btn"><i class="fa-solid fa-plus"></i> Add Case Study</button>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div class="section-hdr">
+        <div class="section-hdr-text">
+          <h1>Case Studies</h1>
+          <p>Manage your project success stories — challenge, solution, and results for each client engagement.</p>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <div class="table-header">
+          <span class="table-title">All Case Studies</span>
+          <div class="table-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="search-input" placeholder="Search case studies...">
+          </div>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Client</th>
+              <th>Industry</th>
+              <th>Results</th>
+              <th>Featured</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Form Modal -->
+<div class="modal-overlay" id="form-modal">
+  <div class="modal-panel" style="max-width: 800px;">
+    <div class="modal-head">
+      <span class="modal-title" id="modal-title-text">Add Case Study</span>
+      <button class="modal-close" id="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="item-id">
+      <div class="form-grid">
+        <div class="field full">
+          <label>Case Study Title *</label>
+          <input type="text" id="f-title" placeholder="e.g. AI-Powered ERP Transformation for Apex Manufacturing">
+        </div>
+        <div class="field">
+          <label>Client Name *</label>
+          <input type="text" id="f-client" placeholder="e.g. Apex Manufacturing Ltd.">
+        </div>
+        <div class="field">
+          <label>Industry *</label>
+          <input type="text" id="f-industry" list="industry-list" placeholder="e.g. Manufacturing">
+          <datalist id="industry-list"></datalist>
+        </div>
+        <div class="field full">
+          <label>Challenge</label>
+          <textarea id="f-challenge" rows="3" placeholder="Describe the client's core problem or challenge..."></textarea>
+        </div>
+        <div class="field full">
+          <label>Solution</label>
+          <textarea id="f-solution" rows="3" placeholder="Describe the solution Sanna Innovations delivered..."></textarea>
+        </div>
+        <div class="field full">
+          <label>Key Results</label>
+          <div class="results-list" id="results-list"></div>
+          <div class="add-result-row">
+            <input type="text" id="result-input" placeholder="e.g. Revenue increased by 40% in 6 months">
+            <button class="add-result-btn" id="add-result-btn"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+          <input type="hidden" id="f-results">
+        </div>
+        <div class="field full">
+          <label>Tags / Technologies (press Enter or comma)</label>
+          <div class="tags-input-wrap" id="tags-wrap">
+            <input type="text" class="tag-actual-input" id="tags-input" placeholder="Add tag...">
+          </div>
+          <input type="hidden" id="f-tags">
+        </div>
+        <div class="field full">
+          <label>Cover Image</label>
+          <div class="cover-upload-wrap">
+            <label class="cover-upload-btn">
+              <i class="fa-solid fa-image"></i> Upload Cover Image from Device
+              <input type="file" id="cs-cover-file" accept="image/*">
+            </label>
+            <div class="cover-preview-box" id="cover-preview-box">
+              <img id="cover-preview-img" src="" alt="Cover preview">
+              <div class="cover-preview-actions">
+                <label class="cover-act-btn change">
+                  <i class="fa-solid fa-pen"></i> Change
+                  <input type="file" id="cs-cover-change" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer;">
+                </label>
+                <button class="cover-act-btn" id="cover-clear-btn" type="button">
+                  <i class="fa-solid fa-xmark"></i> Remove
+                </button>
+              </div>
+            </div>
+            <input type="hidden" id="f-image">
+          </div>
+        </div>
+        <div class="field full">
+          <div class="toggle-field">
+            <label class="toggle-switch">
+              <input type="checkbox" id="f-featured">
+              <span class="toggle-slider"></span>
+            </label>
+            <span class="toggle-label">Mark as Featured (shown prominently)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="cancel-btn">Cancel</button>
+      <button class="btn btn-primary" id="save-btn"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Delete -->
+<div class="confirm-overlay" id="confirm-overlay">
+  <div class="confirm-box">
+    <div class="confirm-icon">🗑️</div>
+    <div class="confirm-title">Delete Case Study?</div>
+    <div class="confirm-desc">This will permanently remove this case study.</div>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" id="confirm-cancel">Cancel</button>
+      <button class="btn btn-danger" id="confirm-delete">Delete</button>
+    </div>
+  </div>
+</div>
+<div class="toast-container" id="toast-container"></div>
+
+<script src="../js/cms-data.js"></script>
+<script>
+  if (!SannaCMS.auth.isLoggedIn()) window.location.href = 'index.html';
+  document.getElementById('logout-btn').addEventListener('click', () => { SannaCMS.auth.logout(); window.location.href = 'index.html'; });
+
+  // --- Cover Image Upload ---
+  function setCoverPreview(src) {
+    const previewBox = document.getElementById('cover-preview-box');
+    const previewImg = document.getElementById('cover-preview-img');
+    const hiddenInput = document.getElementById('f-image');
+    if (src) {
+      previewImg.src = src;
+      previewBox.classList.add('has-img');
+      hiddenInput.value = src;
+    } else {
+      previewImg.src = '';
+      previewBox.classList.remove('has-img');
+      hiddenInput.value = '';
+    }
+  }
+
+  function handleCoverFile(file) {
+    if (!file || !file.type.startsWith('image/')) { showToast('Please select a valid image file.', 'error'); return; }
+    if (file.size > 8 * 1024 * 1024) { showToast('Image too large (max 8MB).', 'error'); return; }
+    const reader = new FileReader();
+    reader.onload = e => { setCoverPreview(e.target.result); showToast('Cover image uploaded!', 'success'); };
+    reader.readAsDataURL(file);
+  }
+
+  document.getElementById('cs-cover-file').addEventListener('change', (e) => {
+    if (e.target.files[0]) handleCoverFile(e.target.files[0]);
+    e.target.value = '';
+  });
+  document.getElementById('cs-cover-change').addEventListener('change', (e) => {
+    if (e.target.files[0]) handleCoverFile(e.target.files[0]);
+    e.target.value = '';
+  });
+  document.getElementById('cover-clear-btn').addEventListener('click', () => setCoverPreview(''));
+
+  function showToast(msg, type = 'success') {
+    const icons = { success: 'fa-circle-check', error: 'fa-circle-xmark', info: 'fa-circle-info' };
+    const t = document.createElement('div'); t.className = `toast ${type}`;
+    t.innerHTML = `<i class="fa-solid ${icons[type]}"></i><span class="toast-text">${msg}</span>`;
+    document.getElementById('toast-container').appendChild(t);
+    setTimeout(() => { t.style.animation = 'toastOut 0.3s ease forwards'; setTimeout(() => t.remove(), 300); }, 3500);
+  }
+
+  // --- Tags ---
+  function renderTags() {
+    const wrap = document.getElementById('tags-wrap');
+    const input = document.getElementById('tags-input');
+    wrap.querySelectorAll('.tag-chip').forEach(el => el.remove());
+    tags.forEach((tag, i) => {
+      const chip = document.createElement('div'); chip.className = 'tag-chip';
+      chip.innerHTML = `${tag} <button onclick="removeTag(${i})"><i class="fa-solid fa-xmark"></i></button>`;
+      wrap.insertBefore(chip, input);
+    });
+    document.getElementById('f-tags').value = JSON.stringify(tags);
+  }
+  window.removeTag = (i) => { tags.splice(i, 1); renderTags(); };
+  document.getElementById('tags-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ',') {
+      e.preventDefault(); const val = e.target.value.trim().replace(/,$/, '');
+      if (val && !tags.includes(val)) { tags.push(val); renderTags(); } e.target.value = '';
+    }
+  });
+  document.getElementById('tags-wrap').addEventListener('click', () => document.getElementById('tags-input').focus());
+
+  // --- Results ---
+  function renderResults() {
+    const container = document.getElementById('results-list');
+    container.innerHTML = results.map((r, i) => `
+      <div class="result-item">
+        <span class="result-item-text">${r}</span>
+        <button class="result-item-del" onclick="removeResult(${i})"><i class="fa-solid fa-xmark"></i></button>
+      </div>`).join('');
+    document.getElementById('f-results').value = JSON.stringify(results);
+  }
+  window.removeResult = (i) => { results.splice(i, 1); renderResults(); };
+  document.getElementById('add-result-btn').addEventListener('click', () => {
+    const val = document.getElementById('result-input').value.trim();
+    if (val) { results.push(val); renderResults(); document.getElementById('result-input').value = ''; }
+  });
+  document.getElementById('result-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); document.getElementById('add-result-btn').click(); }
+  });
+
+  // --- Table ---
+  function renderTable(filter = '') {
+    const tbody = document.getElementById('table-body');
+    let list = SannaCMS.caseStudies.list();
+    if (filter) list = list.filter(c => c.title.toLowerCase().includes(filter) || (c.client || '').toLowerCase().includes(filter) || (c.industry || '').toLowerCase().includes(filter));
+    // Industry datalist
+    const dl = document.getElementById('industry-list');
+    dl.innerHTML = SannaCMS.caseStudies.industries().map(ind => `<option value="${ind}">`).join('');
+    if (!list.length) {
+      tbody.innerHTML = `<tr class="empty-row"><td colspan="6"><i class="fa-solid fa-briefcase" style="font-size:2rem;margin-bottom:12px;display:block;color:var(--admin-text-dim)"></i>No case studies yet.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = list.map(c => `
+      <tr>
+        <td><strong>${c.title}</strong></td>
+        <td style="font-size:0.88rem;color:var(--admin-text-muted);">${c.client || '—'}</td>
+        <td>${c.industry ? `<span class="badge badge-accent">${c.industry}</span>` : '—'}</td>
+        <td style="font-size:0.82rem;color:var(--admin-text-muted);">${c.results && c.results.length ? c.results[0].substring(0,60) + (c.results[0].length>60?'...':'') : '—'}</td>
+        <td>${c.featured ? '<span class="badge badge-gold"><i class="fa-solid fa-star"></i> Featured</span>' : '<span class="badge badge-draft">Standard</span>'}</td>
+        <td><div class="row-actions">
+          <button class="action-btn" title="Edit" onclick="openEdit('${c.id}')"><i class="fa-solid fa-pen"></i></button>
+          <button class="action-btn danger" title="Delete" onclick="confirmDelete('${c.id}')"><i class="fa-solid fa-trash"></i></button>
+        </div></td>
+      </tr>`).join('');
+  }
+
+  function openModal() { document.getElementById('form-modal').classList.add('open'); }
+  function closeModal() { document.getElementById('form-modal').classList.remove('open'); resetForm(); }
+  function resetForm() {
+    ['item-id','f-title','f-client','f-industry','f-challenge','f-solution'].forEach(id => document.getElementById(id).value = '');
+    setCoverPreview('');
+    document.getElementById('f-featured').checked = false;
+    tags = []; renderTags(); results = []; renderResults();
+    document.getElementById('modal-title-text').textContent = 'Add Case Study';
+  }
+
+  document.getElementById('new-btn').addEventListener('click', () => { resetForm(); openModal(); });
+  document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+  document.getElementById('cancel-btn').addEventListener('click', closeModal);
+  document.getElementById('form-modal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeModal(); });
+
+  window.openEdit = function(id) {
+    const c = SannaCMS.caseStudies.get(id);
+    if (!c) return;
+    document.getElementById('item-id').value = c.id;
+    document.getElementById('f-title').value = c.title || '';
+    document.getElementById('f-client').value = c.client || '';
+    document.getElementById('f-industry').value = c.industry || '';
+    document.getElementById('f-challenge').value = c.challenge || '';
+    document.getElementById('f-solution').value = c.solution || '';
+    setCoverPreview(c.image || '');
+    document.getElementById('f-featured').checked = !!c.featured;
+    tags = Array.isArray(c.tags) ? [...c.tags] : []; renderTags();
+    results = Array.isArray(c.results) ? [...c.results] : []; renderResults();
+    document.getElementById('modal-title-text').textContent = 'Edit Case Study';
+    openModal();
+  };
+
+  document.getElementById('save-btn').addEventListener('click', () => {
+    const title = document.getElementById('f-title').value.trim();
+    const client = document.getElementById('f-client').value.trim();
+    if (!title || !client) { showToast('Title and client name are required.', 'error'); return; }
+    const data = {
+      title, client,
+      industry: document.getElementById('f-industry').value.trim(),
+      challenge: document.getElementById('f-challenge').value.trim(),
+      solution: document.getElementById('f-solution').value.trim(),
+      image: document.getElementById('f-image').value.trim(),
+      featured: document.getElementById('f-featured').checked,
+      tags: JSON.parse(document.getElementById('f-tags').value || '[]'),
+      results: JSON.parse(document.getElementById('f-results').value || '[]'),
+    };
+    const id = document.getElementById('item-id').value;
+    if (id) { SannaCMS.caseStudies.update(id, data); showToast('Case study updated!', 'success'); }
+    else { SannaCMS.caseStudies.create(data); showToast('Case study added!', 'success'); }
+    closeModal(); renderTable(document.getElementById('search-input').value.toLowerCase());
+  });
+
+  window.confirmDelete = (id) => { deleteTargetId = id; document.getElementById('confirm-overlay').classList.add('open'); };
+  document.getElementById('confirm-cancel').addEventListener('click', () => { document.getElementById('confirm-overlay').classList.remove('open'); deleteTargetId = null; });
+  document.getElementById('confirm-delete').addEventListener('click', () => {
+    if (deleteTargetId) { SannaCMS.caseStudies.delete(deleteTargetId); showToast('Deleted.', 'error'); renderTable(); }
+    document.getElementById('confirm-overlay').classList.remove('open'); deleteTargetId = null;
+  });
+
+  document.getElementById('search-input').addEventListener('input', (e) => renderTable(e.target.value.toLowerCase()));
+  renderTable();
+</script>
+</body>
+</html>

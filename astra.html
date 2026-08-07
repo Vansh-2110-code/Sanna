@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Astra AI Suite — Enterprise AI Platforms | Sanna Innovations</title>
+  <meta name="description" content="Astra AI is an enterprise AI suite built by Sanna Innovations featuring Astra Flow (content automation), Astra Quant (algorithmic trading), Astra Ads (ad optimization), and Astra CRM." />
+  <link rel="canonical" href="https://sannainnovations.com/astra.html" />
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Astra AI Suite — Enterprise AI Platforms | Sanna Innovations">
+  <meta property="og:description" content="Astra AI Suite includes Astra Flow, Astra Quant, Astra Ads, and Astra CRM developed by Sanna Innovations in Bangalore.">
+  <meta property="og:url" content="https://sannainnovations.com/astra.html">
+  <meta property="og:image" content="https://sannainnovations.com/ASTRA%20LOGO.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Astra AI Suite — Enterprise AI Platforms | Sanna Innovations">
+  <meta name="twitter:description" content="Four AI-powered enterprise platforms for content automation, trading algorithms, ad management, and CRM.">
+  <meta name="twitter:image" content="https://sannainnovations.com/ASTRA%20LOGO.png">
+
+  <!-- JSON-LD Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://sannainnovations.com/astra.html#software",
+        "name": "Astra AI Suite",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Suite of four AI-powered enterprise platforms: Astra Flow, Astra Quant, Astra Ads, and Astra CRM.",
+        "url": "https://theastraai.com",
+        "creator": {
+          "@type": "Organization",
+          "name": "Sanna Innovations",
+          "url": "https://sannainnovations.com"
+        },
+        "featureList": [
+          "AI Content Generation & Smart Scheduling",
+          "Quantitative Trading & Risk Engine",
+          "Ad Campaign Optimization",
+          "Predictive Lead Scoring CRM"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://sannainnovations.com/astra.html#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sannainnovations.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Astra AI Suite", "item": "https://sannainnovations.com/astra.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://sannainnovations.com/astra.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Astra AI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Astra AI is a suite of four AI-powered business platforms developed by Sanna Innovations: Astra Flow (content automation), Astra Quant (algorithmic trading), Astra Ads (ad campaign management), and Astra CRM (customer relationship management)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who built Astra AI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Astra AI was designed, built, and launched by Sanna Innovations, a Bangalore-based AI & technology company founded in 2015 that serves 500+ enterprises across 12+ countries."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What platforms does Astra Flow support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Astra Flow supports AI-powered content generation and auto-publishing across YouTube, Instagram, Facebook, LinkedIn, and Twitter from a single dashboard."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Astra Quant safe for trading?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Astra Quant uses RandomForest + Reinforcement Learning algorithms with dynamic stop-loss mechanisms and runs on dedicated VPS infrastructure for 24/7 institutional-grade security."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/global.css" />
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* --- Scroll Animations --- */
+    .animate-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-in.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .animate-left {
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-left.in-view {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .animate-right {
+      opacity: 0;
+      transform: translateX(30px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-right.in-view {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .animate-scale {
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-scale.in-view {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .d1 { transition-delay: 0.1s !important; }
+    .d2 { transition-delay: 0.2s !important; }
+    .d3 { transition-delay: 0.3s !important; }
+
+    .ai-hero {
+      position: relative;
+      padding: 160px 2rem 80px;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 60%, rgba(112,4,4,0.1) 0%, rgba(228,37,37,0.06) 40%, transparent 70%),
+                  radial-gradient(circle at bottom left, var(--color-primary-light) 0%, #e2e4e8 100%);
+      overflow: hidden;
+    }
+    .ai-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        0deg, rgba(112,4,4,0.02) 0px, rgba(112,4,4,0.02) 1px, transparent 1px, transparent 40px
+      ), repeating-linear-gradient(
+        90deg, rgba(112,4,4,0.02) 0px, rgba(112,4,4,0.02) 1px, transparent 1px, transparent 40px
+      );
+      pointer-events: none;
+    }
+    .astra-logo-mark {
+      width: 90px; height: 90px;
+      margin: 0 auto 1.5rem;
+      border-radius: 50%;
+      display: block;
+      box-shadow: 0 0 30px rgba(var(--color-primary-dark-rgb),0.4);
+      object-fit: contain;
+    }
+    
+    /* Product cards visual areas */
+    .quant-visual {
+      background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 50%, var(--color-primary-light) 100%);
+    }
+    .flow-visual {
+      background: linear-gradient(135deg, rgba(var(--color-primary-dark-rgb),0.08) 0%, rgba(228,37,37,0.05) 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .crm-visual {
+      background: linear-gradient(135deg, rgba(var(--color-primary-dark-rgb),0.05) 0%, rgba(255,255,255,0.95) 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    
+    /* animated trading chart for Astra Quant */
+    .chart-lines { position: relative; width: 100%; height: 100%; padding: 1.5rem; }
+    .chart-bar-group { display:flex; align-items:flex-end; gap:4px; height:100%; padding-top:2rem; }
+    .chart-bar {
+      flex: 1;
+      background: linear-gradient(to top, rgba(var(--color-primary-dark-rgb),0.3), var(--color-accent));
+      border-radius: 2px 2px 0 0;
+      transition: height 1s ease;
+      animation: chartPulse 3s ease-in-out infinite;
+    }
+    @keyframes chartPulse {
+      0%,100% { opacity:0.7; }
+      50% { opacity:1; }
+    }
+    
+    /* Flow animation */
+    .flow-animation { text-align: center; padding: 1.5rem; width: 100%; }
+    .flow-nodes { display:flex; align-items:center; justify-content:center; gap:0.5rem; flex-wrap:wrap; }
+    .flow-node {
+      background: var(--glass-bg-light);
+      border: 1px solid var(--glass-border-light);
+      border-radius: var(--border-radius-sm);
+      padding: 0.45rem 0.8rem;
+      font-size: 0.72rem;
+      font-weight:600;
+      color: var(--color-charcoal);
+      animation: flowIn 2s ease-in-out infinite;
+    }
+    .flow-node:nth-child(2) { animation-delay:0.3s; color:var(--color-primary-dark); border-color:var(--color-border-light); }
+    .flow-node:nth-child(3) { animation-delay:0.6s; color:var(--color-accent); border-color:rgba(228,37,37,0.3); }
+    @keyframes flowIn { 0%,100%{transform:translateY(0);opacity:0.7} 50%{transform:translateY(-4px);opacity:1} }
+    
+    /* CRM conversation bubbles */
+    .crm-chat { padding:1rem; display:flex; flex-direction:column; gap:0.5rem; width: 100%; }
+    .chat-bubble {
+      max-width:82%;
+      padding:0.6rem 0.9rem;
+      border-radius:12px;
+      font-size:0.78rem;
+      line-height:1.45;
+    }
+    .chat-bot  { background:var(--glass-bg-light); border:1px solid var(--glass-border-light); color:var(--color-charcoal); align-self:flex-start; border-radius:12px 12px 12px 2px; }
+    .chat-user { background:rgba(var(--color-primary-dark-rgb),0.06); border:1px solid var(--color-border-light); color:var(--color-primary-dark); align-self:flex-end; border-radius:12px 12px 2px 12px; }
+    
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: var(--border-radius-md);
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgba(169, 20, 20, 0.1);
+      border: 1px solid var(--color-border-light);
+    }
+    .compare-table th, .compare-table td {
+      padding: 1.1rem 1.4rem;
+      text-align: left;
+      font-size: 0.95rem;
+      border-bottom: 1px solid rgba(169, 20, 20, 0.08);
+    }
+    .compare-table th {
+      background: linear-gradient(135deg, var(--color-charcoal) 0%, #2a2a30 100%);
+      color: #ffffff;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      border-bottom: 3px solid var(--color-accent);
+    }
+    .compare-table td {
+      color: #1e1e22;
+      font-weight: 600;
+    }
+    .compare-table tr:nth-child(even) {
+      background: #f9fafb;
+    }
+    .compare-table tr:hover td {
+      background: rgba(228, 37, 37, 0.04);
+    }
+    .c-check { color: #047857; font-weight: 800; }
+    .c-cross { color: #6b7280; font-weight: 600; }
+
+    /* Floating AI Sphere */
+    .floating-sphere-wrap {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .floating-sphere-tooltip {
+      background: var(--color-charcoal);
+      color: var(--color-white);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 6px 14px;
+      border-radius: 50px;
+      opacity: 0;
+      transform: translateX(10px);
+      transition: var(--transition-smooth);
+      pointer-events: none;
+      box-shadow: var(--glass-shadow);
+    }
+    .floating-sphere-wrap:hover .floating-sphere-tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .floating-sphere {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 33% 30%, #fff, var(--color-primary-light) 40%, var(--color-primary-dark) 80%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--color-white);
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(var(--color-primary-dark-rgb), 0.35);
+      transition: var(--transition-smooth);
+      font-weight: bold;
+    }
+    .floating-sphere:hover {
+      transform: scale(1.1);
+      box-shadow: 0 15px 30px rgba(var(--color-primary-dark-rgb), 0.45);
+    }
+
+    @media (max-width: 990px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. PRE-LOADER -->
+  <div id="preloader">
+    <canvas id="preloader-canvas"></canvas>
+    <div id="preloader-text">Sanna <span>Innovations</span></div>
+  </div>
+
+  <!-- 2. GLOBAL STICKY STICKY NAVIGATION -->
+      <header class="header-nav">
+    <div class="logo-container">
+      <a href="/">
+        <img src="sanna_logo_new_trans.png" alt="Sanna Innovations Logo" class="logo-img">
+      </a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle Menu" id="hamburger-menu">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <ul class="nav-menu">
+      <li><a href="/" class="nav-link">Home</a></li>
+      <li><a href="solutions" class="nav-link">Solutions</a></li>
+      <li><a href="astra" class="nav-link active">Astra Suite</a></li>
+      <li><a href="hipapa" class="nav-link">Hi Papa</a></li>
+      <li><a href="digital" class="nav-link">Digital</a></li>
+      <li><a href="lab" class="nav-link">Lab</a></li>
+      <li><a href="services" class="nav-link">Services</a></li>
+      <li><a href="industries" class="nav-link">Industries</a></li>
+      <li><a href="blog" class="nav-link">Blog</a></li>
+      <li><a href="portfolio" class="nav-link">Portfolio</a></li>
+      <li><a href="case-studies" class="nav-link">Case Studies</a></li>
+      <li><a href="solutions#contact" class="nav-cta">Architects</a></li>
+    </ul>
+  </header>
+
+  <!-- HERO -->
+  <header class="ai-hero" aria-label="AI-Powered Suite — Astra">
+    <img src="astra_logo_cropped.png" alt="Astra Suite Logo" class="astra-logo-mark">
+    <span class="section-tag animate-in">🧠 AI-Powered Suite</span>
+    <h1 class="animate-in d1" style="margin-top:1rem;">
+      Meet <span style="color: var(--color-accent);">Astra</span><br />Intelligence at Scale
+    </h1>
+    <p class="animate-in d2" style="color:var(--color-gray);max-width:620px;margin:1.25rem auto 0;font-size:1.05rem;line-height:1.8;">
+      Three breakthrough AI products purpose-built for quantitative precision, content velocity,
+      and conversational sales mastery — the Astra suite transforms how enterprises operate intelligently.
+    </p>
+  </header>
+
+  <!-- PRODUCT CARDS -->
+  <main>
+    <section class="section light-section">
+      <div class="container">
+        <div style="gap:2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+
+          <!-- Astra Quant -->
+          <article class="glass-panel product-card animate-in d1" id="astra-quant" style="display: flex; flex-direction: column;">
+            <div class="product-card-visual quant-visual" style="height: 200px; border-radius: var(--border-radius-md) var(--border-radius-md) 0 0; overflow: hidden; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.03); padding: 20px;">
+              <img src="astra_quant_logo_trans.png" alt="Astra Quant Logo" style="height: 110px; width: auto; object-fit: contain;">
+            </div>
+            <div class="product-card-body" style="padding: 30px; flex-grow: 1; display: flex; flex-direction: column;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+                <div>
+                  <div class="product-card-sub" style="font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-gray); font-weight: 600;">Astra Suite</div>
+                  <div class="product-card-title" style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-charcoal);">Astra Quant</div>
+                </div>
+                <span class="tag" style="background: rgba(169,20,20,0.1); color: var(--color-primary-dark); border-color: rgba(169,20,20,0.2);">Quantitative AI</span>
+              </div>
+              <p class="product-card-desc" style="color: var(--color-gray); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1;">
+                An AI-driven quantitative intelligence system utilizing deep learning, predictive analytics, and multi-factor modelling to power data-driven decision making at enterprise speed.
+              </p>
+              <div class="product-feature-list" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 25px;">
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Deep learning predictive analytics engine</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Real-time market signal processing</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Multi-factor risk &amp; scenario modelling</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Backtesting infrastructure (10+ years data)</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> API-first integration with ERP &amp; BI tools</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Explainable AI (XAI) dashboards</div>
+              </div>
+              <a href="solutions#contact" class="btn btn-primary w-full" style="justify-content:center;">Request Astra Quant Demo</a>
+            </div>
+          </article>
+
+          <!-- Astra Flow -->
+          <article class="glass-panel product-card animate-in d2" id="astra-flow" style="display: flex; flex-direction: column;">
+            <div class="product-card-visual flow-visual" style="height: 200px; border-radius: var(--border-radius-md) var(--border-radius-md) 0 0; overflow: hidden; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.03); padding: 20px;">
+              <img src="astra_flow_logo_trans.png" alt="Astra Flow Logo" style="height: 110px; width: auto; object-fit: contain;">
+            </div>
+            <div class="product-card-body" style="padding: 30px; flex-grow: 1; display: flex; flex-direction: column;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+                <div>
+                  <div class="product-card-sub" style="font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-gray); font-weight: 600;">Astra Suite</div>
+                  <div class="product-card-title" style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-charcoal);">Astra Flow</div>
+                </div>
+                <span class="tag" style="background: rgba(169,20,20,0.1); color: var(--color-primary-dark); border-color: rgba(169,20,20,0.2);">Content AI</span>
+              </div>
+              <p class="product-card-desc" style="color: var(--color-gray); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1;">
+                A 24/7 AI content-generation engine that creates, optimizes, and auto-publishes high-quality, brand-consistent content across every digital channel at scale.
+              </p>
+              <div class="product-feature-list" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 25px;">
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> GPT-powered content generation</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Brand voice training &amp; consistency</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Multi-channel auto-scheduling</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> SEO optimization &amp; keyword clustering</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Performance analytics &amp; content scoring</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> A/B testing engine for copy</div>
+              </div>
+              <a href="solutions#contact" class="btn btn-primary w-full" style="justify-content:center;">Request Astra Flow Demo</a>
+            </div>
+          </article>
+
+          <!-- Astra CRM -->
+          <article class="glass-panel product-card animate-in d3" id="astra-crm" style="display: flex; flex-direction: column;">
+            <div class="product-card-visual crm-visual" style="height: 200px; border-radius: var(--border-radius-md) var(--border-radius-md) 0 0; overflow: hidden; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.03); padding: 20px;">
+              <img src="astra_crm_logo_trans.png" alt="Astra CRM Logo" style="height: 110px; width: auto; object-fit: contain;">
+            </div>
+            <div class="product-card-body" style="padding: 30px; flex-grow: 1; display: flex; flex-direction: column;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+                <div>
+                  <div class="product-card-sub" style="font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-gray); font-weight: 600;">Astra Suite</div>
+                  <div class="product-card-title" style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-charcoal);">Astra CRM</div>
+                </div>
+                <span class="tag" style="background: rgba(169,20,20,0.1); color: var(--color-primary-dark); border-color: rgba(169,20,20,0.2);">Sales AI</span>
+              </div>
+              <p class="product-card-desc" style="color: var(--color-gray); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1;">
+                A conversational sales intelligence engine that combines behavioral AI, predictive churn detection, and real-time coaching to turn every rep into a top performer.
+              </p>
+              <div class="product-feature-list" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 25px;">
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Conversational AI assistant (24/7)</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Predictive churn detection &amp; alert</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Behavioral intent scoring for leads</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Automated follow-up &amp; nurture</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Real-time deal coaching &amp; recommendations</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Revenue forecasting with 93%+ accuracy</div>
+              </div>
+              <a href="solutions#contact" class="btn btn-primary w-full" style="justify-content:center;">Request Astra CRM Demo</a>
+            </div>
+          </article>
+
+          <!-- Astra Ads -->
+          <article class="glass-panel product-card animate-in d4" id="astra-ads" style="display: flex; flex-direction: column;">
+            <div class="product-card-visual ads-visual" style="height: 200px; border-radius: var(--border-radius-md) var(--border-radius-md) 0 0; overflow: hidden; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.03); padding: 20px;">
+              <img src="astra_ads_logo_trans.png" alt="Astra Ads Logo" style="height: 110px; width: auto; object-fit: contain;">
+            </div>
+            <div class="product-card-body" style="padding: 30px; flex-grow: 1; display: flex; flex-direction: column;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+                <div>
+                  <div class="product-card-sub" style="font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-gray); font-weight: 600;">Astra Suite</div>
+                  <div class="product-card-title" style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-charcoal);">Astra Ads</div>
+                </div>
+                <span class="tag" style="background: rgba(169,20,20,0.1); color: var(--color-primary-dark); border-color: rgba(169,20,20,0.2);">Advertising AI</span>
+              </div>
+              <p class="product-card-desc" style="color: var(--color-gray); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1;">
+                An automated advertising management suite designed to continuously optimize ad spend, bids, and creatives across multiple platforms to drive maximum lead volume and conversion.
+              </p>
+              <div class="product-feature-list" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 25px;">
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Auto ad copy and creative variation engine</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Multi-channel budget sync (Meta, Google)</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Automated bidding adjustments based on ROI</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Lookalike &amp; custom audience discovery</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Real-time attribution &amp; performance metrics</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Anomaly detection &amp; budget safeguarding</div>
+              </div>
+              <a href="solutions#contact" class="btn btn-primary w-full" style="justify-content:center;">Request Astra Ads Demo</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON TABLE -->
+    <section class="section dark-section">
+      <div class="container">
+        <div class="section-header text-center animate-in">
+          <span class="section-tag">Feature Comparison</span>
+          <h2 class="section-title">Astra Suite — <span style="color: var(--color-accent);">Full Capability Matrix</span></h2>
+        </div>
+        <div style="overflow:auto; border-radius: var(--border-radius-md); border: 1px solid var(--color-border-light); box-shadow: 0 12px 36px rgba(169, 20, 20, 0.08); background: #ffffff;" class="animate-in d1">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Astra Quant</th>
+                <th>Astra Flow</th>
+                <th>Astra CRM</th>
+                <th>Astra Ads</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Real-time AI Processing</td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td></tr>
+              <tr><td>Deep Learning Models</td><td><span class="c-check">✓ Advanced</span></td><td><span class="c-check">✓ GPT-based</span></td><td><span class="c-check">✓ Behavioral</span></td><td><span class="c-check">✓ Deep Learning</span></td></tr>
+              <tr><td>Automated Scheduling</td><td><span class="c-cross">—</span></td><td><span class="c-check">✓ Multi-channel</span></td><td><span class="c-check">✓ Follow-ups</span></td><td><span class="c-check">✓ Ads Budget Sync</span></td></tr>
+              <tr><td>Predictive Analytics</td><td><span class="c-check">✓ Primary</span></td><td><span class="c-check">✓ SEO/Perf</span></td><td><span class="c-check">✓ Churn/Revenue</span></td><td><span class="c-check">✓ Bid/ROI Optimization</span></td></tr>
+              <tr><td>API Integration</td><td><span class="c-check">✓ Full REST</span></td><td><span class="c-check">✓ Full REST</span></td><td><span class="c-check">✓ Full REST</span></td><td><span class="c-check">✓ Full REST</span></td></tr>
+              <tr><td>White-label Available</td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td></tr>
+              <tr><td>On-premise Deployment</td><td><span class="c-check">✓ Yes</span></td><td><span class="c-cross">Cloud only</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-cross">Cloud only</span></td></tr>
+              <tr><td>24/7 AI Availability</td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <!-- FAQ SECTION (Priority 2 & Priority 4 for AEO & GEO) -->
+    <section class="section" id="faq" style="background: var(--color-white); border-top: 1px solid var(--color-border-light);">
+      <div class="container" style="max-width: 900px;">
+        <div class="text-center animate-in" style="margin-bottom: 40px;">
+          <span class="section-tag">Direct Answers</span>
+          <h2 class="section-title">Astra AI Suite FAQ</h2>
+          <p class="section-desc">Factual answers regarding Astra AI products, infrastructure, support, and security.</p>
+        </div>
+
+        <div class="faq-accordion">
+          <details class="faq-item animate-in" style="background: var(--glass-bg-light); border: 1px solid var(--glass-border-light); border-radius: var(--border-radius-sm); margin-bottom: 16px; padding: 20px 24px;" open>
+            <summary style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--color-charcoal); cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+              What is Astra AI?
+              <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; color: var(--color-accent);"></i>
+            </summary>
+            <p style="margin-top: 16px; font-size: 0.95rem; color: var(--color-gray-dark); line-height: 1.7;">
+              Astra AI is a suite of four AI-powered business platforms developed by Sanna Innovations: Astra Flow (content automation), Astra Quant (algorithmic trading), Astra Ads (ad campaign management), and Astra CRM (customer relationship management).
+            </p>
+          </details>
+
+          <details class="faq-item animate-in" style="background: var(--glass-bg-light); border: 1px solid var(--glass-border-light); border-radius: var(--border-radius-sm); margin-bottom: 16px; padding: 20px 24px;">
+            <summary style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--color-charcoal); cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+              Who built Astra AI?
+              <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; color: var(--color-accent);"></i>
+            </summary>
+            <p style="margin-top: 16px; font-size: 0.95rem; color: var(--color-gray-dark); line-height: 1.7;">
+              Astra AI was designed, built, and launched by Sanna Innovations, a Bangalore-based AI &amp; technology company founded in 2015 that serves 500+ enterprises across 12+ countries.
+            </p>
+          </details>
+
+          <details class="faq-item animate-in" style="background: var(--glass-bg-light); border: 1px solid var(--glass-border-light); border-radius: var(--border-radius-sm); margin-bottom: 16px; padding: 20px 24px;">
+            <summary style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--color-charcoal); cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+              What platforms does Astra Flow support?
+              <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; color: var(--color-accent);"></i>
+            </summary>
+            <p style="margin-top: 16px; font-size: 0.95rem; color: var(--color-gray-dark); line-height: 1.7;">
+              Astra Flow supports AI-powered content generation and auto-publishing across YouTube, Instagram, Facebook, LinkedIn, and Twitter from a single dashboard.
+            </p>
+          </details>
+
+          <details class="faq-item animate-in" style="background: var(--glass-bg-light); border: 1px solid var(--glass-border-light); border-radius: var(--border-radius-sm); margin-bottom: 16px; padding: 20px 24px;">
+            <summary style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--color-charcoal); cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+              Is Astra Quant safe for trading?
+              <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; color: var(--color-accent);"></i>
+            </summary>
+            <p style="margin-top: 16px; font-size: 0.95rem; color: var(--color-gray-dark); line-height: 1.7;">
+              Astra Quant uses RandomForest + Reinforcement Learning algorithms with dynamic stop-loss mechanisms and runs on dedicated VPS infrastructure for 24/7 institutional-grade security.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand Info -->
+        <div class="footer-brand animate-in">
+          <img src="sanna_logo_new_trans.png" alt="Sanna Innovations Logo" class="footer-logo">
+          <p class="footer-tagline">Sanna Innovations - Delivering Reality...</p>
+        </div>
+
+        <!-- Ecosystem Links -->
+        <div class="footer-col animate-in d1">
+          <h4>Ecosystem</h4>
+          <ul class="footer-links">
+            <li><a href="solutions">Tech Solutions</a></li>
+            <li><a href="astra" rel="me">Astra AI Suite</a></li>
+            <li><a href="hipapa">Hi Papa Cloud</a></li>
+            <li><a href="digital">Digital Growth</a></li>
+          </ul>
+        </div>
+
+        <!-- Innovation & Operations Links -->
+        <div class="footer-col animate-in d2">
+          <h4>Innovation &amp; Operations</h4>
+          <ul class="footer-links">
+            <li><a href="lab">Innovation Lab</a></li>
+            <li><a href="services">Business Services</a></li>
+            <li><a href="industries">Industries Served</a></li>
+          </ul>
+        </div>
+
+        <!-- Connect Info -->
+        <div class="footer-col animate-in d3">
+          <h4>Connect</h4>
+          <div class="footer-contact-info">
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span>connect@sannainnovations.com</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-phone"></i>
+              <span>+91 99727 88225</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>1203, 1st A Main Rd, MC Layout, Vijayanagar, Bengaluru, Karnataka 560040</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom animate-in">
+        <p>&copy; 2026 Sanna Innovations. All Rights Reserved. | <a href="admin/index.html">CMS Dashboard</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
+        <div class="built-badge">BUILT IN INDIA. IMPACTING THE WORLD.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating AI Widget -->
+  <div class="floating-sphere-wrap" role="complementary" aria-label="AI Assistant">
+    <div class="floating-sphere-tooltip">Astra AI Assistant</div>
+    <div class="floating-sphere" id="ai-sphere-btn" tabindex="0" role="button" aria-label="Open Astra AI">@</div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/cms-data.js"></script>
+  <script src="js/seo-injector.js"></script>
+  <script src="js/global.js"></script>
+  <script src="js/canvas-animations.js"></script>
+</body>
+</html>

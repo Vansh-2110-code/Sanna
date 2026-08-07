@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing Manager — Sanna CMS</title>
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .pricing-editor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 24px;
+    }
+    .pricing-edit-card {
+      background: var(--admin-card-bg);
+      border: 1px solid var(--admin-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .pricing-edit-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--admin-border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .pricing-edit-header .plan-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .pricing-edit-header h3 {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .pricing-edit-body {
+      padding: 24px;
+    }
+    .price-input-group {
+      margin-bottom: 20px;
+    }
+    .price-input-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--admin-text-muted);
+      margin-bottom: 8px;
+    }
+    .price-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      border: 1px solid var(--admin-border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .price-input-wrap:focus-within {
+      border-color: var(--admin-accent);
+    }
+    .price-prefix {
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.03);
+      border-right: 1px solid var(--admin-border);
+      font-weight: 700;
+      color: var(--admin-text-muted);
+      font-size: 0.9rem;
+    }
+    .price-input-wrap input {
+      flex: 1;
+      padding: 10px 14px;
+      border: none;
+      background: transparent;
+      color: var(--admin-text);
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: var(--font-body);
+      outline: none;
+    }
+    .price-suffix {
+      padding: 10px 12px;
+      color: var(--admin-text-dim);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    .save-section {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--admin-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .save-status {
+      font-size: 0.82rem;
+      color: var(--admin-text-dim);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .save-status.success { color: #34d399; }
+    .save-status.error { color: var(--admin-accent); }
+    @media (max-width: 900px) {
+      .pricing-editor-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="admin-layout">
+
+  <aside class="admin-sidebar">
+    <div class="sidebar-brand">
+      <img src="../sanna_logo_new_trans.png" alt="Sanna Logo">
+      <div class="sidebar-brand-text">Sanna CMS<span>Admin Panel</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <a href="index.html" class="sidebar-nav-item"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+      <a href="../index.html" class="sidebar-nav-item" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Live Site</a>
+      <div class="nav-section-label">Content</div>
+      <a href="seo.html" class="sidebar-nav-item"><i class="fa-solid fa-magnifying-glass-chart"></i> SEO Manager</a>
+      <a href="blogs.html" class="sidebar-nav-item"><i class="fa-solid fa-newspaper"></i> Blog Posts</a>
+      <a href="testimonials.html" class="sidebar-nav-item"><i class="fa-solid fa-comment-dots"></i> Testimonials</a>
+      <a href="case-studies.html" class="sidebar-nav-item"><i class="fa-solid fa-briefcase"></i> Case Studies</a>
+      <a href="portfolio.html" class="sidebar-nav-item"><i class="fa-solid fa-layer-group"></i> Portfolio</a>
+      <a href="pricing.html" class="sidebar-nav-item active"><i class="fa-solid fa-tags"></i> Pricing</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="sidebar-logout" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <span class="admin-header-title">Hi Papa Cloud — Pricing Manager</span>
+      <div class="admin-header-actions">
+        <a href="../hipapa.html" class="view-site-link" target="_blank"><i class="fa-solid fa-eye"></i> View Hi Papa Page</a>
+      </div>
+    </header>
+
+    <div class="admin-content">
+
+      <div class="pricing-editor-grid">
+
+        <!-- Starter Plan -->
+        <div class="pricing-edit-card">
+          <div class="pricing-edit-header">
+            <div class="plan-icon" style="background: rgba(52,211,153,0.12); color: #34d399;">
+              <i class="fa-solid fa-rocket"></i>
+            </div>
+            <h3>Starter Plan</h3>
+          </div>
+          <div class="pricing-edit-body">
+            <div class="price-input-group">
+              <label>Monthly Price</label>
+              <div class="price-input-wrap">
+                <span class="price-prefix">₹</span>
+                <input type="text" id="starter-monthly" placeholder="e.g. 799">
+                <span class="price-suffix">/ mo</span>
+              </div>
+            </div>
+            <div class="price-input-group">
+              <label>Annual Price (per month)</label>
+              <div class="price-input-wrap">
+                <span class="price-prefix">₹</span>
+                <input type="text" id="starter-annual" placeholder="e.g. 639">
+                <span class="price-suffix">/ mo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Professional Plan -->
+        <div class="pricing-edit-card">
+          <div class="pricing-edit-header">
+            <div class="plan-icon" style="background: rgba(228,37,37,0.12); color: var(--admin-accent);">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h3>Professional Plan</h3>
+          </div>
+          <div class="pricing-edit-body">
+            <div class="price-input-group">
+              <label>Monthly Price</label>
+              <div class="price-input-wrap">
+                <span class="price-prefix">₹</span>
+                <input type="text" id="pro-monthly" placeholder="e.g. 2,499">
+                <span class="price-suffix">/ mo</span>
+              </div>
+            </div>
+            <div class="price-input-group">
+              <label>Annual Price (per month)</label>
+              <div class="price-input-wrap">
+                <span class="price-prefix">₹</span>
+                <input type="text" id="pro-annual" placeholder="e.g. 1,999">
+                <span class="price-suffix">/ mo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enterprise Plan -->
+        <div class="pricing-edit-card">
+          <div class="pricing-edit-header">
+            <div class="plan-icon" style="background: rgba(200,169,110,0.12); color: var(--admin-gold);">
+              <i class="fa-solid fa-building"></i>
+            </div>
+            <h3>Enterprise Plan</h3>
+          </div>
+          <div class="pricing-edit-body">
+            <div class="price-input-group">
+              <label>Monthly Price</label>
+              <div class="price-input-wrap">
+                <span class="price-prefix">₹</span>
+                <input type="text" id="enterprise-monthly" placeholder="e.g. Custom">
+                <span class="price-suffix">/ mo</span>
+              </div>
+            </div>
+            <div class="price-input-group">
+              <label>Annual Price (per month)</label>
+              <div class="price-input-wrap">
+                <span class="price-prefix">₹</span>
+                <input type="text" id="enterprise-annual" placeholder="e.g. Custom">
+                <span class="price-suffix">/ mo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Save -->
+      <div class="save-section">
+        <div class="save-status" id="save-status"></div>
+        <button class="header-btn primary" id="save-pricing-btn">
+          <i class="fa-solid fa-floppy-disk"></i> Save Pricing
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+</div>
+
+<script src="../js/cms-data.js"></script>
+<script>
+  // Auth guard
+  if (!SannaCMS.auth.isLoggedIn()) {
+    window.location.href = 'index.html';
+  }
+  document.getElementById('logout-btn').addEventListener('click', () => {
+    SannaCMS.auth.logout();
+    window.location.href = 'index.html';
+  });
+
+  // Load current pricing into inputs
+  function loadPricing() {
+    const p = SannaCMS.pricing.get();
+    document.getElementById('starter-monthly').value = p.starter?.monthly || '';
+    document.getElementById('starter-annual').value = p.starter?.annual || '';
+    document.getElementById('pro-monthly').value = p.pro?.monthly || '';
+    document.getElementById('pro-annual').value = p.pro?.annual || '';
+    document.getElementById('enterprise-monthly').value = p.enterprise?.monthly || '';
+    document.getElementById('enterprise-annual').value = p.enterprise?.annual || '';
+  }
+
+  loadPricing();
+  document.addEventListener('cms-loaded', loadPricing);
+
+  // Save pricing
+  document.getElementById('save-pricing-btn').addEventListener('click', () => {
+    const data = {
+      starter: {
+        monthly: document.getElementById('starter-monthly').value.trim(),
+        annual: document.getElementById('starter-annual').value.trim()
+      },
+      pro: {
+        monthly: document.getElementById('pro-monthly').value.trim(),
+        annual: document.getElementById('pro-annual').value.trim()
+      },
+      enterprise: {
+        monthly: document.getElementById('enterprise-monthly').value.trim(),
+        annual: document.getElementById('enterprise-annual').value.trim()
+      }
+    };
+
+    SannaCMS.pricing.update(data);
+
+    const statusEl = document.getElementById('save-status');
+    statusEl.className = 'save-status success';
+    statusEl.innerHTML = '<i class="fa-solid fa-circle-check"></i> Pricing updated successfully!';
+    setTimeout(() => { statusEl.innerHTML = ''; statusEl.className = 'save-status'; }, 4000);
+  });
+</script>
+</body>
+</html>

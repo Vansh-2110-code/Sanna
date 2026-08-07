@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Software & Enterprise Tech Solutions | Sanna Innovations</title>
+  <meta name="description" content="Sanna Innovations provides enterprise custom software development, mobile & web applications, cloud architecture, and government-grade secure digital platforms." />
+  <link rel="canonical" href="https://sannainnovations.com/solutions.html" />
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Custom Software & Enterprise Tech Solutions | Sanna Innovations">
+  <meta property="og:description" content="Enterprise custom software, ERP systems, web & mobile applications, and secure digital platforms built by Sanna Innovations.">
+  <meta property="og:url" content="https://sannainnovations.com/solutions.html">
+  <meta property="og:image" content="https://sannainnovations.com/sanna_logo_new_trans.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Custom Software & Enterprise Tech Solutions | Sanna Innovations">
+  <meta name="twitter:description" content="Custom software engineering and scalable technology architecture for global enterprises.">
+  <meta name="twitter:image" content="https://sannainnovations.com/sanna_logo_new_trans.png">
+
+  <!-- JSON-LD Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": "https://sannainnovations.com/solutions.html#service",
+        "name": "Custom Software Development & Enterprise Technology Solutions",
+        "provider": {
+          "@type": "Organization",
+          "name": "Sanna Innovations",
+          "url": "https://sannainnovations.com"
+        },
+        "description": "Enterprise-grade custom software, web & mobile applications, ERP systems, enterprise portals, and secure cloud platform development.",
+        "serviceType": "Software Development",
+        "areaServed": "Global"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://sannainnovations.com/solutions.html#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sannainnovations.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://sannainnovations.com/solutions.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://sannainnovations.com/solutions.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What types of custom software does Sanna Innovations build?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sanna Innovations builds enterprise ERP systems, cloud-native web portals, iOS and Android mobile apps, automated data pipelines, custom API integrations, and secure government digital infrastructure."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does a typical enterprise software project take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Enterprise MVP launches typically complete in 6 weeks, with full multi-phase enterprise platform deployments taking between 3 to 6 months based on scope."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What technologies does Sanna Innovations use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We utilize modern technology stacks including Node.js, Python, React, Vue, Flutter, PostgreSQL, Docker, Kubernetes, AWS, Google Cloud, and proprietary AI models."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/global.css" />
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* --- Scroll Animations --- */
+    .animate-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-in.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .animate-left {
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-left.in-view {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .animate-right {
+      opacity: 0;
+      transform: translateX(30px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-right.in-view {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .animate-scale {
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-scale.in-view {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .d1 { transition-delay: 0.1s !important; }
+    .d2 { transition-delay: 0.2s !important; }
+    .d3 { transition-delay: 0.3s !important; }
+    .d4 { transition-delay: 0.4s !important; }
+    .d5 { transition-delay: 0.5s !important; }
+    .d6 { transition-delay: 0.6s !important; }
+
+    /* ── Ribbon header animation ────────── */
+    .ribbon-header {
+      position: relative;
+      overflow: hidden;
+      padding: 160px 2rem 80px;
+      text-align: center;
+      background: radial-gradient(circle at bottom left, var(--color-primary-light) 0%, #e2e4e8 100%);
+    }
+    .ribbon-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 70%, rgba(var(--color-primary-dark-rgb),0.05) 0%, transparent 55%),
+                  radial-gradient(ellipse at 20% 30%, rgba(228,37,37,0.03) 0%, transparent 40%);
+    }
+    .ribbon-flow {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .ribbon-stripe {
+      position: absolute;
+      top: 50%; width: 60%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(var(--color-primary-dark-rgb),0.15), rgba(228,37,37,0.1), transparent);
+      transform: translateY(-50%) skewX(-20deg);
+      animation: ribbonFlow 4s linear infinite;
+    }
+    .ribbon-stripe:nth-child(2) { animation-delay: -2s; top: 40%; }
+    .ribbon-stripe:nth-child(3) { animation-delay: -1s; top: 60%; height: 1px; opacity: 0.5; }
+    
+    @keyframes ribbonFlow {
+      from { left: -70%; }
+      to   { left: 120%; }
+    }
+
+    .tech-stack-bar {
+      background: rgba(var(--color-primary-dark-rgb), 0.05);
+      border-top: 1px solid var(--color-border-light);
+      border-bottom: 1px solid var(--color-border-light);
+      padding: 20px 0;
+      overflow: hidden;
+    }
+    .tech-stack-track {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      animation: marquee 25s linear infinite;
+      white-space: nowrap;
+      width: max-content;
+    }
+    .tech-stack-track:hover { animation-play-state: paused; }
+    @keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+    
+    .tech-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--glass-bg-light);
+      border: 1px solid var(--glass-border-light);
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-charcoal);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .cert-card {
+      background: var(--glass-bg-light);
+      border: 1px solid var(--glass-border-light);
+      border-radius: var(--border-radius-md);
+      padding: 25px;
+      text-align: center;
+      transition: var(--transition-smooth);
+      box-shadow: var(--glass-shadow);
+    }
+    .cert-card:hover {
+      background: var(--color-white);
+      border-color: var(--color-accent);
+      box-shadow: 0 15px 30px rgba(var(--color-primary-dark-rgb), 0.1);
+      transform: translateY(-4px);
+    }
+    .cert-card-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+    .cert-card-title {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-primary-dark);
+      margin-bottom: 6px;
+    }
+    .cert-card-desc {
+      font-size: 0.8rem;
+      color: var(--color-gray);
+      line-height: 1.4;
+    }
+
+    @media(max-width:900px){ .cert-grid { grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:480px){ .cert-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+  <!-- 1. PRE-LOADER -->
+  <div id="preloader">
+    <canvas id="preloader-canvas"></canvas>
+    <div id="preloader-text">Sanna <span>Innovations</span></div>
+  </div>
+
+  <!-- 2. GLOBAL STICKY STICKY NAVIGATION -->
+      <header class="header-nav">
+    <div class="logo-container">
+      <a href="/">
+        <img src="sanna_logo_new_trans.png" alt="Sanna Innovations Logo" class="logo-img">
+      </a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle Menu" id="hamburger-menu">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <ul class="nav-menu">
+      <li><a href="/" class="nav-link">Home</a></li>
+      <li><a href="solutions" class="nav-link active">Solutions</a></li>
+      <li><a href="astra" class="nav-link">Astra Suite</a></li>
+      <li><a href="hipapa" class="nav-link">Hi Papa</a></li>
+      <li><a href="digital" class="nav-link">Digital</a></li>
+      <li><a href="lab" class="nav-link">Lab</a></li>
+      <li><a href="services" class="nav-link">Services</a></li>
+      <li><a href="industries" class="nav-link">Industries</a></li>
+      <li><a href="blog" class="nav-link">Blog</a></li>
+      <li><a href="portfolio" class="nav-link">Portfolio</a></li>
+      <li><a href="case-studies" class="nav-link">Case Studies</a></li>
+      <li><a href="solutions#contact" class="nav-cta">Architects</a></li>
+    </ul>
+  </header>
+
+  <!-- HERO / PAGE HEADER -->
+  <header class="ribbon-header" id="page-top" aria-label="Technology Solutions">
+    <div class="ribbon-flow" aria-hidden="true">
+      <div class="ribbon-stripe"></div>
+      <div class="ribbon-stripe"></div>
+      <div class="ribbon-stripe"></div>
+    </div>
+    <div class="page-header-content">
+      <span class="section-tag animate-in">⚙️ Technology Solutions</span>
+      <h1 class="animate-in d1" style="margin-top:1rem;">
+        Enterprise-Grade <span style="color: var(--color-accent);">Technology</span><br />Engineered to Scale
+      </h1>
+      <p class="animate-in d2" style="color:var(--color-gray);max-width:640px;margin:1.25rem auto 0;font-size:1.05rem;line-height:1.8;">
+        From API-first architecture to government-grade secure systems — we deliver technology
+        that is robust, scalable, and built to drive measurable business outcomes.
+      </p>
+    </div>
+  </header>
+
+  <!-- TECH STACK MARQUEE -->
+  <div class="tech-stack-bar" aria-hidden="true">
+    <div class="tech-stack-track">
+      <span class="tech-badge">⚛️ React / Next.js</span>
+      <span class="tech-badge">🐍 Python / Django</span>
+      <span class="tech-badge">☕ Java / Spring Boot</span>
+      <span class="tech-badge">🦀 Rust</span>
+      <span class="tech-badge">📱 Flutter / React Native</span>
+      <span class="tech-badge">🐳 Docker / Kubernetes</span>
+      <span class="tech-badge">☁️ AWS / Azure / GCP</span>
+      <span class="tech-badge">🗄️ PostgreSQL / MongoDB</span>
+      <span class="tech-badge">📡 gRPC / REST / GraphQL</span>
+      <span class="tech-badge">🔐 AES-256 / TLS 1.3</span>
+      <span class="tech-badge">🧠 TensorFlow / PyTorch</span>
+      <span class="tech-badge">⚙️ Node.js / Go</span>
+      <!-- duplicated for seamless loop -->
+      <span class="tech-badge">⚛️ React / Next.js</span>
+      <span class="tech-badge">🐍 Python / Django</span>
+      <span class="tech-badge">☕ Java / Spring Boot</span>
+      <span class="tech-badge">🦀 Rust</span>
+      <span class="tech-badge">📱 Flutter / React Native</span>
+      <span class="tech-badge">🐳 Docker / Kubernetes</span>
+      <span class="tech-badge">☁️ AWS / Azure / GCP</span>
+      <span class="tech-badge">🗄️ PostgreSQL / MongoDB</span>
+      <span class="tech-badge">📡 gRPC / REST / GraphQL</span>
+      <span class="tech-badge">🔐 AES-256 / TLS 1.3</span>
+      <span class="tech-badge">🧠 TensorFlow / PyTorch</span>
+      <span class="tech-badge">⚙️ Node.js / Go</span>
+    </div>
+  </div>
+
+  <!-- MAIN MAIN MAIN CONTENT -->
+  <main>
+    
+    <!-- BENTO GRID — 5 SERVICE AREAS -->
+    <section class="section light-section">
+      <div class="container">
+        <div class="section-header text-center animate-in">
+          <span class="section-tag">Core Capabilities</span>
+          <h2 class="section-title">Five Pillars of <span style="color: var(--color-accent);">Technical Excellence</span></h2>
+        </div>
+
+        <div class="bento-grid">
+
+          <!-- Card 1: Custom Software -->
+          <div class="glass-panel bento-card span-8 animate-in d1" id="sol-software">
+            <div class="bento-header">
+              <div class="bento-icon">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <h3>Custom Software Development</h3>
+              <p style="color:var(--color-gray);line-height:1.75;margin-bottom:1.5rem;font-size:0.95rem;">
+                End-to-end bespoke software solutions architected for performance, security, and longevity.
+                We build systems that power mission-critical operations for enterprises across all scales.
+              </p>
+              <div style="display:flex;flex-direction:column;gap:0.75rem;margin-bottom:1.5rem;">
+                <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.88rem;color:var(--color-gray);">
+                  <span style="color:var(--color-accent);">◆</span>
+                  <strong>API-First Architecture</strong> — RESTful, GraphQL &amp; gRPC-native backends designed for ecosystem integration
+                </div>
+                <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.88rem;color:var(--color-gray);">
+                  <span style="color:var(--color-accent);">◆</span>
+                  <strong>Legacy Modernization</strong> — Systematic migration from monolithic architectures to cloud-native microservices
+                </div>
+                <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.88rem;color:var(--color-gray);">
+                  <span style="color:var(--color-accent);">◆</span>
+                  <strong>High-Concurrency Systems</strong> — Architectures handling 100K+ TPS with sub-10ms p99 latency
+                </div>
+                <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.88rem;color:var(--color-gray);">
+                  <span style="color:var(--color-accent);">◆</span>
+                  <strong>DevOps &amp; CI/CD</strong> — Automated pipelines with zero-downtime deployments on Kubernetes
+                </div>
+              </div>
+            </div>
+            <div class="bento-footer">
+              <a href="#contact" style="display: flex; align-items: center; gap: 8px;">Explore Engineering Details <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <!-- Card 2: Web & Mobile -->
+          <div class="glass-panel bento-card span-4 animate-in d2" id="sol-apps">
+            <div class="bento-header">
+              <div class="bento-icon">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+              </div>
+              <h3>Web &amp; Mobile Applications</h3>
+              <p style="color:var(--color-gray);line-height:1.7;font-size:0.9rem;margin-bottom:1rem;">
+                Pixel-perfect, high-performance applications across all platforms with native-quality UX and cross-platform efficiency.
+              </p>
+              <div style="display:flex;flex-direction:column;gap:0.75rem;margin-top:10px;">
+                <div style="background:rgba(var(--color-primary-dark-rgb),0.04);border:1px solid var(--color-border-light);border-radius:var(--border-radius-sm);padding:0.75rem;">
+                  <div style="font-size:1.2rem;margin-bottom:0.3rem;">🌐</div>
+                  <div style="font-size:0.82rem;font-weight:600;color:var(--color-primary-dark);margin-bottom:0.25rem;">Web Apps</div>
+                  <div style="font-size:0.78rem;color:var(--color-gray);">React, Next.js, Vue.js — PWA-ready with SSR/SSG</div>
+                </div>
+                <div style="background:rgba(var(--color-primary-dark-rgb),0.04);border:1px solid var(--color-border-light);border-radius:var(--border-radius-sm);padding:0.75rem;">
+                  <div style="font-size:1.2rem;margin-bottom:0.3rem;">📲</div>
+                  <div style="font-size:0.82rem;font-weight:600;color:var(--color-accent);margin-bottom:0.25rem;">Mobile Apps</div>
+                  <div style="font-size:0.78rem;color:var(--color-gray);">Flutter, React Native, Swift, Kotlin — native performance</div>
+                </div>
+              </div>
+            </div>
+            <div class="bento-footer">
+              <span>View Mobile Projects</span> <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </div>
+
+          <!-- Card 3: ERP & Business Solutions -->
+          <div class="glass-panel bento-card span-4 animate-in d3" id="sol-erp">
+            <div class="bento-header">
+              <div class="bento-icon">
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+              <h3>ERP &amp; Business Solutions</h3>
+              <p style="color:var(--color-gray);line-height:1.7;font-size:0.9rem;margin-bottom:1rem;">
+                Custom ERP platforms that unify your entire operations — procurement, inventory, HR, finance, and supply chain — into one intelligent workflow engine.
+              </p>
+              <div style="display:flex;flex-direction:column;gap:0.5rem;margin-top:10px;">
+                <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.83rem;color:var(--color-gray);">
+                  <span style="color:var(--color-accent);">▸</span> Unified workflow automation across departments
+                </div>
+                <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.83rem;color:var(--color-gray);">
+                  <span style="color:var(--color-accent);">▸</span> Real-time inventory tracking with IoT integration
+                </div>
+                <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.83rem;color:var(--color-gray);">
+                  <span style="color:var(--color-accent);">▸</span> Multi-currency financial consolidation
+                </div>
+                <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.83rem;color:var(--color-gray);">
+                  <span style="color:var(--color-accent);">▸</span> AI-powered demand forecasting
+                </div>
+              </div>
+            </div>
+            <div class="bento-footer">
+              <span>Learn ERP Workflows</span> <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </div>
+
+          <!-- Card 4: Enterprise Portals -->
+          <div class="glass-panel bento-card span-4 animate-in d4" id="sol-portals">
+            <div class="bento-header">
+              <div class="bento-icon">
+                <i class="fa-solid fa-sliders"></i>
+              </div>
+              <h3>Enterprise Portals &amp; Dashboards</h3>
+              <p style="color:var(--color-gray);line-height:1.65;font-size:0.85rem;margin-bottom:0.75rem;">
+                Intelligent command centers with real-time data visualization and Role-Based Access Control (RBAC) security.
+              </p>
+              <div style="font-size:0.8rem;color:var(--color-gray);display:flex;flex-direction:column;gap:0.4rem;margin-top:10px;">
+                <span>▸ Role-Based Access Control (RBAC)</span>
+                <span>▸ Live dynamic charting (D3.js / Recharts)</span>
+                <span>▸ Multi-source data aggregation</span>
+                <span>▸ White-label ready portals</span>
+              </div>
+            </div>
+            <div class="bento-footer">
+              <span>View Secure Demos</span> <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </div>
+
+          <!-- Card 5: Govt & Secure -->
+          <div class="glass-panel bento-card span-4 animate-in d5" id="sol-secure">
+            <div class="bento-header">
+              <div class="bento-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <h3>Government &amp; Secure Digital</h3>
+              <p style="color:var(--color-gray);line-height:1.65;font-size:0.85rem;margin-bottom:0.75rem;">
+                Military-grade security standards for government and high-compliance industries. Engineered for zero-trust environments.
+              </p>
+              <div style="font-size:0.8rem;color:var(--color-gray);display:flex;flex-direction:column;gap:0.4rem;margin-top:10px;">
+                <span>▸ End-to-end AES-256 encryption</span>
+                <span>▸ TLS 1.3 transport security</span>
+                <span>▸ Zero-trust network architecture</span>
+                <span>▸ VAPT &amp; compliance audits</span>
+              </div>
+            </div>
+            <div class="bento-footer">
+              <span>Check Security Audits</span> <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </div>
+
+        </div><!-- /bento-grid -->
+      </div>
+    </section>
+
+    <!-- PROCESS SECTION -->
+    <section class="section dark-section">
+      <div class="container">
+        <div class="section-header text-center animate-in">
+          <span class="section-tag">Our Process</span>
+          <h2 class="section-title">From <span style="color: var(--color-accent);">Concept to Deployment</span></h2>
+          <p class="section-desc">A structured, transparent 5-phase delivery methodology refined across 500+ projects.</p>
+        </div>
+        <div class="process-line animate-in d2">
+          <div class="process-step">
+            <div class="step-num">01</div>
+            <div class="step-title">Discovery &amp; Architecture</div>
+            <div class="step-desc">Requirements analysis, technology selection, and system design with stakeholders</div>
+          </div>
+          <div class="process-step">
+            <div class="step-num">02</div>
+            <div class="step-title">Design &amp; Prototyping</div>
+            <div class="step-desc">UX wireframes, interactive prototypes, and design system creation</div>
+          </div>
+          <div class="process-step">
+            <div class="step-num">03</div>
+            <div class="step-title">Agile Development</div>
+            <div class="step-desc">2-week sprint cycles with continuous stakeholder demos and feedback loops</div>
+          </div>
+          <div class="process-step">
+            <div class="step-num">04</div>
+            <div class="step-title">QA &amp; Security Testing</div>
+            <div class="step-desc">Automated testing, VAPT, load testing, and performance optimization</div>
+          </div>
+          <div class="process-step">
+            <div class="step-num">05</div>
+            <div class="step-title">Deployment &amp; Support</div>
+            <div class="step-desc">Zero-downtime deployment, monitoring setup, and ongoing SLA-backed support</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="section light-section">
+      <div class="container">
+        <div class="section-header text-center animate-in">
+          <span class="section-tag">Standards &amp; Certifications</span>
+          <h2 class="section-title">Built to the <span style="color: var(--color-accent);">Highest Standards</span></h2>
+        </div>
+        <div class="cert-grid">
+          <div class="cert-card animate-scale d1">
+            <div class="cert-card-icon">🏆</div>
+            <div class="cert-card-title">ISO 27001</div>
+            <div class="cert-card-desc">Information Security Management Standard</div>
+          </div>
+          <div class="cert-card animate-scale d2">
+            <div class="cert-card-icon">🔐</div>
+            <div class="cert-card-title">SOC 2 Type II</div>
+            <div class="cert-card-desc">Security &amp; Availability Controls Standard</div>
+          </div>
+          <div class="cert-card animate-scale d3">
+            <div class="cert-card-icon">⚖️</div>
+            <div class="cert-card-title">GDPR Compliant</div>
+            <div class="cert-card-desc">European Data Privacy and Protection Standard</div>
+          </div>
+          <div class="cert-card animate-scale d4">
+            <div class="cert-card-icon">☁️</div>
+            <div class="cert-card-title">AWS / Azure Partner</div>
+            <div class="cert-card-desc">Certified Enterprise Cloud Integration Partners</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Contact Section (Speak with our Architects) -->
+    <section class="section dark-section" id="contact">
+      <div class="container">
+        <div class="text-center animate-in">
+          <span class="section-tag">ARCHITECT CONSULTATION</span>
+          <h2 class="section-title">Design Your Infrastructure</h2>
+          <p class="section-desc">Schedule a technical session with our systems architects to map out your migration, custom development, or AI implementation project.</p>
+        </div>
+
+        <div class="glass-panel animate-in d2" style="max-width: 650px; margin: 0 auto; padding: 45px;">
+          <form id="architect-form" onsubmit="event.preventDefault(); alert('Request submitted successfully! Our system architects will contact you within 24 business hours.'); this.reset();">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 25px;">
+              <div>
+                <label style="display: block; font-family: var(--font-heading); font-weight: 600; font-size: 0.9rem; margin-bottom: 8px; color: var(--color-charcoal);">Full Name</label>
+                <input type="text" required style="width: 100%; padding: 12px; background: #ffffff; border: 1px solid var(--color-border-light); border-radius: var(--border-radius-sm); color: var(--color-charcoal); outline: none; font-family: var(--font-body);" placeholder="E.g., Devendra Varma">
+              </div>
+              <div>
+                <label style="display: block; font-family: var(--font-heading); font-weight: 600; font-size: 0.9rem; margin-bottom: 8px; color: var(--color-charcoal);">Corporate Email</label>
+                <input type="email" required style="width: 100%; padding: 12px; background: #ffffff; border: 1px solid var(--color-border-light); border-radius: var(--border-radius-sm); color: var(--color-charcoal); outline: none; font-family: var(--font-body);" placeholder="name@company.com">
+              </div>
+            </div>
+
+            <div style="margin-bottom: 25px;">
+              <label style="display: block; font-family: var(--font-heading); font-weight: 600; font-size: 0.9rem; margin-bottom: 8px; color: var(--color-charcoal);">Project Scope / Primary Goal</label>
+              <select style="width: 100%; padding: 12px; background: #ffffff; border: 1px solid var(--color-border-light); border-radius: var(--border-radius-sm); color: var(--color-charcoal); outline: none; font-family: var(--font-body);">
+                <option>Custom Software Development</option>
+                <option>Enterprise Portal &amp; RBAC Dashboards</option>
+                <option>ERP / Inventory Orchestration</option>
+                <option>Secure AES-256 Government Systems</option>
+                <option>Astra AI Suite Integration</option>
+              </select>
+            </div>
+
+            <div style="margin-bottom: 30px;">
+              <label style="display: block; font-family: var(--font-heading); font-weight: 600; font-size: 0.9rem; margin-bottom: 8px; color: var(--color-charcoal);">Briefly Describe Your Requirements</label>
+              <textarea rows="4" required style="width: 100%; padding: 12px; background: #ffffff; border: 1px solid var(--color-border-light); border-radius: var(--border-radius-sm); color: var(--color-charcoal); outline: none; font-family: var(--font-body); resize: none;" placeholder="Explain your target audience, throughput requirements, or integration problems..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              Initiate Architecture Session <i class="fa-solid fa-circle-nodes btn-icon"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION (Priority 2 for AEO & GEO) -->
+    <section class="section" id="faq" style="background: var(--color-white); border-top: 1px solid var(--color-border-light);">
+      <div class="container" style="max-width: 900px;">
+        <div class="text-center animate-in" style="margin-bottom: 40px;">
+          <span class="section-tag">Direct Answers</span>
+          <h2 class="section-title">Solutions FAQ</h2>
+          <p class="section-desc">Frequently asked questions about enterprise software development, timelines, and tech stack.</p>
+        </div>
+
+        <div class="faq-accordion">
+          <details class="faq-item animate-in" style="background: var(--glass-bg-light); border: 1px solid var(--glass-border-light); border-radius: var(--border-radius-sm); margin-bottom: 16px; padding: 20px 24px;" open>
+            <summary style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--color-charcoal); cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+              What types of custom software does Sanna Innovations build?
+              <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; color: var(--color-accent);"></i>
+            </summary>
+            <p style="margin-top: 16px; font-size: 0.95rem; color: var(--color-gray-dark); line-height: 1.7;">
+              Sanna Innovations builds enterprise ERP systems, cloud-native web portals, iOS and Android mobile apps, automated data pipelines, custom API integrations, and secure government digital infrastructure.
+            </p>
+          </details>
+
+          <details class="faq-item animate-in" style="background: var(--glass-bg-light); border: 1px solid var(--glass-border-light); border-radius: var(--border-radius-sm); margin-bottom: 16px; padding: 20px 24px;">
+            <summary style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--color-charcoal); cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+              How long does a typical enterprise software project take?
+              <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; color: var(--color-accent);"></i>
+            </summary>
+            <p style="margin-top: 16px; font-size: 0.95rem; color: var(--color-gray-dark); line-height: 1.7;">
+              Enterprise MVP launches typically complete in 6 weeks, with full multi-phase enterprise platform deployments taking between 3 to 6 months based on scope.
+            </p>
+          </details>
+
+          <details class="faq-item animate-in" style="background: var(--glass-bg-light); border: 1px solid var(--glass-border-light); border-radius: var(--border-radius-sm); margin-bottom: 16px; padding: 20px 24px;">
+            <summary style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--color-charcoal); cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+              What technologies does Sanna Innovations use?
+              <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; color: var(--color-accent);"></i>
+            </summary>
+            <p style="margin-top: 16px; font-size: 0.95rem; color: var(--color-gray-dark); line-height: 1.7;">
+              We utilize modern technology stacks including Node.js, Python, React, Vue, Flutter, PostgreSQL, Docker, Kubernetes, AWS, Google Cloud, and proprietary AI models.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand Info -->
+        <div class="footer-brand animate-in">
+          <img src="sanna_logo_new_trans.png" alt="Sanna Innovations Logo" class="footer-logo">
+          <p class="footer-tagline">Sanna Innovations - Delivering Reality...</p>
+        </div>
+
+        <!-- Ecosystem Links -->
+        <div class="footer-col animate-in d1">
+          <h4>Ecosystem</h4>
+          <ul class="footer-links">
+            <li><a href="solutions">Tech Solutions</a></li>
+            <li><a href="astra">Astra AI Suite</a></li>
+            <li><a href="hipapa">Hi Papa Cloud</a></li>
+            <li><a href="digital">Digital Growth</a></li>
+          </ul>
+        </div>
+
+        <!-- Innovation & Operations Links -->
+        <div class="footer-col animate-in d2">
+          <h4>Innovation &amp; Operations</h4>
+          <ul class="footer-links">
+            <li><a href="lab">Innovation Lab</a></li>
+            <li><a href="services">Business Services</a></li>
+            <li><a href="industries">Industries Served</a></li>
+          </ul>
+        </div>
+
+        <!-- Connect Info -->
+        <div class="footer-col animate-in d3">
+          <h4>Connect</h4>
+          <div class="footer-contact-info">
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span>connect@sannainnovations.com</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-phone"></i>
+              <span>+91 99727 88225</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>1203, 1st A Main Rd, MC Layout, Vijayanagar, Bengaluru, Karnataka 560040</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom animate-in">
+        <p>&copy; 2026 Sanna Innovations. All Rights Reserved. | <a href="admin/index.html">CMS Dashboard</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
+        <div class="built-badge">BUILT IN INDIA. IMPACTING THE WORLD.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/global.js"></script>
+  <script src="js/canvas-animations.js"></script>
+</body>
+</html>

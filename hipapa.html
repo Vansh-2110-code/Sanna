@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hi Papa Cloud — Enterprise Hosting &amp; Infrastructure | Sanna Innovations</title>
+  <meta name="description" content="Hi Papa Cloud delivers enterprise-grade cloud hosting, SSD servers, domain &amp; email, SSL security, daily backups, and 24/7 technical support." />
+  <link rel="canonical" href="https://sannainnovations.com/hipapa.html" />
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hi Papa Cloud — Enterprise Hosting &amp; Infrastructure | Sanna Innovations">
+  <meta property="og:description" content="Enterprise-grade cloud hosting, NVMe SSD servers, SSL security, and 24/7 managed infrastructure by Sanna Innovations.">
+  <meta property="og:url" content="https://sannainnovations.com/hipapa.html">
+  <meta property="og:image" content="https://sannainnovations.com/sanna_ecosystem.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hi Papa Cloud — Enterprise Hosting | Sanna Innovations">
+  <meta name="twitter:description" content="Managed cloud infrastructure with 99.9% uptime SLA backed by Sanna Innovations.">
+  <meta name="twitter:image" content="https://sannainnovations.com/sanna_ecosystem.png">
+
+  <!-- JSON-LD Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": "https://sannainnovations.com/hipapa.html#service",
+        "name": "Hi Papa Cloud Infrastructure & Hosting",
+        "provider": {
+          "@type": "Organization",
+          "name": "Sanna Innovations",
+          "url": "https://sannainnovations.com"
+        },
+        "description": "Enterprise cloud hosting, NVMe SSD servers, SSL security provisioning, domain management, daily backups, and 24/7 technical support.",
+        "serviceType": "Cloud Infrastructure",
+        "areaServed": "Global"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://sannainnovations.com/hipapa.html#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sannainnovations.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Hi Papa Cloud", "item": "https://sannainnovations.com/hipapa.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/global.css" />
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* --- Scroll Animations --- */
+    .animate-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-in.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .animate-left {
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-left.in-view {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .animate-right {
+      opacity: 0;
+      transform: translateX(30px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-right.in-view {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .animate-scale {
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-scale.in-view {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .d1 { transition-delay: 0.1s !important; }
+    .d2 { transition-delay: 0.2s !important; }
+    .d3 { transition-delay: 0.3s !important; }
+    .d4 { transition-delay: 0.4s !important; }
+    .d5 { transition-delay: 0.5s !important; }
+    .d6 { transition-delay: 0.6s !important; }
+
+    .cloud-hero {
+      padding: 160px 2rem 80px;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 60%, rgba(var(--color-primary-dark-rgb), 0.08) 0%, rgba(var(--color-accent-rgb), 0.04) 40%, transparent 70%),
+                  radial-gradient(circle at bottom left, var(--color-primary-light) 0%, #e2e4e8 100%);
+      position: relative; overflow: hidden;
+    }
+    .cloud-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 25% 50%, rgba(var(--color-primary-dark-rgb), 0.02) 0%, transparent 40%),
+                        radial-gradient(circle at 75% 30%, rgba(var(--color-primary-dark-rgb), 0.02) 0%, transparent 40%);
+    }
+    .uptime-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(0,200,83,0.08);
+      border: 1px solid rgba(0,200,83,0.2);
+      color: #00c853;
+      font-family: var(--font-heading);
+      font-size: 0.75rem; letter-spacing: 0.15em;
+      padding: 0.4rem 1.25rem; border-radius: 50px;
+      margin-bottom: 1.25rem;
+      font-weight: 700;
+    }
+    .uptime-dot { width:8px;height:8px;border-radius:50%;background:#00c853;animation:uptimeGlow 1.5s ease-in-out infinite; }
+    @keyframes uptimeGlow {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 10px #00c853; }
+    }
+
+    .plans-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start; }
+    .feature-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px; }
+    
+    .feature-card {
+      background: var(--glass-bg-light);
+      border: 1px solid var(--glass-border-light);
+      border-radius: var(--border-radius-lg);
+      padding: 30px;
+      text-align: center;
+      transition: var(--transition-smooth);
+      box-shadow: var(--glass-shadow);
+    }
+    .feature-card:hover {
+      background: var(--color-white);
+      border-color: var(--color-accent);
+      box-shadow: 0 15px 30px rgba(var(--color-primary-dark-rgb), 0.1);
+      transform: translateY(-4px);
+    }
+    .feature-card-icon { font-size:2rem;margin-bottom:15px; }
+    .feature-card-title { font-family:var(--font-heading);font-size:1.15rem;font-weight:700;margin-bottom:8px;color:var(--color-primary-dark); }
+    .feature-card-desc { font-size:0.88rem;color:var(--color-gray);line-height:1.6; }
+    
+    .sla-table { width:100%;border-collapse:separate;border-spacing:0;border-radius:var(--border-radius-md);overflow:hidden;border:1px solid var(--color-border-light); }
+    .sla-table th,.sla-table td { padding:18px 24px;text-align:left;border-bottom:1px solid var(--color-border-light);font-size:0.92rem; }
+    .sla-table th { background:var(--color-primary-dark);color:var(--color-white);font-family:var(--font-heading);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.08em;font-weight:700; }
+    .sla-table tr:last-child td { border-bottom:none; }
+    .sla-table tr:nth-child(even) { background: rgba(var(--color-primary-dark-rgb),0.02); }
+    .sla-table tr:hover td { background:rgba(228,37,37,0.05); }
+
+    .pricing-card {
+      background: var(--glass-bg-light);
+      border: 1px solid var(--glass-border-light);
+      border-radius: var(--border-radius-lg);
+      overflow: hidden;
+      transition: var(--transition-smooth);
+      box-shadow: var(--glass-shadow);
+    }
+    .pricing-card.featured {
+      border-color: var(--color-accent);
+      box-shadow: 0 15px 35px rgba(var(--color-primary-dark-rgb), 0.15);
+      transform: scale(1.02);
+    }
+    .pricing-card:hover {
+      border-color: var(--color-accent);
+      transform: translateY(-5px);
+    }
+    .pricing-header {
+      padding: 30px;
+      border-bottom: 1px solid var(--color-border-light);
+      background: rgba(255, 255, 255, 0.5);
+    }
+    .pricing-name {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-primary-dark);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .pricing-price {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--color-charcoal);
+      line-height: 1;
+    }
+    .pricing-price sup { font-size: 1.1rem; vertical-align: top; margin-top: 5px; display: inline-block; }
+    .pricing-price span { font-size: 0.85rem; font-weight: 500; color: var(--color-gray); }
+    .pricing-desc { font-size: 0.85rem; color: var(--color-gray); margin-top: 10px; line-height: 1.5; }
+    .pricing-body { padding: 30px; }
+    
+    .pricing-feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(var(--color-primary-dark-rgb),0.05);
+      font-size: 0.9rem;
+      color: var(--color-gray);
+    }
+    .pricing-feature:last-child { border-bottom: none; }
+    .pricing-feature .check { color: #00c853; font-weight: bold; }
+    .pricing-feature .cross { color: var(--color-border-light); }
+
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 40px;
+    }
+    .toggle-label {
+      font-size: 0.95rem;
+      color: var(--color-gray);
+      font-weight: 600;
+    }
+    .toggle-label.active { color: var(--color-primary-dark); font-weight: 700; }
+    
+    .toggle {
+      position: relative;
+      width: 52px; height: 28px;
+      display: inline-block;
+    }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider {
+      position: absolute; inset: 0;
+      background: var(--color-primary-light);
+      border: 1px solid var(--color-border-light);
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+    .toggle-slider::before {
+      content: '';
+      position: absolute;
+      width: 20px; height: 20px;
+      left: 3px; top: 3px;
+      background: var(--color-primary-dark);
+      border-radius: 50%;
+      transition: var(--transition-smooth);
+    }
+    .toggle input:checked + .toggle-slider { background: rgba(228, 37, 37, 0.1); border-color: var(--color-accent); }
+    .toggle input:checked + .toggle-slider::before { transform: translateX(24px); background: var(--color-accent); }
+    .hidden { display: none !important; }
+
+    @media(max-width:900px){
+      .plans-grid { grid-template-columns:1fr; gap: 30px; }
+      .pricing-card.featured { transform: none; }
+      .feature-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media(max-width:580px){
+      .feature-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. PRE-LOADER -->
+  <div id="preloader">
+    <canvas id="preloader-canvas"></canvas>
+    <div id="preloader-text">Sanna <span>Innovations</span></div>
+  </div>
+
+  <!-- 2. GLOBAL STICKY STICKY NAVIGATION -->
+      <header class="header-nav">
+    <div class="logo-container">
+      <a href="/">
+        <img src="sanna_logo_new_trans.png" alt="Sanna Innovations Logo" class="logo-img">
+      </a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle Menu" id="hamburger-menu">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <ul class="nav-menu">
+      <li><a href="/" class="nav-link">Home</a></li>
+      <li><a href="solutions" class="nav-link">Solutions</a></li>
+      <li><a href="astra" class="nav-link">Astra Suite</a></li>
+      <li><a href="hipapa" class="nav-link active">Hi Papa</a></li>
+      <li><a href="digital" class="nav-link">Digital</a></li>
+      <li><a href="lab" class="nav-link">Lab</a></li>
+      <li><a href="services" class="nav-link">Services</a></li>
+      <li><a href="industries" class="nav-link">Industries</a></li>
+      <li><a href="blog" class="nav-link">Blog</a></li>
+      <li><a href="portfolio" class="nav-link">Portfolio</a></li>
+      <li><a href="case-studies" class="nav-link">Case Studies</a></li>
+      <li><a href="solutions#contact" class="nav-cta">Architects</a></li>
+    </ul>
+  </header>
+
+  <!-- HERO -->
+  <header class="cloud-hero">
+    <div class="uptime-badge"><div class="uptime-dot"></div> 99.99% Uptime SLA — Live Status: All Systems Operational</div>
+    <span class="section-tag animate-in">☁️ Hi Papa Cloud</span>
+    <h1 class="animate-in d1" style="margin-top:1rem;">
+      Enterprise Cloud Infrastructure<br /><span style="color: var(--color-accent);">That Never Sleeps</span>
+    </h1>
+    <p class="animate-in d2" style="color:var(--color-gray);max-width:620px;margin:1.25rem auto 0;font-size:1.05rem;line-height:1.8;">
+      Blazing-fast SSD servers, comprehensive security, and expert 24/7 support —
+      Hi Papa Cloud is the enterprise-grade infrastructure backbone powering businesses across India and beyond.
+    </p>
+  </header>
+
+  <main>
+    <!-- TOGGLE: MONTHLY / ANNUAL -->
+    <section class="section light-section" id="pricing">
+      <div class="container">
+        <div class="section-header text-center animate-in">
+          <span class="section-tag">Hosting Plans</span>
+          <h2 class="section-title">Simple, Transparent <span style="color: var(--color-accent);">Pricing</span></h2>
+          <p class="section-desc">No hidden fees. No surprises. Just powerful cloud infrastructure at a fair price.</p>
+        </div>
+
+        <div class="toggle-wrap animate-in d1">
+          <span class="toggle-label active" id="label-monthly">Monthly</span>
+          <label class="toggle">
+            <input type="checkbox" id="plan-toggle" aria-label="Toggle annual pricing" />
+            <div class="toggle-slider"></div>
+          </label>
+          <span class="toggle-label" id="label-annual">Annual <span style="color:var(--color-accent);font-size:0.75rem;margin-left:0.3rem;font-weight:700;">Save 20%</span></span>
+        </div>
+
+        <div class="plans-grid">
+
+          <!-- Starter -->
+          <div class="pricing-card animate-in d1">
+            <div class="pricing-header">
+              <div class="pricing-name">Starter</div>
+              <div class="pricing-price price-monthly" id="starter-price-monthly">
+                <sup>₹</sup>799<span>/mo</span>
+              </div>
+              <div class="pricing-price price-annual hidden" id="starter-price-annual">
+                <sup>₹</sup>639<span>/mo</span>
+              </div>
+              <div class="pricing-desc">Perfect for SMEs and early-stage startups getting online fast.</div>
+            </div>
+            <div class="pricing-body">
+              <div class="pricing-feature"><span class="check">✓</span> 10 GB NVMe SSD Storage</div>
+              <div class="pricing-feature"><span class="check">✓</span> 2 vCPU / 2 GB RAM</div>
+              <div class="pricing-feature"><span class="check">✓</span> 1 Free Domain (.com / .in)</div>
+              <div class="pricing-feature"><span class="check">✓</span> 5 Business Email Accounts</div>
+              <div class="pricing-feature"><span class="check">✓</span> Free SSL Certificate (LetsEncrypt)</div>
+              <div class="pricing-feature"><span class="check">✓</span> Daily Automated Backups (7-day retention)</div>
+              <div class="pricing-feature"><span class="check">✓</span> 99.9% Uptime SLA</div>
+              <div class="pricing-feature"><span class="cross">—</span> Priority Support</div>
+              <div class="pricing-feature"><span class="cross">—</span> CDN Integration</div>
+              <a href="solutions#contact" class="btn btn-primary w-full" style="margin-top:1.5rem;justify-content:center;" id="cloud-starter-btn">Get Started</a>
+            </div>
+          </div>
+
+          <!-- Pro (Featured) -->
+          <div class="pricing-card featured animate-in d2">
+            <div class="pricing-header" style="background:rgba(var(--color-primary-dark-rgb),0.04);">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem;">
+                <div class="pricing-name">Professional</div>
+                <span class="tag" style="background: var(--color-primary-dark); color: var(--color-white); font-size: 0.7rem;">Most Popular</span>
+              </div>
+              <div class="pricing-price price-monthly" id="pro-price-monthly">
+                <sup>₹</sup>2,499<span>/mo</span>
+              </div>
+              <div class="pricing-price price-annual hidden" id="pro-price-annual">
+                <sup>₹</sup>1,999<span>/mo</span>
+              </div>
+              <div class="pricing-desc">Ideal for growing businesses with high-traffic applications.</div>
+            </div>
+            <div class="pricing-body">
+              <div class="pricing-feature"><span class="check">✓</span> 50 GB NVMe SSD Storage</div>
+              <div class="pricing-feature"><span class="check">✓</span> 4 vCPU / 8 GB RAM</div>
+              <div class="pricing-feature"><span class="check">✓</span> 3 Free Domains</div>
+              <div class="pricing-feature"><span class="check">✓</span> 25 Business Email Accounts</div>
+              <div class="pricing-feature"><span class="check">✓</span> Wildcard SSL + DV Certificate</div>
+              <div class="pricing-feature"><span class="check">✓</span> Daily Backups (30-day retention)</div>
+              <div class="pricing-feature"><span class="check">✓</span> 99.95% Uptime SLA</div>
+              <div class="pricing-feature"><span class="check">✓</span> Global CDN Integration</div>
+              <div class="pricing-feature"><span class="check">✓</span> Priority 24/7 Support</div>
+              <a href="solutions#contact" class="btn btn-primary w-full" style="margin-top:1.5rem;justify-content:center;" id="cloud-pro-btn">Get Professional Plan</a>
+            </div>
+          </div>
+
+          <!-- Enterprise -->
+          <div class="pricing-card animate-in d3">
+            <div class="pricing-header">
+              <div class="pricing-name">Enterprise</div>
+              <div class="pricing-price price-monthly" id="enterprise-price-monthly" style="color: var(--color-charcoal);">Custom</div>
+              <div class="pricing-price price-annual hidden" id="enterprise-price-annual" style="color: var(--color-charcoal);">Custom</div>
+              <div class="pricing-desc">Dedicated infrastructure with custom SLAs for large-scale enterprise needs.</div>
+            </div>
+            <div class="pricing-body">
+              <div class="pricing-feature"><span class="check">✓</span> Dedicated NVMe Servers (Custom TB)</div>
+              <div class="pricing-feature"><span class="check">✓</span> Custom vCPU / RAM Configuration</div>
+              <div class="pricing-feature"><span class="check">✓</span> Unlimited Domains</div>
+              <div class="pricing-feature"><span class="check">✓</span> Unlimited Business Emails</div>
+              <div class="pricing-feature"><span class="check">✓</span> OV / EV SSL Certificate</div>
+              <div class="pricing-feature"><span class="check">✓</span> Real-time Backups (90-day retention)</div>
+              <div class="pricing-feature"><span class="check">✓</span> 99.99% Uptime SLA (Guaranteed)</div>
+              <div class="pricing-feature"><span class="check">✓</span> Private CDN + WAF + DDoS Protection</div>
+              <div class="pricing-feature"><span class="check">✓</span> Dedicated Account Manager</div>
+              <div class="pricing-feature"><span class="check">✓</span> Custom Security Compliance (ISO/SOC2)</div>
+              <a href="solutions#contact" class="btn btn-primary w-full" style="margin-top:1.5rem;justify-content:center;" id="cloud-enterprise-btn">Contact Sales</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES GRID -->
+    <section class="section dark-section">
+      <div class="container">
+        <div class="section-header text-center animate-in">
+          <span class="section-tag">Platform Features</span>
+          <h2 class="section-title">Everything You Need to <span style="color: var(--color-accent);">Scale Confidently</span></h2>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-card animate-in d1">
+            <div class="feature-card-icon">⚡</div>
+            <div class="feature-card-title">NVMe SSD Servers</div>
+            <div class="feature-card-desc">10× faster than traditional SATA SSDs — guaranteed low latency for database-heavy applications with RAID-10 redundancy.</div>
+          </div>
+          <div class="feature-card animate-in d2">
+            <div class="feature-card-icon">🌐</div>
+            <div class="feature-card-title">Domain &amp; Email</div>
+            <div class="feature-card-desc">Premium domain registration across 100+ TLDs with professional business email powered by enterprise mail servers.</div>
+          </div>
+          <div class="feature-card animate-in d3">
+            <div class="feature-card-icon">🔐</div>
+            <div class="feature-card-title">SSL &amp; Security</div>
+            <div class="feature-card-desc">Free SSL, Web Application Firewall (WAF), DDoS mitigation, malware scanning, and real-time threat detection.</div>
+          </div>
+          <div class="feature-card animate-in d4">
+            <div class="feature-card-icon">💾</div>
+            <div class="feature-card-title">Daily Backups</div>
+            <div class="feature-card-desc">Automated incremental backups with geo-redundant storage. One-click restoration with point-in-time recovery support.</div>
+          </div>
+          <div class="feature-card animate-in d5">
+            <div class="feature-card-icon">🌍</div>
+            <div class="feature-card-title">Global CDN</div>
+            <div class="feature-card-desc">200+ global edge nodes delivering sub-50ms load times worldwide — Cloudflare Enterprise integration included.</div>
+          </div>
+          <div class="feature-card animate-in d6">
+            <div class="feature-card-icon">🎧</div>
+            <div class="feature-card-title">24/7 Expert Support</div>
+            <div class="feature-card-desc">Certified cloud engineers available round-the-clock via live chat, phone, and ticketing with &lt;4-hour critical response SLA.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLA TABLE -->
+    <section class="section light-section">
+      <div class="container">
+        <div class="section-header text-center animate-in">
+          <span class="section-tag">SLA Commitments</span>
+          <h2 class="section-title">Our <span style="color: var(--color-accent);">Uptime Guarantees</span></h2>
+        </div>
+        <div class="animate-in d1">
+          <table class="sla-table">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Starter</th>
+                <th>Professional</th>
+                <th>Enterprise</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Network Uptime SLA</td><td>99.90%</td><td>99.95%</td><td style="color:var(--color-primary-dark);font-weight:700;">99.99%</td></tr>
+              <tr><td>Support Response Time</td><td>24 hours</td><td>4 hours</td><td style="color:var(--color-primary-dark);font-weight:700;">&lt;1 hour</td></tr>
+              <tr><td>Hardware Replacement</td><td>48 hours</td><td>24 hours</td><td style="color:var(--color-primary-dark);font-weight:700;">4 hours</td></tr>
+              <tr><td>Backup Retention</td><td>7 days</td><td>30 days</td><td style="color:var(--color-primary-dark);font-weight:700;">90 days</td></tr>
+              <tr><td>DDoS Protection</td><td>Basic</td><td>Advanced</td><td style="color:var(--color-primary-dark);font-weight:700;">Enterprise-grade</td></tr>
+              <tr><td>Credit for Downtime</td><td>10% per hour</td><td>15% per hour</td><td style="color:var(--color-primary-dark);font-weight:700;">Full day credit</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand Info -->
+        <div class="footer-brand animate-in">
+          <img src="sanna_logo_new_trans.png" alt="Sanna Innovations Logo" class="footer-logo">
+          <p class="footer-tagline">Sanna Innovations - Delivering Reality...</p>
+        </div>
+
+        <!-- Ecosystem Links -->
+        <div class="footer-col animate-in d1">
+          <h4>Ecosystem</h4>
+          <ul class="footer-links">
+            <li><a href="solutions">Tech Solutions</a></li>
+            <li><a href="astra">Astra AI Suite</a></li>
+            <li><a href="hipapa">Hi Papa Cloud</a></li>
+            <li><a href="digital">Digital Growth</a></li>
+          </ul>
+        </div>
+
+        <!-- Innovation & Operations Links -->
+        <div class="footer-col animate-in d2">
+          <h4>Innovation &amp; Operations</h4>
+          <ul class="footer-links">
+            <li><a href="lab">Innovation Lab</a></li>
+            <li><a href="services">Business Services</a></li>
+            <li><a href="industries">Industries Served</a></li>
+          </ul>
+        </div>
+
+        <!-- Connect Info -->
+        <div class="footer-col animate-in d3">
+          <h4>Connect</h4>
+          <div class="footer-contact-info">
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span>connect@sannainnovations.com</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-phone"></i>
+              <span>+91 99727 88225</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>1203, 1st A Main Rd, Govindaraja Nagar Ward, MC Layout, Vijayanagar, Bengaluru, Karnataka
+                560040</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom animate-in">
+        <p>&copy; 2026 Sanna Innovations. All Rights Reserved. | <a href="admin/index.html">CMS Dashboard</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
+        <div class="built-badge">BUILT IN INDIA. IMPACTING THE WORLD.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/cms-data.js"></script>
+  <script src="js/seo-injector.js"></script>
+  <script src="js/global.js"></script>
+  <script src="js/canvas-animations.js"></script>
+  <script>
+    function applyPricing() {
+      const p = SannaCMS.pricing.get();
+      if (!p) return;
+
+      function setPrice(id, value) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (value && value.toLowerCase() !== 'custom') {
+          el.innerHTML = '<sup>₹</sup>' + value + '<span>/mo</span>';
+        } else {
+          el.textContent = value || 'Custom';
+        }
+      }
+
+      setPrice('starter-price-monthly', p.starter?.monthly);
+      setPrice('starter-price-annual', p.starter?.annual);
+      setPrice('pro-price-monthly', p.pro?.monthly);
+      setPrice('pro-price-annual', p.pro?.annual);
+      setPrice('enterprise-price-monthly', p.enterprise?.monthly);
+      setPrice('enterprise-price-annual', p.enterprise?.annual);
+    }
+
+    applyPricing();
+    document.addEventListener('cms-loaded', applyPricing);
+  </script>
+</body>
+</html>

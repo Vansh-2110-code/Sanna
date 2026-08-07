@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise Business Services &amp; IT Consulting | Sanna Innovations</title>
+  <meta name="description" content="Sanna Innovations Business Services provides enterprise IT consulting, client success management, managed services, compliance, and end-to-end digital operations." />
+  <link rel="canonical" href="https://sannainnovations.com/services.html" />
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Enterprise Business Services &amp; IT Consulting | Sanna Innovations">
+  <meta property="og:description" content="Managed IT consulting, digital business support, and enterprise client success services by Sanna Innovations.">
+  <meta property="og:url" content="https://sannainnovations.com/services.html">
+  <meta property="og:image" content="https://sannainnovations.com/sanna_logo_new_trans.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Enterprise Business Services &amp; IT Consulting | Sanna Innovations">
+  <meta name="twitter:description" content="Enterprise IT consulting and operations management delivering business growth across 12+ countries.">
+  <meta name="twitter:image" content="https://sannainnovations.com/sanna_logo_new_trans.png">
+
+  <!-- JSON-LD Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": "https://sannainnovations.com/services.html#service",
+        "name": "Enterprise Business Support & IT Consulting",
+        "provider": {
+          "@type": "Organization",
+          "name": "Sanna Innovations",
+          "url": "https://sannainnovations.com"
+        },
+        "description": "End-to-end enterprise IT consulting, digital strategy, dedicated client success managers, and operational support.",
+        "serviceType": "IT Consulting Services",
+        "areaServed": "Global"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://sannainnovations.com/services.html#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sannainnovations.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://sannainnovations.com/services.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://sannainnovations.com/services.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What business support services does Sanna Innovations offer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sanna Innovations offers enterprise IT consulting, managed cloud operations, dedicated client success management, digital transformation strategy, and 24/7 technical support."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Sanna Innovations provide dedicated client success managers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, all enterprise contracts include a dedicated Client Success Manager (CSM) to ensure seamless SLA management, rapid technical resolution, and strategic roadmap alignment."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/global.css" />
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* --- Scroll Animations --- */
+    .animate-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-in.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .animate-left {
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-left.in-view {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .animate-right {
+      opacity: 0;
+      transform: translateX(30px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-right.in-view {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .animate-scale {
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-scale.in-view {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .d1 { transition-delay: 0.1s !important; }
+    .d2 { transition-delay: 0.2s !important; }
+    .d3 { transition-delay: 0.3s !important; }
+    .d4 { transition-delay: 0.4s !important; }
+    .d5 { transition-delay: 0.5s !important; }
+    .d6 { transition-delay: 0.6s !important; }
+
+    .support-card {
+      background: var(--glass-bg-light);
+      border: 1px solid var(--glass-border-light);
+      border-radius: var(--border-radius-lg);
+      overflow: hidden;
+      transition: var(--transition-smooth);
+      box-shadow: var(--glass-shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .support-card:hover {
+      background: var(--color-white);
+      transform: translateY(-8px);
+      border-color: var(--color-accent);
+      box-shadow: 0 20px 50px rgba(var(--color-primary-dark-rgb), 0.12);
+    }
+    .support-card-banner {
+      height: 8px;
+      background: var(--banner-grad, var(--color-primary-dark));
+    }
+    .support-card-body { padding: 30px; flex-grow: 1; display: flex; flex-direction: column; }
+    
+    .support-card-icon {
+      font-size: 2.2rem;
+      width: 60px; height: 60px;
+      border-radius: var(--border-radius-md);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      background: rgba(var(--color-primary-dark-rgb), 0.06);
+      border: 1px solid var(--color-border-light);
+    }
+    .support-card-title { font-family:var(--font-heading);font-size:1.35rem;font-weight:700;margin-bottom:8px; color: var(--color-charcoal); }
+    .support-card-sub   { font-size:0.78rem;color:var(--color-primary-dark);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px; }
+    .support-card-desc  { font-size:0.95rem;color:var(--color-gray);line-height:1.65;margin-bottom:20px; flex-grow: 1; }
+    .support-card-features { display:flex;flex-direction:column;gap:8px;margin-bottom:25px; }
+    
+    .support-feature {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.85rem; color: var(--color-gray);
+    }
+    .support-feature-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    
+    .why-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:20px; }
+    .why-card {
+      background: var(--glass-bg-light);
+      border: 1px solid var(--glass-border-light);
+      border-radius: var(--border-radius-md);
+      padding: 25px;
+      text-align: center;
+      transition: var(--transition-smooth);
+      box-shadow: var(--glass-shadow);
+    }
+    .why-card:hover {
+      background: var(--color-white);
+      border-color: var(--color-accent);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 25px rgba(var(--color-primary-dark-rgb), 0.08);
+    }
+    
+    .sla-strip {
+      background: linear-gradient(135deg, rgba(var(--color-primary-dark-rgb), 0.06), rgba(var(--color-accent-rgb), 0.04));
+      border-top: 1px solid var(--color-border-light);
+      border-bottom: 1px solid var(--color-border-light);
+    }
+    .sla-strip-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+    
+    .stat-value {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--color-primary-dark);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    @media(max-width:990px){
+      .why-grid{grid-template-columns:repeat(2,1fr);}
+      .grid-3{grid-template-columns:1fr; gap: 30px;}
+    }
+    @media(max-width:580px){
+      .why-grid{grid-template-columns:1fr;}
+      .sla-strip-inner{flex-direction:column;text-align:center;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. PRE-LOADER -->
+  <div id="preloader">
+    <canvas id="preloader-canvas"></canvas>
+    <div id="preloader-text">Sanna <span>Innovations</span></div>
+  </div>
+
+  <!-- 2. GLOBAL STICKY STICKY NAVIGATION -->
+      <header class="header-nav">
+    <div class="logo-container">
+      <a href="/">
+        <img src="sanna_logo_new_trans.png" alt="Sanna Innovations Logo" class="logo-img">
+      </a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle Menu" id="hamburger-menu">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <ul class="nav-menu">
+      <li><a href="/" class="nav-link">Home</a></li>
+      <li><a href="solutions" class="nav-link">Solutions</a></li>
+      <li><a href="astra" class="nav-link">Astra Suite</a></li>
+      <li><a href="hipapa" class="nav-link">Hi Papa</a></li>
+      <li><a href="digital" class="nav-link">Digital</a></li>
+      <li><a href="lab" class="nav-link">Lab</a></li>
+      <li><a href="services" class="nav-link active">Services</a></li>
+      <li><a href="industries" class="nav-link">Industries</a></li>
+      <li><a href="blog" class="nav-link">Blog</a></li>
+      <li><a href="portfolio" class="nav-link">Portfolio</a></li>
+      <li><a href="case-studies" class="nav-link">Case Studies</a></li>
+      <li><a href="solutions#contact" class="nav-cta">Architects</a></li>
+    </ul>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header" style="position:relative; padding:160px 2rem 80px; text-align:center;" aria-label="Business Support">
+    <div class="page-header-content">
+      <span class="section-tag animate-in">🤝 Business Support &amp; Services</span>
+      <h1 class="animate-in d1" style="margin-top:1rem;">
+        Complete Operational <span style="color: var(--color-accent);">Excellence</span><br />from Day One
+      </h1>
+      <p class="animate-in d2" style="color:var(--color-gray);max-width:640px;margin:1.25rem auto 0;font-size:1.05rem;line-height:1.8;">
+        We don't just build technology — we support the entire business infrastructure around it. From sales success to legal compliance, our expert teams ensure your operations run flawlessly.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <!-- SUPPORT GRID -->
+    <section class="section light-section">
+      <div class="container">
+        <div class="section-header text-center animate-in">
+          <span class="section-tag">Support Domains</span>
+          <h2 class="section-title">Five Pillars of <span style="color: var(--color-accent);">Business Excellence</span></h2>
+          <p class="section-desc">Integrated operational support that seamlessly bridges technology delivery with business performance.</p>
+        </div>
+
+        <div class="grid-3" style="gap:1.75rem; display: grid; grid-template-columns: repeat(3, 1fr);">
+
+          <!-- Sales & Client Success -->
+          <div class="glass-panel support-card animate-in d1">
+            <div class="support-card-banner" style="--banner-grad: var(--color-primary-dark);"></div>
+            <div class="support-card-body">
+              <div class="support-card-icon">🏆</div>
+              <div class="support-card-sub">Revenue Growth</div>
+              <div class="support-card-title">Sales &amp; Client Success</div>
+              <p class="support-card-desc">
+                Dedicated client success managers and sales architects who act as an extension of your team — driving revenue growth, expanding account value, and ensuring every client achieves their defined business outcomes.
+              </p>
+              <div class="support-card-features">
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-primary-dark);"></div>Dedicated Client Success Manager (CSM)</div>
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-primary-dark);"></div>Quarterly Business Reviews &amp; ROI reporting</div>
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-primary-dark);"></div>Proactive renewal &amp; upsell management</div>
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-primary-dark);"></div>Sales playbook development &amp; enablement</div>
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-primary-dark);"></div>Partner &amp; channel program management</div>
+              </div>
+              <a href="solutions#contact" class="btn btn-primary" style="width:100%;justify-content:center;" id="sales-support-btn">Learn More</a>
+            </div>
+          </div>
+
+          <!-- Human Resources -->
+          <div class="glass-panel support-card animate-in d2">
+            <div class="support-card-banner" style="--banner-grad: var(--color-accent);"></div>
+            <div class="support-card-body">
+              <div class="support-card-icon">👥</div>
+              <div class="support-card-sub">People &amp; Culture</div>
+              <div class="support-card-title">Human Resources</div>
+              <p class="support-card-desc">
+                Strategic HR solutions that attract, develop, and retain top talent — building high-performance cultures that align people with your organizational vision and drive sustained competitive advantage.
+              </p>
+              <div class="support-card-features">
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-accent);"></div>Executive &amp; tech talent acquisition</div>
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-accent);"></div>Onboarding &amp; L&amp;D program design</div>
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-accent);"></div>Performance management frameworks</div>
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-accent);"></div>HR policy &amp; employee handbook creation</div>
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-accent);"></div>Culture assessment &amp; DEIB programs</div>
+              </div>
+              <a href="solutions#contact" class="btn btn-primary" style="width:100%;justify-content:center;" id="hr-support-btn">Learn More</a>
+            </div>
+          </div>
+
+          <!-- Finance & Accounts -->
+          <div class="glass-panel support-card animate-in d3">
+            <div class="support-card-banner" style="--banner-grad: var(--color-primary-dark);"></div>
+            <div class="support-card-body">
+              <div class="support-card-icon">💰</div>
+              <div class="support-card-sub">Financial Operations</div>
+              <div class="support-card-title">Finance &amp; Accounts</div>
+              <p class="support-card-desc">
+                Comprehensive financial management services ensuring accurate reporting, tax compliance, and strategic financial planning that supports your growth ambitions with full fiscal transparency.
+              </p>
+              <div class="support-card-features">
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-primary-dark);"></div>Full-cycle bookkeeping &amp; accounts management</div>
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-primary-dark);"></div>GST, TDS, corporate tax compliance</div>
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-primary-dark);"></div>Financial modeling &amp; scenario planning</div>
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-primary-dark);"></div>Investor-ready reporting &amp; pitch decks</div>
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-primary-dark);"></div>Payroll processing &amp; statutory compliance</div>
+              </div>
+              <a href="solutions#contact" class="btn btn-primary" style="width:100%;justify-content:center;" id="finance-support-btn">Learn More</a>
+            </div>
+          </div>
+
+          <!-- Legal & Compliance -->
+          <div class="glass-panel support-card animate-in d4">
+            <div class="support-card-banner" style="--banner-grad: var(--color-accent);"></div>
+            <div class="support-card-body">
+              <div class="support-card-icon">⚖️</div>
+              <div class="support-card-sub">Risk &amp; Governance</div>
+              <div class="support-card-title">Legal &amp; Compliance</div>
+              <p class="support-card-desc">
+                Expert legal guidance covering contract management, IP protection, regulatory compliance, and data privacy — ensuring your business operates confidently within every jurisdiction.
+              </p>
+              <div class="support-card-features">
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-accent);"></div>Contract drafting, review &amp; negotiation</div>
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-accent);"></div>IP protection &amp; patent filing support</div>
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-accent);"></div>GDPR &amp; PDPB data privacy compliance</div>
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-accent);"></div>Regulatory licensing &amp; approvals</div>
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-accent);"></div>Corporate governance &amp; compliance audits</div>
+              </div>
+              <a href="solutions#contact" class="btn btn-primary" style="width:100%;justify-content:center;" id="legal-support-btn">Learn More</a>
+            </div>
+          </div>
+
+          <!-- Customer Support -->
+          <div class="glass-panel support-card animate-in d5">
+            <div class="support-card-banner" style="--banner-grad: var(--color-primary-dark);"></div>
+            <div class="support-card-body">
+              <div class="support-card-icon">🎧</div>
+              <div class="support-card-sub">Customer Experience</div>
+              <div class="support-card-title">Customer Support</div>
+              <p class="support-card-desc">
+                Omni-channel customer support infrastructure powered by AI tools and expert human agents — delivering resolution experiences that build loyalty and reduce churn across every touchpoint.
+              </p>
+              <div class="support-card-features">
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-primary-dark);"></div>24/7 multi-channel support (chat, email, phone)</div>
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-primary-dark);"></div>AI-powered ticketing &amp; auto-resolution</div>
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-primary-dark);"></div>CSAT &amp; NPS tracking dashboards</div>
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-primary-dark);"></div>Escalation management &amp; SLA adherence</div>
+                <div class="support-feature"><div class="support-feature-dot" style="background:var(--color-primary-dark);"></div>Knowledge base &amp; self-service portal setup</div>
+              </div>
+              <a href="solutions#contact" class="btn btn-primary" style="width:100%;justify-content:center;" id="support-support-btn">Learn More</a>
+            </div>
+          </div>
+
+          <!-- CTA Card -->
+          <div class="glass-panel support-card animate-in d6"
+               style="background:linear-gradient(135deg,rgba(var(--color-primary-dark-rgb),0.08),rgba(var(--color-accent-rgb),0.06));border-color:var(--color-border-light);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2.5rem;">
+            <div style="font-size:3rem;margin-bottom:1rem;">🎯</div>
+            <h3 style="margin-bottom:0.75rem; color: var(--color-charcoal);">Need Full <span style="color: var(--color-accent);">Support?</span></h3>
+            <p style="font-size:0.88rem;color:var(--color-gray);line-height:1.7;margin-bottom:1.5rem;">
+              Get a customized support package that combines all five domains into one seamlessly managed operational model.
+            </p>
+            <a href="solutions#contact" class="btn btn-primary" id="biz-support-cta">Design My Package</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SLA STRIP -->
+    <div class="sla-strip">
+      <div class="sla-strip-inner">
+        <div style="font-family:var(--font-heading);font-size:0.8rem;letter-spacing:0.2em;color:var(--color-primary-dark);text-transform:uppercase;font-weight:800;">Our Service Commitments</div>
+        <div style="display:flex;gap:2.5rem;flex-wrap:wrap;">
+          <div style="text-align:center;">
+            <div class="stat-value" style="font-size:1.8rem;" data-counter data-target="4" data-suffix="h">0h</div>
+            <div style="font-size:0.72rem;color:var(--color-gray);text-transform:uppercase;letter-spacing:0.08em;font-weight:700;">Critical Response SLA</div>
+          </div>
+          <div style="text-align:center;">
+            <div class="stat-value" style="font-size:1.8rem;" data-counter data-target="98" data-suffix="%">0%</div>
+            <div style="font-size:0.72rem;color:var(--color-gray);text-transform:uppercase;letter-spacing:0.08em;font-weight:700;">Client Satisfaction Score</div>
+          </div>
+          <div style="text-align:center;">
+            <div class="stat-value" style="font-size:1.8rem;" data-counter data-target="365" data-suffix="d">0d</div>
+            <div style="font-size:0.72rem;color:var(--color-gray);text-transform:uppercase;letter-spacing:0.08em;font-weight:700;">Year-Round Availability</div>
+          </div>
+          <div style="text-align:center;">
+            <div class="stat-value" style="font-size:1.8rem;" data-counter data-target="50" data-suffix="+">0+</div>
+            <div style="font-size:0.72rem;color:var(--color-gray);text-transform:uppercase;letter-spacing:0.08em;font-weight:700;">Expert Team Members</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHY SANNA SUPPORT -->
+    <section class="section light-section">
+      <div class="container">
+        <div class="section-header text-center animate-in">
+          <span class="section-tag">✅ Why Choose Us</span>
+          <h2 class="section-title">The Sanna <span style="color: var(--color-accent);">Support Advantage</span></h2>
+        </div>
+        <div class="why-grid">
+          <div class="why-card animate-in d1">
+            <div style="font-size:2rem;margin-bottom:0.75rem;">🔗</div>
+            <div style="font-family:var(--font-heading);font-size:1.05rem;font-weight:700;margin-bottom:8px;color:var(--color-primary-dark);">Fully Integrated</div>
+            <div style="font-size:0.88rem;color:var(--color-gray);line-height:1.6;">All support functions work in sync with your tech systems — no silos, no friction.</div>
+          </div>
+          <div class="why-card animate-in d2">
+            <div style="font-size:2rem;margin-bottom:0.75rem;">🧑‍💼</div>
+            <div style="font-family:var(--font-heading);font-size:1.05rem;font-weight:700;margin-bottom:8px;color:var(--color-primary-dark);">Dedicated Experts</div>
+            <div style="font-size:0.88rem;color:var(--color-gray);line-height:1.6;">Named specialists in each domain — not call-center generalists. Real expertise, real accountability.</div>
+          </div>
+          <div class="why-card animate-in d3">
+            <div style="font-size:2rem;margin-bottom:0.75rem;">📊</div>
+            <div style="font-family:var(--font-heading);font-size:1.05rem;font-weight:700;margin-bottom:8px;color:var(--color-primary-dark);">Data-Driven</div>
+            <div style="font-size:0.88rem;color:var(--color-gray);line-height:1.6;">Every support function is measured against KPIs and reported transparently in your monthly review.</div>
+          </div>
+          <div class="why-card animate-in d4">
+            <div style="font-size:2rem;margin-bottom:0.75rem;">🌍</div>
+            <div style="font-family:var(--font-heading);font-size:1.05rem;font-weight:700;margin-bottom:8px;color:var(--color-primary-dark);">Global Reach</div>
+            <div style="font-size:0.88rem;color:var(--color-gray);line-height:1.6;">Compliance and legal expertise spanning India, UAE, Singapore, EU, and US regulatory frameworks.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- FAQ SECTION (Priority 2 for AEO & GEO) -->
+    <section class="section" id="faq" style="background: var(--color-white); border-top: 1px solid var(--color-border-light);">
+      <div class="container" style="max-width: 900px;">
+        <div class="text-center animate-in" style="margin-bottom: 40px;">
+          <span class="section-tag">Direct Answers</span>
+          <h2 class="section-title">Business Services FAQ</h2>
+          <p class="section-desc">Factual answers about enterprise IT consulting and client success management.</p>
+        </div>
+
+        <div class="faq-accordion">
+          <details class="faq-item animate-in" style="background: var(--glass-bg-light); border: 1px solid var(--glass-border-light); border-radius: var(--border-radius-sm); margin-bottom: 16px; padding: 20px 24px;" open>
+            <summary style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--color-charcoal); cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+              What business support services does Sanna Innovations offer?
+              <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; color: var(--color-accent);"></i>
+            </summary>
+            <p style="margin-top: 16px; font-size: 0.95rem; color: var(--color-gray-dark); line-height: 1.7;">
+              Sanna Innovations offers enterprise IT consulting, managed cloud operations, dedicated client success management, digital transformation strategy, and 24/7 technical support.
+            </p>
+          </details>
+
+          <details class="faq-item animate-in" style="background: var(--glass-bg-light); border: 1px solid var(--glass-border-light); border-radius: var(--border-radius-sm); margin-bottom: 16px; padding: 20px 24px;">
+            <summary style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--color-charcoal); cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+              Does Sanna Innovations provide dedicated client success managers?
+              <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; color: var(--color-accent);"></i>
+            </summary>
+            <p style="margin-top: 16px; font-size: 0.95rem; color: var(--color-gray-dark); line-height: 1.7;">
+              Yes, all enterprise contracts include a dedicated Client Success Manager (CSM) to ensure seamless SLA management, rapid technical resolution, and strategic roadmap alignment.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand Info -->
+        <div class="footer-brand animate-in">
+          <img src="sanna_logo_new_trans.png" alt="Sanna Innovations Logo" class="footer-logo">
+          <p class="footer-tagline">Sanna Innovations - Delivering Reality...</p>
+        </div>
+
+        <!-- Ecosystem Links -->
+        <div class="footer-col animate-in d1">
+          <h4>Ecosystem</h4>
+          <ul class="footer-links">
+            <li><a href="solutions">Tech Solutions</a></li>
+            <li><a href="astra">Astra AI Suite</a></li>
+            <li><a href="hipapa">Hi Papa Cloud</a></li>
+            <li><a href="digital">Digital Growth</a></li>
+          </ul>
+        </div>
+
+        <!-- Innovation & Operations Links -->
+        <div class="footer-col animate-in d2">
+          <h4>Innovation &amp; Operations</h4>
+          <ul class="footer-links">
+            <li><a href="lab">Innovation Lab</a></li>
+            <li><a href="services">Business Services</a></li>
+            <li><a href="industries">Industries Served</a></li>
+          </ul>
+        </div>
+
+        <!-- Connect Info -->
+        <div class="footer-col animate-in d3">
+          <h4>Connect</h4>
+          <div class="footer-contact-info">
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span>connect@sannainnovations.com</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-phone"></i>
+              <span>+91 99727 88225</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>1203, 1st A Main Rd, MC Layout, Vijayanagar, Bengaluru, Karnataka 560040</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom animate-in">
+        <p>&copy; 2026 Sanna Innovations. All Rights Reserved. | <a href="admin/index.html">CMS Dashboard</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
+        <div class="built-badge">BUILT IN INDIA. IMPACTING THE WORLD.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/cms-data.js"></script>
+  <script src="js/seo-injector.js"></script>
+  <script src="js/global.js"></script>
+  <script src="js/canvas-animations.js"></script>
+</body>
+</html>
