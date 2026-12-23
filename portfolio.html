@@ -1,8 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) for GA4 + Google Ads -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T8NW7LCK6N"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-T8NW7LCK6N');
+    gtag('config', 'AW-18362407543');
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="192x192" href="/sanna-icon.png?v=20261210-2" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=20261210-2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261210-2" />
+  <link rel="shortcut icon" href="/favicon.ico?v=20261210-2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261210-2" />
   <title>Enterprise Software &amp; AI Portfolio | Sanna Innovations</title>
   <meta name="description" content="Explore our portfolio of enterprise software, Astra AI platform implementations, custom web applications, branding, and corporate brochures." />
   <link rel="canonical" href="https://sannainnovations.com/portfolio.html" />
@@ -47,7 +62,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/global.css?v=20261219-1">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     .portfolio-hero {
@@ -61,109 +76,269 @@
     .filter-btn { padding: 10px 24px; border-radius: 50px; font-size: 0.88rem; font-weight: 700; border: 1px solid var(--color-border-light); background: var(--color-white); color: var(--color-charcoal); cursor: pointer; transition: all 0.25s ease; display: inline-flex; align-items: center; gap: 8px; }
     .filter-btn.active, .filter-btn:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-white); box-shadow: 0 8px 20px rgba(228,37,37,0.25); }
 
-    /* Portfolio Grid */
+    /* Portfolio Grid - Pure Equal Alignment */
     .portfolio-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 28px;
       margin-top: 40px;
+      align-items: stretch;
     }
+    @media (max-width: 1024px) {
+      .portfolio-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    }
+    @media (max-width: 680px) {
+      .portfolio-grid { grid-template-columns: 1fr; gap: 20px; }
+    }
+
     .portfolio-card {
-      background: var(--glass-bg-light);
-      border: 1px solid var(--glass-border-light);
+      background: var(--color-white);
+      border: 1px solid var(--color-border-light);
       border-radius: var(--border-radius-md);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: var(--transition-smooth);
+      height: 100%;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       position: relative;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
     }
-    .portfolio-card:hover { transform: translateY(-8px); box-shadow: 0 24px 48px rgba(var(--color-primary-dark-rgb),0.12); border-color: var(--color-accent); }
-    .portfolio-card.featured { grid-column: span 2; }
+    .portfolio-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.09);
+      border-color: var(--color-accent);
+    }
+    /* Strictly single column to maintain equal width and horizontal alignment */
+    .portfolio-card.featured {
+      grid-column: span 1;
+      border-color: rgba(228, 37, 37, 0.28);
+    }
 
+    /* Fixed uniform visual container */
     .p-card-visual {
       height: 220px;
-      background: linear-gradient(135deg, #ffffff 0%, rgba(228,37,37,0.05) 100%);
-      position: relative; overflow: hidden;
-      display: flex; align-items: center; justify-content: center;
-      padding: 20px; border-bottom: 1px solid var(--color-border-light);
+      width: 100%;
+      background: linear-gradient(135deg, #f8f9fa 0%, rgba(228,37,37,0.04) 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      border-bottom: 1px solid var(--color-border-light);
+      flex-shrink: 0;
     }
-    .portfolio-card.featured .p-card-visual { height: 260px; }
-    .p-card-visual img { max-width: 90%; max-height: 90%; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.08)); transition: transform 0.3s ease; }
-    .portfolio-card:hover .p-card-visual img { transform: scale(1.04); }
+    .p-card-visual img {
+      max-width: 85%;
+      max-height: 85%;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.06));
+      transition: transform 0.35s ease;
+    }
+    .portfolio-card:hover .p-card-visual img {
+      transform: scale(1.05);
+    }
 
     .p-featured-badge {
-      position: absolute; top: 14px; right: 14px;
-      background: var(--color-accent); color: #fff;
-      padding: 4px 12px; border-radius: 50px;
-      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em;
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--color-accent);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      z-index: 2;
     }
     .p-cat-badge {
-      position: absolute; top: 14px; left: 14px;
-      background: rgba(30,30,34,0.85); color: #fff;
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(30,30,34,0.85);
+      color: #fff;
       backdrop-filter: blur(8px);
-      padding: 4px 12px; border-radius: 50px;
-      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em;
-      display: flex; align-items: center; gap: 6px;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 2;
     }
 
-    .p-card-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
-    .p-card-client { font-size: 0.78rem; color: var(--color-gray); margin-bottom: 8px; letter-spacing: 0.02em; }
-    .p-card-title { font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; color: var(--color-charcoal); margin-bottom: 10px; line-height: 1.35; }
-    .portfolio-card.featured .p-card-title { font-size: 1.35rem; }
-    .p-card-desc { font-size: 0.88rem; color: var(--color-gray); line-height: 1.65; flex: 1; margin-bottom: 20px; }
-    .p-tech-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--color-border-light); }
-    .p-tech-tag { background: rgba(var(--color-primary-dark-rgb),0.06); border: 1px solid rgba(var(--color-primary-dark-rgb),0.1); border-radius: 4px; padding: 3px 10px; font-size: 0.72rem; font-weight: 600; color: var(--color-primary-dark); }
+    /* Equalized card body & typography alignment */
+    .p-card-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .p-card-client {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--color-gray);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+      height: 18px;
+      line-height: 18px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .p-card-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-charcoal);
+      margin-bottom: 10px;
+      line-height: 1.35;
+      height: 3.1rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .p-card-desc {
+      font-size: 0.88rem;
+      color: var(--color-gray);
+      line-height: 1.6;
+      height: 4.8rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .p-meta-zone {
+      min-height: 38px;
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--color-border-light);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .p-tech-tag {
+      background: rgba(var(--color-primary-dark-rgb),0.06);
+      border: 1px solid rgba(var(--color-primary-dark-rgb),0.1);
+      border-radius: 4px;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--color-primary-dark);
+    }
+    .p-doc-info {
+      font-size: 0.78rem;
+      color: var(--color-gray);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
 
-    /* Action Buttons (Websites & Brochures) */
+    /* Pinned Bottom Action Buttons */
     .p-actions-row {
-      display: flex; gap: 10px; margin-top: auto; padding-top: 16px; flex-wrap: wrap;
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(0,0,0,0.05);
+      align-items: center;
     }
     .p-btn {
-      padding: 9px 18px; border-radius: var(--border-radius-sm); font-size: 0.82rem; font-weight: 700; font-family: var(--font-heading);
-      display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; transition: var(--transition-fast);
+      padding: 10px 16px;
+      border-radius: var(--border-radius-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: var(--font-heading);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition-fast);
       border: 1px solid transparent;
+      flex: 1;
+      height: 40px;
+      white-space: nowrap;
     }
-    .p-btn-primary { background: var(--color-accent); color: #fff; }
-    .p-btn-primary:hover { background: #b00d24; color: #fff; transform: translateY(-2px); }
-    .p-btn-secondary { background: transparent; border-color: var(--color-charcoal); color: var(--color-charcoal); }
-    .p-btn-secondary:hover { border-color: var(--color-accent); color: var(--color-accent); transform: translateY(-2px); }
+    .p-btn-primary {
+      background: var(--color-accent);
+      color: #fff;
+    }
+    .p-btn-primary:hover {
+      background: #b00d24;
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .p-btn-secondary {
+      background: transparent;
+      border-color: var(--color-charcoal);
+      color: var(--color-charcoal);
+    }
+    .p-btn-secondary:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+      transform: translateY(-2px);
+    }
 
     /* Pure Frameless Logo Grid for Branding */
     .pure-logos-wrapper {
-      padding: 20px 0 60px 0;
+      padding: 10px 0 40px 0;
       width: 100%;
     }
     .pure-logos-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 32px;
-      padding: 15px 5px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      padding: 10px 0;
+    }
+    @media (max-width: 1100px) {
+      .pure-logos-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    }
+    @media (max-width: 768px) {
+      .pure-logos-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    }
+    @media (max-width: 480px) {
+      .pure-logos-grid { grid-template-columns: 1fr; gap: 14px; }
     }
     .pure-logo-card {
       background: #ffffff;
       border: 1px solid var(--color-border-light);
       border-radius: var(--border-radius-md);
-      height: 160px;
-      padding: 28px 32px;
+      height: 150px;
+      padding: 24px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.03);
     }
     .pure-logo-card:hover {
-      transform: translateY(-6px) scale(1.04);
+      transform: translateY(-6px) scale(1.02);
       border-color: var(--color-accent);
-      box-shadow: 0 20px 40px rgba(228, 37, 37, 0.16);
+      box-shadow: 0 16px 36px rgba(228, 37, 37, 0.12);
     }
     .pure-logo-card img {
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
-      padding: 10px;
-      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.06));
+      padding: 6px;
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.05));
     }
 
     /* Branding Bulk Logo Grid */
@@ -189,9 +364,7 @@
 
     .empty-state { grid-column: 1/-1; text-align: center; padding: 80px 20px; color: var(--color-gray); }
     .empty-state i { font-size: 3rem; margin-bottom: 16px; color: var(--color-border-light); display: block; }
-
-    @media (max-width: 990px) { .portfolio-grid { grid-template-columns: 1fr 1fr; } .portfolio-card.featured { grid-column: span 1; } }
-    @media (max-width: 650px) { .portfolio-grid { grid-template-columns: 1fr; } }
+    .is-hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -209,24 +382,34 @@
     </button>
     <ul class="nav-menu">
       <li><a href="/" class="nav-link">Home</a></li>
-      <li><a href="solutions" class="nav-link">Solutions</a></li>
-      <li><a href="astra" class="nav-link">Astra Suite</a></li>
-      <li><a href="hipapa" class="nav-link">Hi Papa</a></li>
-      <li><a href="digital" class="nav-link">Digital</a></li>
-      <li><a href="lab" class="nav-link">Lab</a></li>
-      <li><a href="services" class="nav-link">Services</a></li>
-      <li><a href="industries" class="nav-link">Industries</a></li>
-      <li><a href="blog" class="nav-link">Blog</a></li>
       <li class="nav-item-dropdown">
-        <a href="portfolio" class="nav-link active">Portfolio <i class="fa-solid fa-chevron-down" style="font-size:0.65rem;margin-left:3px;"></i></a>
+        <a href="solutions.html" class="nav-link">Solutions <i class="fa-solid fa-chevron-down" style="font-size:0.65rem;margin-left:3px;"></i></a>
+        <ul class="nav-dropdown-menu">
+          <li class="nav-dropdown-item"><a href="https://custom-software.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-code"></i> Custom Software</a></li>
+          <li class="nav-dropdown-item"><a href="https://web-development.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-globe"></i> Web Development</a></li>
+          <li class="nav-dropdown-item"><a href="https://web-app.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-window-maximize"></i> Web Applications</a></li>
+          <li class="nav-dropdown-item"><a href="https://mobile-app.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-mobile-screen-button"></i> Mobile Apps</a></li>
+          <li class="nav-dropdown-item"><a href="https://erp.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-boxes-stacked"></i> ERP Software</a></li>
+          <li class="nav-dropdown-item"><a href="https://crm.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-users-gear"></i> CRM Software</a></li>
+          <li class="nav-dropdown-item"><a href="https://graphic-design.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-pen-nib"></i> Graphic Design</a></li>
+        </ul>
+      </li>
+      <li><a href="astra.html" class="nav-link">Astra Suite</a></li>
+      <li><a href="hipapa.html" class="nav-link">Hi Papa</a></li>
+      <li><a href="digital.html" class="nav-link">Digital</a></li>
+      <li><a href="lab.html" class="nav-link">Lab</a></li>
+      <li><a href="services.html" class="nav-link">Services</a></li>
+      <li><a href="industries.html" class="nav-link">Industries</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li class="nav-item-dropdown">
+        <a href="portfolio.html" class="nav-link active">Portfolio <i class="fa-solid fa-chevron-down" style="font-size:0.65rem;margin-left:3px;"></i></a>
         <ul class="nav-dropdown-menu">
           <li class="nav-dropdown-item"><a href="portfolio.html#branding" class="nav-dropdown-link" onclick="switchFilterTab('branding')"><i class="fa-solid fa-palette"></i> Branding</a></li>
           <li class="nav-dropdown-item"><a href="portfolio.html#websites" class="nav-dropdown-link" onclick="switchFilterTab('website')"><i class="fa-solid fa-globe"></i> Websites</a></li>
           <li class="nav-dropdown-item"><a href="portfolio.html#brochures" class="nav-dropdown-link" onclick="switchFilterTab('brochure')"><i class="fa-solid fa-file-pdf"></i> Brochures</a></li>
         </ul>
       </li>
-      <li><a href="case-studies" class="nav-link">Case Studies</a></li>
-      <li><a href="solutions#contact" class="nav-cta">Architects</a></li>
+      <li><a href="solutions.html#contact" class="nav-cta">Architects</a></li>
     </ul>
   </header>
 
@@ -248,7 +431,180 @@
 
   <section class="section light-section">
     <div class="container">
-      <div class="portfolio-grid" id="portfolio-grid"></div>
+      <div class="portfolio-grid" id="portfolio-grid"><!-- PORTFOLIO:START --><div data-portfolio-section="branding" style="grid-column: 1 / -1; width: 100%; margin-bottom: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--color-border-light);">
+  <div class="brand-all-header" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+    <h3 style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 800; color: var(--color-charcoal);"><i class="fa-solid fa-palette" style="color:var(--color-accent);margin-right:8px;"></i> Brand Logos Showcase</h3>
+    <button onclick="switchFilterTab('branding')" style="background:none;border:none;color:var(--color-accent);font-weight:700;cursor:pointer;font-size:0.85rem;">View All Logos (7) &rarr;</button>
+  </div>
+  <div class="brand-mode-header is-hidden" style="text-align: center; margin-bottom: 35px;">
+    <h2 style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 800; color: var(--color-charcoal); margin-bottom: 8px;">Brand Logos Showcase</h2>
+    <p style="color: var(--color-gray); font-size: 0.95rem;">All corporate logos and brand assets. Click any logo to view in full resolution.</p>
+  </div>
+  <div class="pure-logos-grid"><div class="pure-logo-card animate-in in-view" title="Sanna Innovations Corporate Identity">
+  <img src="sanna_logo_new_trans.png" alt="Sanna Innovations Corporate Identity" loading="lazy" onclick="openLightbox(this.src, 'Sanna Innovations Corporate Identity')">
+</div><div class="pure-logo-card animate-in in-view" title="Astra AI Suite Master Emblem">
+  <img src="ASTRA%20LOGO.png" alt="Astra AI Suite Master Emblem" loading="lazy" onclick="openLightbox(this.src, 'Astra AI Suite Master Emblem')">
+</div><div class="pure-logo-card animate-in in-view" title="Astra CRM Product Logo">
+  <img src="astra_crm_logo_trans.png" alt="Astra CRM Product Logo" loading="lazy" onclick="openLightbox(this.src, 'Astra CRM Product Logo')">
+</div><div class="pure-logo-card animate-in in-view" title="Astra Flow Product Logo">
+  <img src="astra_flow_logo_trans.png" alt="Astra Flow Product Logo" loading="lazy" onclick="openLightbox(this.src, 'Astra Flow Product Logo')">
+</div><div class="pure-logo-card animate-in in-view" title="Astra Ads Product Logo">
+  <img src="astra_ads_logo_trans.png" alt="Astra Ads Product Logo" loading="lazy" onclick="openLightbox(this.src, 'Astra Ads Product Logo')">
+</div><div class="pure-logo-card animate-in in-view" title="Astra Quant Product Logo">
+  <img src="astra_quant_logo_trans.png" alt="Astra Quant Product Logo" loading="lazy" onclick="openLightbox(this.src, 'Astra Quant Product Logo')">
+</div><div class="pure-logo-card animate-in in-view" title="Sanna Innovations Anniversary Crest">
+  <img src="sanna_logo_golden_New.png" alt="Sanna Innovations Anniversary Crest" loading="lazy" onclick="openLightbox(this.src, 'Sanna Innovations Anniversary Crest')">
+</div></div>
+</div>
+      <article class="portfolio-card featured animate-in in-view" data-portfolio-id="website-seed-1" data-portfolio-type="website">
+  <div class="p-card-visual"><img src="astra_logo_cropped.png" alt="Astra AI Suite Official Portal"><span class="p-featured-badge"><i class="fa-solid fa-star"></i> Featured</span><span class="p-cat-badge"><i class="fa-solid fa-globe"></i> Website</span></div>
+  <div class="p-card-body">
+    <div class="p-card-client"><i class="fa-solid fa-building" style="color:var(--color-accent);margin-right:5px;"></i>Sanna Enterprise</div>
+    <h2 class="p-card-title">Astra AI Suite Official Portal</h2>
+    <p class="p-card-desc">High-conversion web platform showcasing Astra AI modules, real-time trading metrics, interactive demos, and automated CRM integrations.</p>
+    <div class="p-meta-zone"><span class="p-tech-tag">HTML5</span><span class="p-tech-tag">CSS3</span><span class="p-tech-tag">JavaScript</span><span class="p-tech-tag">Node.js</span></div>
+    <div class="p-actions-row"><a href="astra.html" class="p-btn p-btn-primary" target="_blank" rel="noopener noreferrer">Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+  </div>
+</article>
+      <article class="portfolio-card featured animate-in in-view" data-portfolio-id="website-seed-2" data-portfolio-type="website">
+  <div class="p-card-visual"><img src="sanna_ecosystem.png" alt="Hi Papa Cloud Infrastructure Portal"><span class="p-featured-badge"><i class="fa-solid fa-star"></i> Featured</span><span class="p-cat-badge"><i class="fa-solid fa-globe"></i> Website</span></div>
+  <div class="p-card-body">
+    <div class="p-card-client"><i class="fa-solid fa-building" style="color:var(--color-accent);margin-right:5px;"></i>Hi Papa Cloud Services</div>
+    <h2 class="p-card-title">Hi Papa Cloud Infrastructure Portal</h2>
+    <p class="p-card-desc">Enterprise cloud hosting portal featuring interactive server configurators, domain management, SSL provisioning, and SSD pricing calculators.</p>
+    <div class="p-meta-zone"><span class="p-tech-tag">JavaScript</span><span class="p-tech-tag">CSS Grid</span><span class="p-tech-tag">Cloud Hosting</span></div>
+    <div class="p-actions-row"><a href="hipapa.html" class="p-btn p-btn-primary" target="_blank" rel="noopener noreferrer">Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+  </div>
+</article>
+      <article class="portfolio-card animate-in in-view" data-portfolio-id="website-seed-3" data-portfolio-type="website">
+  <div class="p-card-visual"><img src="portfolio_alis.png" alt="ALIS Technology — Intelligent IT, Cybersecurity &amp; AI"><span class="p-cat-badge"><i class="fa-solid fa-globe"></i> Website</span></div>
+  <div class="p-card-body">
+    <div class="p-card-client"><i class="fa-solid fa-building" style="color:var(--color-accent);margin-right:5px;"></i>ALIS Technology (Chicago · New York)</div>
+    <h2 class="p-card-title">ALIS Technology — Intelligent IT, Cybersecurity &amp; AI</h2>
+    <p class="p-card-desc">Enterprise IT, cybersecurity, generative AI, and modern cloud infrastructure solutions portal for healthcare, education, sports venues, and global enterprises.</p>
+    <div class="p-meta-zone"><span class="p-tech-tag">HTML5</span><span class="p-tech-tag">CSS3</span></div>
+    <div class="p-actions-row"><a href="https://alistechnology.com/" class="p-btn p-btn-primary" target="_blank" rel="noopener noreferrer">Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+  </div>
+</article>
+      <article class="portfolio-card animate-in in-view" data-portfolio-id="website-seed-4" data-portfolio-type="website">
+  <div class="p-card-visual"><img src="portfolio_ivran.png" alt="IVRAN Infotech — Structural Steel Detailing"><span class="p-cat-badge"><i class="fa-solid fa-globe"></i> Website</span></div>
+  <div class="p-card-body">
+    <div class="p-card-client"><i class="fa-solid fa-building" style="color:var(--color-accent);margin-right:5px;"></i>IVRAN Infotech LLP</div>
+    <h2 class="p-card-title">IVRAN Infotech — Structural Steel Detailing</h2>
+    <p class="p-card-desc">Engineering excellence portal providing professional structural steel detailing services, advanced 3D modeling, shop drawings, connection details, and plate works for global fabricators.</p>
+    <div class="p-meta-zone"><span class="p-tech-tag">HTML5</span><span class="p-tech-tag">PHP</span></div>
+    <div class="p-actions-row"><a href="https://ivraninfotech.com/" class="p-btn p-btn-primary" target="_blank" rel="noopener noreferrer">Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+  </div>
+</article>
+      <article class="portfolio-card animate-in in-view" data-portfolio-id="website-seed-5" data-portfolio-type="website">
+  <div class="p-card-visual"><img src="portfolio_vishal.png" alt="Vishal Infinity — Residential Layouts &amp; Farmlands"><span class="p-cat-badge"><i class="fa-solid fa-globe"></i> Website</span></div>
+  <div class="p-card-body">
+    <div class="p-card-client"><i class="fa-solid fa-building" style="color:var(--color-accent);margin-right:5px;"></i>Vishal Infinity Developers</div>
+    <h2 class="p-card-title">Vishal Infinity — Residential Layouts &amp; Farmlands</h2>
+    <p class="p-card-desc">Real estate and land development showcase portal for high-value residential layouts, gated communities, and farmland investments in Bangalore.</p>
+    <div class="p-meta-zone"><span class="p-tech-tag">HTML5</span><span class="p-tech-tag">PHP</span></div>
+    <div class="p-actions-row"><a href="https://vishalinfinity.com/" class="p-btn p-btn-primary" target="_blank" rel="noopener noreferrer">Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+  </div>
+</article>
+      <article class="portfolio-card animate-in in-view" data-portfolio-id="website-seed-6" data-portfolio-type="website">
+  <div class="p-card-visual"><img src="portfolio_myscira.png" alt="Myscira Naturals — 100% Organic Luxury Soaps"><span class="p-cat-badge"><i class="fa-solid fa-globe"></i> Website</span></div>
+  <div class="p-card-body">
+    <div class="p-card-client"><i class="fa-solid fa-building" style="color:var(--color-accent);margin-right:5px;"></i>Myscira Naturals</div>
+    <h2 class="p-card-title">Myscira Naturals — 100% Organic Luxury Soaps</h2>
+    <p class="p-card-desc">Brand showcase and e-commerce portal for handcrafted 100% organic luxury soaps, deep detox skincare, and herbal bath essentials.</p>
+    <div class="p-meta-zone"><span class="p-tech-tag">WordPress</span></div>
+    <div class="p-actions-row"><a href="https://myscira.in/" class="p-btn p-btn-primary" target="_blank" rel="noopener noreferrer">Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+  </div>
+</article>
+      <article class="portfolio-card animate-in in-view" data-portfolio-id="website-seed-7" data-portfolio-type="website">
+  <div class="p-card-visual"><img src="portfolio_mentem.png" alt="Mentem Legal — Advocates &amp; Legal Consultants"><span class="p-cat-badge"><i class="fa-solid fa-globe"></i> Website</span></div>
+  <div class="p-card-body">
+    <div class="p-card-client"><i class="fa-solid fa-building" style="color:var(--color-accent);margin-right:5px;"></i>Mentem Legal</div>
+    <h2 class="p-card-title">Mentem Legal — Advocates &amp; Legal Consultants</h2>
+    <p class="p-card-desc">Corporate and litigation legal practice portal delivering personalized legal services, commercial dispute resolutions, and advisory across industries.</p>
+    <div class="p-meta-zone"><span class="p-tech-tag">WordPress</span></div>
+    <div class="p-actions-row"><a href="https://mentemlegal.com/" class="p-btn p-btn-primary" target="_blank" rel="noopener noreferrer">Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+  </div>
+</article>
+      <article class="portfolio-card animate-in in-view" data-portfolio-id="website-seed-9" data-portfolio-type="website">
+  <div class="p-card-visual"><img src="portfolio_galaxyinn.png" alt="Galaxy Inn — Where Comfort Meets Cuisine"><span class="p-cat-badge"><i class="fa-solid fa-globe"></i> Website</span></div>
+  <div class="p-card-body">
+    <div class="p-card-client"><i class="fa-solid fa-building" style="color:var(--color-accent);margin-right:5px;"></i>Galaxy Inn Hospitality</div>
+    <h2 class="p-card-title">Galaxy Inn — Where Comfort Meets Cuisine</h2>
+    <p class="p-card-desc">Boutique hotel and fine dining web portal featuring room accommodations, event bookings, amenities showcase, and guest reservation system.</p>
+    <div class="p-meta-zone"><span class="p-tech-tag">WordPress</span></div>
+    <div class="p-actions-row"><a href="https://galaxyinn.co.in/" class="p-btn p-btn-primary" target="_blank" rel="noopener noreferrer">Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+  </div>
+</article>
+      <article class="portfolio-card featured animate-in in-view" data-portfolio-id="website-seed-10" data-portfolio-type="website">
+  <div class="p-card-visual"><img src="portfolio_klwb.png" alt="Karnataka Labour Welfare Board — Education Assistance Portal"><span class="p-featured-badge"><i class="fa-solid fa-star"></i> Featured</span><span class="p-cat-badge"><i class="fa-solid fa-globe"></i> Website</span></div>
+  <div class="p-card-body">
+    <div class="p-card-client"><i class="fa-solid fa-building" style="color:var(--color-accent);margin-right:5px;"></i>Department of Labour, Govt. of Karnataka</div>
+    <h2 class="p-card-title">Karnataka Labour Welfare Board — Education Assistance Portal</h2>
+    <p class="p-card-desc">Government web application (2 use cases, 8 sub-modules) supporting 13,472 registered industries, ₹18 Cr welfare contributions, and 35,785 registered students.</p>
+    <div class="p-meta-zone"><span class="p-tech-tag">Web Application</span><span class="p-tech-tag">8 Sub-Modules</span><span class="p-tech-tag">Public Sector</span></div>
+    <div class="p-actions-row"><a href="https://klwbapps.karnataka.gov.in/" class="p-btn p-btn-primary" target="_blank" rel="noopener noreferrer">Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+  </div>
+</article>
+      <article class="portfolio-card animate-in in-view" data-portfolio-id="website-seed-11" data-portfolio-type="website">
+  <div class="p-card-visual"><img src="portfolio_srilalitha.png" alt="Sri Lalitha Tours &amp; Travels — Corporate Mobility"><span class="p-cat-badge"><i class="fa-solid fa-globe"></i> Website</span></div>
+  <div class="p-card-body">
+    <div class="p-card-client"><i class="fa-solid fa-building" style="color:var(--color-accent);margin-right:5px;"></i>Sri Lalitha Tours &amp; Travels (Bengaluru)</div>
+    <h2 class="p-card-title">Sri Lalitha Tours &amp; Travels — Corporate Mobility</h2>
+    <p class="p-card-desc">Responsive corporate bus transportation website representing a 280+ vehicle fleet serving Bengaluru enterprises since 2018.</p>
+    <div class="p-meta-zone"><span class="p-tech-tag">HTML5</span><span class="p-tech-tag">CSS3</span><span class="p-tech-tag">Responsive Web</span></div>
+    <div class="p-actions-row"><a href="https://www.srilalithatours.in/" class="p-btn p-btn-primary" target="_blank" rel="noopener noreferrer">Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+  </div>
+</article>
+      <article class="portfolio-card animate-in in-view" data-portfolio-id="website-seed-12" data-portfolio-type="website">
+  <div class="p-card-visual"><img src="portfolio_artikelinox.png" alt="Artikel Inox — Commercial Kitchen Equipment"><span class="p-cat-badge"><i class="fa-solid fa-globe"></i> Website</span></div>
+  <div class="p-card-body">
+    <div class="p-card-client"><i class="fa-solid fa-building" style="color:var(--color-accent);margin-right:5px;"></i>Artikel Inox</div>
+    <h2 class="p-card-title">Artikel Inox — Commercial Kitchen Equipment</h2>
+    <p class="p-card-desc">Corporate website paired with a 60-page product catalogue and 26-page company profile for commercial stainless steel catering equipment.</p>
+    <div class="p-meta-zone"><span class="p-tech-tag">HTML5</span><span class="p-tech-tag">CSS3</span><span class="p-tech-tag">B2B Catalogue</span></div>
+    <div class="p-actions-row"><a href="https://www.artikelinox.com/" class="p-btn p-btn-primary" target="_blank" rel="noopener noreferrer">Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+  </div>
+</article>
+      <article class="portfolio-card featured animate-in in-view" data-portfolio-id="brochure-seed-3" data-portfolio-type="brochure">
+  <div class="p-card-visual"><img src="sanna_creative_portfolio_cover.png" alt="Sanna Creative Portfolio — 10 Years Anniversary"><span class="p-featured-badge"><i class="fa-solid fa-star"></i> Featured</span><span class="p-cat-badge" style="background:#ef4444;"><i class="fa-solid fa-file-pdf"></i> Brochure</span></div>
+  <div class="p-card-body">
+    <div class="p-card-client"><i class="fa-solid fa-building" style="color:var(--color-accent);margin-right:5px;"></i>Sanna Innovations</div>
+    <h2 class="p-card-title">Sanna Creative Portfolio — 10 Years Anniversary</h2>
+    <p class="p-card-desc">Commemorative 10-Year Anniversary Creative Portfolio featuring 84 pages of brand identity systems, corporate catalogues, packaging designs, enterprise web applications, and digital marketing growth case studies.</p>
+    <div class="p-meta-zone"><div class="p-doc-info" title="Sanna Creative Portfolio - 10 Years Anniversary.pdf"><i class="fa-solid fa-file-arrow-down" style="color:var(--color-accent);margin-right:4px;"></i><strong>Sanna Creative Portfolio - 10 Years Anniversary.pdf</strong> (8.8 MB · 84 Pages)</div></div>
+    <div class="p-actions-row">
+      <button class="p-btn p-btn-primary" onclick="readBrochure('Sanna_Creative_Portfolio.pdf', 'Sanna Creative Portfolio — 10 Years Anniversary')"><i class="fa-solid fa-book-open"></i> Read</button>
+      <a href="Sanna_Creative_Portfolio.pdf" download="Sanna Creative Portfolio - 10 Years Anniversary.pdf" class="p-btn p-btn-secondary" target="_blank"><i class="fa-solid fa-download"></i> PDF</a>
+    </div>
+  </div>
+</article>
+      <article class="portfolio-card featured animate-in in-view" data-portfolio-id="brochure-seed-1" data-portfolio-type="brochure">
+  <div class="p-card-visual"><img src="sanna_corporate_profile_cover.png" alt="Sanna Innovations Corporate Profile 2026"><span class="p-featured-badge"><i class="fa-solid fa-star"></i> Featured</span><span class="p-cat-badge" style="background:#ef4444;"><i class="fa-solid fa-file-pdf"></i> Brochure</span></div>
+  <div class="p-card-body">
+    <div class="p-card-client"><i class="fa-solid fa-building" style="color:var(--color-accent);margin-right:5px;"></i>Sanna Corporate</div>
+    <h2 class="p-card-title">Sanna Innovations Corporate Profile 2026</h2>
+    <p class="p-card-desc">Comprehensive 2026 corporate overview detailing company capabilities, deep-tech AI research, software engineering services, cloud hosting, and client success stories.</p>
+    <div class="p-meta-zone"><div class="p-doc-info" title="Sanna Corporate Profile 2026.pdf"><i class="fa-solid fa-file-arrow-down" style="color:var(--color-accent);margin-right:4px;"></i><strong>Sanna Corporate Profile 2026.pdf</strong> (3.5 MB · 18 Pages)</div></div>
+    <div class="p-actions-row">
+      <button class="p-btn p-btn-primary" onclick="readBrochure('Sanna_Corporate_Profile.pdf', 'Sanna Innovations Corporate Profile 2026')"><i class="fa-solid fa-book-open"></i> Read</button>
+      <a href="Sanna_Corporate_Profile.pdf" download="Sanna Corporate Profile 2026.pdf" class="p-btn p-btn-secondary" target="_blank"><i class="fa-solid fa-download"></i> PDF</a>
+    </div>
+  </div>
+</article>
+      <article class="portfolio-card featured animate-in in-view" data-portfolio-id="brochure-seed-2" data-portfolio-type="brochure">
+  <div class="p-card-visual"><img src="sanna_brochure_cover.png" alt="Sanna Innovations Official Company Brochure"><span class="p-featured-badge"><i class="fa-solid fa-star"></i> Featured</span><span class="p-cat-badge" style="background:#ef4444;"><i class="fa-solid fa-file-pdf"></i> Brochure</span></div>
+  <div class="p-card-body">
+    <div class="p-card-client"><i class="fa-solid fa-building" style="color:var(--color-accent);margin-right:5px;"></i>Sanna Innovations</div>
+    <h2 class="p-card-title">Sanna Innovations Official Company Brochure</h2>
+    <p class="p-card-desc">Official corporate services brochure detailing Web Design &amp; Development, Enterprise Cloud Hosting, Graphic Design, Digital Marketing, and Mobile App Engineering.</p>
+    <div class="p-meta-zone"><div class="p-doc-info" title="Sanna Innovations Company Brochure.pdf"><i class="fa-solid fa-file-arrow-down" style="color:var(--color-accent);margin-right:4px;"></i><strong>Sanna Innovations Company Brochure.pdf</strong> (3.2 MB · 4 Pages)</div></div>
+    <div class="p-actions-row">
+      <button class="p-btn p-btn-primary" onclick="readBrochure('SANNA_Brochure_Updated.pdf', 'Sanna Innovations Official Company Brochure')"><i class="fa-solid fa-book-open"></i> Read</button>
+      <a href="SANNA_Brochure_Updated.pdf" download="Sanna Innovations Company Brochure.pdf" class="p-btn p-btn-secondary" target="_blank"><i class="fa-solid fa-download"></i> PDF</a>
+    </div>
+  </div>
+</article><!-- PORTFOLIO:END --></div>
     </div>
   </section>
 
@@ -256,7 +612,7 @@
   <div class="brochure-modal-overlay" id="brochure-modal">
     <div class="brochure-modal-box">
       <div class="brochure-modal-header">
-        <h3 id="brochure-modal-title"><i class="fa-solid fa-file-pdf"></i> Reading Brochure</h3>
+        <h3 id="brochure-modal-title"><i class="fa-solid fa-file-pdf"></i></h3>
         <button class="brochure-modal-close" onclick="closeBrochureReader()"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="brochure-modal-body" id="brochure-modal-body"></div>
@@ -281,8 +637,7 @@
       <h2 class="section-title" style="text-align:center;width:100%;">Let's Build Something <span style="color:var(--color-accent)">Extraordinary</span></h2>
       <p class="section-desc" style="max-width:580px;margin:0 auto 32px auto;text-align:center;color:var(--color-gray);">From brand identity to custom web development and enterprise brochures, we bring your vision to reality.</p>
       <div style="display:flex;gap:20px;justify-content:center;align-items:center;flex-wrap:wrap;width:100%;">
-        <a href="mailto:connect@sannainnovations.com" class="btn btn-primary">Start a Project <i class="fa-solid fa-arrow-right btn-icon"></i></a>
-        <a href="case-studies" class="btn btn-secondary">View Case Studies</a>
+        <a href="website-design-bangalore" class="btn btn-primary">Bangalore Web Design &amp; Outcomes <i class="fa-solid fa-arrow-right btn-icon"></i></a>
       </div>
     </div>
   </section>
@@ -297,18 +652,18 @@
         <div class="footer-col animate-in d1">
           <h4>Ecosystem</h4>
           <ul class="footer-links">
-            <li><a href="solutions">Tech Solutions</a></li>
-            <li><a href="astra">Astra AI Suite</a></li>
-            <li><a href="hipapa">Hi Papa Cloud</a></li>
-            <li><a href="digital">Digital Growth</a></li>
+            <li><a href="solutions.html">Tech Solutions</a></li>
+            <li><a href="astra.html">Astra AI Suite</a></li>
+            <li><a href="hipapa.html">Hi Papa Cloud</a></li>
+            <li><a href="digital.html">Digital Growth</a></li>
           </ul>
         </div>
         <div class="footer-col animate-in d2">
           <h4>Innovation &amp; Operations</h4>
           <ul class="footer-links">
-            <li><a href="lab">Innovation Lab</a></li>
-            <li><a href="services">Business Services</a></li>
-            <li><a href="industries">Industries Served</a></li>
+            <li><a href="lab.html">Innovation Lab</a></li>
+            <li><a href="services.html">Business Services</a></li>
+            <li><a href="industries.html">Industries Served</a></li>
           </ul>
         </div>
         <div class="footer-col animate-in d3">
@@ -330,21 +685,21 @@
         </div>
       </div>
       <div class="footer-bottom animate-in">
-        <p>&copy; 2026 Sanna Innovations. All Rights Reserved. | <a href="admin/index.html">CMS Dashboard</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
+        <p>&copy; 2026 Sanna Innovations. All Rights Reserved. | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
         <div class="built-badge">BUILT IN INDIA. IMPACTING THE WORLD.</div>
       </div>
     </div>
   </footer>
 
-  <script src="js/cms-data.js"></script>
-  <script src="js/seo-injector.js"></script>
-  <script src="js/global.js"></script>
+  <script src="js/cms-data.js?v=20260917b"></script>
+  <script src="js/seo-injector.js?v=20260917b"></script>
+  <script src="js/global.js?v=20261219-1"></script>
   <script>
     let currentFilterType = 'all';
 
     function renderGrid(filterType) {
       currentFilterType = filterType;
-      const list = SannaCMS.portfolio.list();
+      const list = (SannaCMS.portfolio.list() || []).filter(p => p && p.id !== 'website-seed-8' && !(p.title && p.title.includes('Manjunath')));
       const grid = document.getElementById('portfolio-grid');
 
       if (!list || !list.length) {
@@ -361,12 +716,36 @@
       const allBrandingLogos = [];
       brandingItems.forEach(p => {
         const imgs = (Array.isArray(p.images) && p.images.length) ? p.images : (p.image ? [p.image] : []);
+        const logoTitles = p.logoTitles || {};
         imgs.forEach(img => {
           if (img && !allBrandingLogos.some(l => l.src === img)) {
-            allBrandingLogos.push({ src: img, title: p.title || 'Brand Logo' });
+            allBrandingLogos.push({ src: img, title: logoTitles[img] || p.title || 'Brand Logo' });
           }
         });
       });
+
+      const existingCards = Array.from(grid.querySelectorAll('.portfolio-card'));
+      const nonBrandingItems = list.filter(p => {
+        const pType = p.type || (p.category && p.category.toLowerCase().includes('brand') ? 'branding' : (p.category && p.category.toLowerCase().includes('brochure') ? 'brochure' : 'website'));
+        return pType !== 'branding';
+      });
+      const existingIds = existingCards.map(el => el.dataset.portfolioId || '');
+      const nextIds = nonBrandingItems.map(p => p.id || '');
+      const hasStatic = grid.querySelector('[data-portfolio-section="branding"]') && existingCards.length === nonBrandingItems.length && existingIds.every((id, i) => id && id === nextIds[i]);
+
+      if (hasStatic) {
+        const brandSection = grid.querySelector('[data-portfolio-section="branding"]');
+        const brandAllHdr = grid.querySelector('.brand-all-header');
+        const brandModeHdr = grid.querySelector('.brand-mode-header');
+        if (brandSection) brandSection.classList.toggle('is-hidden', filterType !== 'all' && filterType !== 'branding');
+        if (brandAllHdr) brandAllHdr.classList.toggle('is-hidden', filterType === 'branding');
+        if (brandModeHdr) brandModeHdr.classList.toggle('is-hidden', filterType !== 'branding');
+        existingCards.forEach(card => {
+          const cType = card.dataset.portfolioType || 'website';
+          card.classList.toggle('is-hidden', filterType !== 'all' && cType !== filterType);
+        });
+        return;
+      }
 
       // FILTER = BRANDING (Pure logo grid with no frames or card boxes)
       if (filterType === 'branding') {
@@ -443,25 +822,27 @@
         // 🌐 WEBSITE CARD
         if (pType === 'website') {
           return `
-          <article class="portfolio-card ${p.featured ? 'featured' : ''} animate-in">
+          <article class="portfolio-card ${p.featured ? 'featured' : ''} animate-in in-view" data-portfolio-id="${p.id || ''}" data-portfolio-type="website">
             <div class="p-card-visual">
               ${primaryImg ? `<img src="${primaryImg}" alt="${p.title}">` : `<i class="fa-solid fa-globe" style="font-size:3rem;color:var(--color-accent);"></i>`}
-              ${p.featured ? '<span class="p-featured-badge">⭐ Featured</span>' : ''}
+              ${p.featured ? '<span class="p-featured-badge"><i class="fa-solid fa-star"></i> Featured</span>' : ''}
               <span class="p-cat-badge"><i class="fa-solid fa-globe"></i> Website</span>
             </div>
             <div class="p-card-body">
-              ${p.client ? `<div class="p-card-client"><i class="fa-solid fa-building" style="color:var(--color-accent);margin-right:5px;"></i>${p.client}</div>` : ''}
+              <div class="p-card-client">${p.client ? `<i class="fa-solid fa-building" style="color:var(--color-accent);margin-right:5px;"></i>${p.client}` : '&nbsp;'}</div>
               <h2 class="p-card-title">${p.title}</h2>
               <p class="p-card-desc">${p.description}</p>
-              ${p.techStack && p.techStack.length ? `
-                <div class="p-tech-stack">
-                  ${p.techStack.slice(0,5).map(t => `<span class="p-tech-tag">${t}</span>`).join('')}
-                </div>` : ''}
+              <div class="p-meta-zone">
+                ${p.techStack && p.techStack.length ? p.techStack.slice(0,5).map(t => `<span class="p-tech-tag">${t}</span>`).join('') : '<span class="p-tech-tag">Web Platform</span>'}
+              </div>
               <div class="p-actions-row">
                 ${p.liveUrl && p.liveUrl !== '#' ? `
                   <a href="${p.liveUrl}" class="p-btn p-btn-primary" target="_blank">
                     Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </a>` : ''}
+                  </a>` : `
+                  <span class="p-btn p-btn-secondary" style="opacity:0.6;cursor:default;">
+                    <i class="fa-solid fa-lock"></i> Private Platform
+                  </span>`}
               </div>
             </div>
           </article>`;
@@ -469,28 +850,32 @@
 
         // 📄 BROCHURE CARD
         if (pType === 'brochure') {
-          const docUrl = p.fileUrl || 'Sanna corporate profile.pdf';
+          const docUrl = p.fileUrl || 'Sanna_Corporate_Profile.pdf';
           const docName = p.fileName || `${p.title}.pdf`;
+          const encodedDocUrl = encodeURI(decodeURI(docUrl));
           return `
-          <article class="portfolio-card ${p.featured ? 'featured' : ''} animate-in">
+          <article class="portfolio-card ${p.featured ? 'featured' : ''} animate-in in-view" data-portfolio-id="${p.id || ''}" data-portfolio-type="brochure">
             <div class="p-card-visual">
-              ${primaryImg ? `<img src="${primaryImg}" alt="${p.title}">` : `<i class="fa-solid fa-file-pdf" style="font-size:3.5rem;color:#ef4444;"></i>`}
-              ${p.featured ? '<span class="p-featured-badge">⭐ Featured</span>' : ''}
+              ${primaryImg ? `<img src="${encodeURI(primaryImg)}" alt="${p.title}">` : `<i class="fa-solid fa-file-pdf" style="font-size:3.5rem;color:#ef4444;"></i>`}
+              ${p.featured ? '<span class="p-featured-badge"><i class="fa-solid fa-star"></i> Featured</span>' : ''}
               <span class="p-cat-badge" style="background:#ef4444;"><i class="fa-solid fa-file-pdf"></i> Brochure</span>
             </div>
             <div class="p-card-body">
-              ${p.client ? `<div class="p-card-client"><i class="fa-solid fa-building" style="color:var(--color-accent);margin-right:5px;"></i>${p.client}</div>` : ''}
+              <div class="p-card-client">${p.client ? `<i class="fa-solid fa-building" style="color:var(--color-accent);margin-right:5px;"></i>${p.client}` : '&nbsp;'}</div>
               <h2 class="p-card-title">${p.title}</h2>
               <p class="p-card-desc">${p.description}</p>
-              <div style="font-size:0.8rem;color:var(--color-gray);margin-bottom:14px;">
-                <i class="fa-solid fa-file-arrow-down" style="color:var(--color-accent);margin-right:4px;"></i> <strong>${docName}</strong> ${p.fileSize ? `(${p.fileSize})` : ''}
+              <div class="p-meta-zone">
+                <div class="p-doc-info" title="${docName}">
+                  <i class="fa-solid fa-file-arrow-down" style="color:var(--color-accent);margin-right:4px;"></i>
+                  <strong>${docName}</strong> ${p.fileSize ? `(${p.fileSize})` : ''}
+                </div>
               </div>
               <div class="p-actions-row">
-                <button class="p-btn p-btn-primary" onclick="readBrochure('${docUrl}', '${p.title.replace(/'/g, "\\'")}')">
-                  <i class="fa-solid fa-book-open"></i> Read Brochure
+                <button class="p-btn p-btn-primary" onclick="readBrochure('${encodedDocUrl}', '${p.title.replace(/'/g, "\'")}')">
+                  <i class="fa-solid fa-book-open"></i> Read
                 </button>
-                <a href="${docUrl}" download="${docName}" class="p-btn p-btn-secondary">
-                  <i class="fa-solid fa-download"></i> Download
+                <a href="${encodedDocUrl}" download="${docName}" class="p-btn p-btn-secondary" target="_blank">
+                  <i class="fa-solid fa-download"></i> PDF
                 </a>
               </div>
             </div>
@@ -522,7 +907,8 @@
     window.readBrochure = function(fileUrl, title) {
       document.getElementById('brochure-modal-title').innerHTML = `<i class="fa-solid fa-file-pdf"></i> Reading: ${title}`;
       const body = document.getElementById('brochure-modal-body');
-      body.innerHTML = `<iframe src="${fileUrl}" title="${title}"></iframe>`;
+      const safeUrl = encodeURI(decodeURI(fileUrl));
+      body.innerHTML = `<iframe src="${safeUrl}" title="${title}"></iframe>`;
       document.getElementById('brochure-modal').classList.add('open');
     };
 

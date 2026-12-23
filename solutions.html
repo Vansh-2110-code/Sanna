@@ -1,8 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) for GA4 + Google Ads -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T8NW7LCK6N"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-T8NW7LCK6N');
+    gtag('config', 'AW-18362407543');
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/sanna-icon.png?v=20261210-2" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=20261210-2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261210-2" />
+  <link rel="shortcut icon" href="/favicon.ico?v=20261210-2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261210-2" />
   <title>Custom Software & Enterprise Tech Solutions | Sanna Innovations</title>
   <meta name="description" content="Sanna Innovations provides enterprise custom software development, mobile & web applications, cloud architecture, and government-grade secure digital platforms." />
   <link rel="canonical" href="https://sannainnovations.com/solutions.html" />
@@ -34,9 +49,22 @@
           "name": "Sanna Innovations",
           "url": "https://sannainnovations.com"
         },
-        "description": "Enterprise-grade custom software, web & mobile applications, ERP systems, enterprise portals, and secure cloud platform development.",
+        "description": "Enterprise-grade custom software, web development, web & mobile applications, ERP systems, CRM software, graphic design & brand systems, enterprise portals, and secure cloud platform development.",
         "serviceType": "Software Development",
-        "areaServed": "Global"
+        "areaServed": "Global",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Sanna Innovations Technology Solutions",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Software Development", "url": "https://custom-software.sannainnovations.com" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web Development", "url": "https://web-development.sannainnovations.com" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web Application Development", "url": "https://web-app.sannainnovations.com" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mobile App Development", "url": "https://mobile-app.sannainnovations.com" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "ERP Software Development", "url": "https://erp.sannainnovations.com" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "CRM Software Development", "url": "https://crm.sannainnovations.com" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Graphic Design & Brand Systems", "url": "https://graphic-design.sannainnovations.com" } }
+          ]
+        }
       },
       {
         "@type": "BreadcrumbList",
@@ -81,7 +109,7 @@
   </script>
   
   <!-- CSS Stylesheets -->
-  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/global.css?v=20261219-1" />
   
   <!-- FontAwesome for Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -143,8 +171,13 @@
       content: '';
       position: absolute;
       inset: 0;
+      pointer-events: none;
       background: radial-gradient(ellipse at 50% 70%, rgba(var(--color-primary-dark-rgb),0.05) 0%, transparent 55%),
                   radial-gradient(ellipse at 20% 30%, rgba(228,37,37,0.03) 0%, transparent 40%);
+    }
+    .ribbon-header .page-header-content {
+      position: relative;
+      z-index: 2;
     }
     .ribbon-flow {
       position: absolute;
@@ -242,6 +275,182 @@
 
     @media(max-width:900px){ .cert-grid { grid-template-columns:repeat(2,1fr); } }
     @media(max-width:480px){ .cert-grid { grid-template-columns:1fr; } }
+
+    /* ── Dedicated Landing Pages Showcase ────────── */
+    .solution-quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 2rem;
+    }
+    .solution-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--color-border-light);
+      color: var(--color-charcoal);
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: var(--transition-fast);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+    .solution-pill i { color: var(--color-accent); font-size: 0.78rem; }
+    .solution-pill:hover {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .solution-pill:hover i { color: #fff; }
+
+    .solutions-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      margin-top: 45px;
+    }
+    .solution-detail-card {
+      background: #ffffff;
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--border-radius-md);
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.04);
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+      scroll-margin-top: 120px;
+    }
+    .solution-detail-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--color-primary-dark), var(--color-accent));
+      opacity: 0.85;
+    }
+    .solution-detail-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--color-accent);
+      box-shadow: 0 20px 42px rgba(var(--color-primary-dark-rgb), 0.12);
+    }
+    .solution-detail-card.wide {
+      grid-column: 1 / -1;
+    }
+    .solution-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .solution-card-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 6px;
+    }
+    .solution-card-title {
+      font-family: var(--font-heading);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--color-charcoal);
+      line-height: 1.25;
+      margin: 0;
+    }
+    .solution-card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: rgba(228, 37, 37, 0.08);
+      border: 1px solid rgba(228, 37, 37, 0.16);
+      color: var(--color-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .solution-card-lead {
+      font-size: 0.95rem;
+      color: var(--color-gray);
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+    .solution-features-list {
+      list-style: none;
+      margin: 0 0 22px 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .solution-detail-card.wide .solution-features-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 24px;
+    }
+    .solution-features-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--color-charcoal);
+      line-height: 1.55;
+    }
+    .solution-features-list li i {
+      color: var(--color-accent);
+      margin-top: 4px;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+    .solution-meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .solution-chip {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 6px;
+      background: rgba(var(--color-primary-dark-rgb), 0.06);
+      border: 1px solid rgba(var(--color-primary-dark-rgb), 0.12);
+      color: var(--color-primary-dark);
+    }
+    .solution-card-actions {
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--color-border-light);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .solution-domain-note {
+      font-size: 0.78rem;
+      color: var(--color-gray);
+      margin-left: auto;
+      font-weight: 600;
+    }
+    @media (max-width: 960px) {
+      .solutions-showcase-grid { grid-template-columns: 1fr; }
+      .solution-detail-card.wide .solution-features-list { grid-template-columns: 1fr; }
+      .solution-domain-note { margin-left: 0; width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -266,17 +475,27 @@
     </button>
     <ul class="nav-menu">
       <li><a href="/" class="nav-link">Home</a></li>
-      <li><a href="solutions" class="nav-link active">Solutions</a></li>
-      <li><a href="astra" class="nav-link">Astra Suite</a></li>
-      <li><a href="hipapa" class="nav-link">Hi Papa</a></li>
-      <li><a href="digital" class="nav-link">Digital</a></li>
-      <li><a href="lab" class="nav-link">Lab</a></li>
-      <li><a href="services" class="nav-link">Services</a></li>
-      <li><a href="industries" class="nav-link">Industries</a></li>
-      <li><a href="blog" class="nav-link">Blog</a></li>
-      <li><a href="portfolio" class="nav-link">Portfolio</a></li>
-      <li><a href="case-studies" class="nav-link">Case Studies</a></li>
-      <li><a href="solutions#contact" class="nav-cta">Architects</a></li>
+      <li class="nav-item-dropdown">
+        <a href="solutions.html" class="nav-link active">Solutions <i class="fa-solid fa-chevron-down" style="font-size:0.65rem;margin-left:3px;"></i></a>
+        <ul class="nav-dropdown-menu">
+          <li class="nav-dropdown-item"><a href="https://custom-software.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-code"></i> Custom Software</a></li>
+          <li class="nav-dropdown-item"><a href="https://web-development.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-globe"></i> Web Development</a></li>
+          <li class="nav-dropdown-item"><a href="https://web-app.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-window-maximize"></i> Web Applications</a></li>
+          <li class="nav-dropdown-item"><a href="https://mobile-app.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-mobile-screen-button"></i> Mobile Apps</a></li>
+          <li class="nav-dropdown-item"><a href="https://erp.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-boxes-stacked"></i> ERP Software</a></li>
+          <li class="nav-dropdown-item"><a href="https://crm.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-users-gear"></i> CRM Software</a></li>
+          <li class="nav-dropdown-item"><a href="https://graphic-design.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-pen-nib"></i> Graphic Design</a></li>
+        </ul>
+      </li>
+      <li><a href="astra.html" class="nav-link">Astra Suite</a></li>
+      <li><a href="hipapa.html" class="nav-link">Hi Papa</a></li>
+      <li><a href="digital.html" class="nav-link">Digital</a></li>
+      <li><a href="lab.html" class="nav-link">Lab</a></li>
+      <li><a href="services.html" class="nav-link">Services</a></li>
+      <li><a href="industries.html" class="nav-link">Industries</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+      <li><a href="solutions.html#contact" class="nav-cta">Architects</a></li>
     </ul>
   </header>
 
@@ -296,6 +515,15 @@
         From API-first architecture to government-grade secure systems — we deliver technology
         that is robust, scalable, and built to drive measurable business outcomes.
       </p>
+      <div class="solution-quick-pills animate-in in-view d3" aria-label="Jump to dedicated solutions">
+        <a href="#custom-software" class="solution-pill"><i class="fa-solid fa-code"></i> Custom Software</a>
+        <a href="#web-development" class="solution-pill"><i class="fa-solid fa-globe"></i> Web Development</a>
+        <a href="#web-app" class="solution-pill"><i class="fa-solid fa-window-maximize"></i> Web Apps</a>
+        <a href="#mobile-app" class="solution-pill"><i class="fa-solid fa-mobile-screen-button"></i> Mobile Apps</a>
+        <a href="#erp" class="solution-pill"><i class="fa-solid fa-boxes-stacked"></i> ERP Software</a>
+        <a href="#crm" class="solution-pill"><i class="fa-solid fa-users-gear"></i> CRM Software</a>
+        <a href="#graphic-design" class="solution-pill"><i class="fa-solid fa-pen-nib"></i> Graphic Design</a>
+      </div>
     </div>
   </header>
 
@@ -374,7 +602,7 @@
               </div>
             </div>
             <div class="bento-footer">
-              <a href="#contact" style="display: flex; align-items: center; gap: 8px;">Explore Engineering Details <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="https://custom-software.sannainnovations.com" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 8px;">Visit Custom Software Page <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
             </div>
           </div>
 
@@ -401,8 +629,10 @@
                 </div>
               </div>
             </div>
-            <div class="bento-footer">
-              <span>View Mobile Projects</span> <i class="fa-solid fa-arrow-right"></i>
+            <div class="bento-footer" style="flex-wrap:wrap;gap:12px;">
+              <a href="https://web-app.sannainnovations.com" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 6px;">Web Apps <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <a href="https://mobile-app.sannainnovations.com" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 6px;">Mobile Apps <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <a href="https://web-development.sannainnovations.com" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 6px;">Websites <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
             </div>
           </div>
 
@@ -432,7 +662,7 @@
               </div>
             </div>
             <div class="bento-footer">
-              <span>Learn ERP Workflows</span> <i class="fa-solid fa-arrow-right"></i>
+              <a href="https://erp.sannainnovations.com" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 8px;">Visit ERP Software Page <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
             </div>
           </div>
 
@@ -453,8 +683,9 @@
                 <span>▸ White-label ready portals</span>
               </div>
             </div>
-            <div class="bento-footer">
-              <span>View Secure Demos</span> <i class="fa-solid fa-arrow-right"></i>
+            <div class="bento-footer" style="flex-wrap:wrap;gap:12px;">
+              <a href="https://web-app.sannainnovations.com" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 6px;">Web App Portals <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <a href="https://crm.sannainnovations.com" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 6px;">CRM Systems <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
             </div>
           </div>
 
@@ -476,7 +707,7 @@
               </div>
             </div>
             <div class="bento-footer">
-              <span>Check Security Audits</span> <i class="fa-solid fa-arrow-right"></i>
+              <a href="https://custom-software.sannainnovations.com" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 8px;">Explore Secure Systems <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
             </div>
           </div>
 
@@ -484,13 +715,224 @@
       </div>
     </section>
 
+    <!-- SPECIALIZED SOLUTIONS LANDING PAGES -->
+    <section class="section dark-section" id="specialized-solutions">
+      <div class="container">
+        <div class="section-header text-center animate-in in-view">
+          <span class="section-tag">Specialized Solution Hubs</span>
+          <h2 class="section-title">Explore Our <span style="color: var(--color-accent);">7 Dedicated Solutions</span></h2>
+          <p class="section-desc">Built in-house from Vijayanagar, Bengaluru since 2015 — serving 458+ clients across India, USA, UAE, Australia, Singapore, and Portugal with 100% code ownership and no vendor lock-in.</p>
+        </div>
+
+        <div class="solutions-showcase-grid">
+
+          <!-- 1. Custom Software -->
+          <article class="solution-detail-card animate-in in-view" id="custom-software">
+            <div class="solution-card-top">
+              <div>
+                <span class="solution-card-eyebrow">Bespoke Engineering · 100% Code Ownership</span>
+                <h3 class="solution-card-title">Custom Software Development</h3>
+              </div>
+              <div class="solution-card-icon"><i class="fa-solid fa-code"></i></div>
+            </div>
+            <p class="solution-card-lead">Software built around the way your business works by an in-house Bengaluru team serving clients in the USA, UAE, and India alongside our own Astra AI product suite. Every workflow runs on one client-owned system.</p>
+            <ul class="solution-features-list">
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>Business Process &amp; Enterprise Platforms:</strong> Custom portals, SaaS products, ERP, CRM, and integrations engineered around your exact approvals, billing, and team roles.</span></li>
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>Practical AI Workflow Automation:</strong> Document and invoice extraction, AI assistants trained on your own documents, predictive dashboards, lead scoring, and digitised SOPs.</span></li>
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>5-Phase Agile Delivery:</strong> Discover, Plan &amp; Design, Build in 2-week sprints, Test &amp; Launch, and ongoing Support with working demos every two weeks.</span></li>
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>Written Commitments:</strong> Fixed-scope proposal within 24 hours, no unapproved subcontracting, and 30–60 day post-launch support with 1-hour critical response.</span></li>
+            </ul>
+            <div class="solution-meta-chips">
+              <span class="solution-chip">2-Week Sprints</span>
+              <span class="solution-chip">AI Automation</span>
+              <span class="solution-chip">Zero Vendor Lock-In</span>
+            </div>
+            <div class="solution-card-actions">
+              <a href="https://custom-software.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Explore Custom Software <i class="fa-solid fa-arrow-up-right-from-square btn-icon"></i></a>
+              <a href="#contact" class="btn btn-secondary">Request Scoping Call</a>
+              <span class="solution-domain-note">custom-software.sannainnovations.com</span>
+            </div>
+          </article>
+
+          <!-- 2. Web Development -->
+          <article class="solution-detail-card animate-in in-view" id="web-development">
+            <div class="solution-card-top">
+              <div>
+                <span class="solution-card-eyebrow">Corporate, WordPress, E-Commerce &amp; Next.js</span>
+                <h3 class="solution-card-title">Web Development</h3>
+              </div>
+              <div class="solution-card-icon"><i class="fa-solid fa-globe"></i></div>
+            </div>
+            <p class="solution-card-lead">High-speed, conversion-focused, mobile-first websites engineered in Bengaluru — with Hi Papa Cloud hosting, SSL, business email, daily backups, and SEO handled under one roof.</p>
+            <ul class="solution-features-list">
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>Corporate &amp; Business Websites:</strong> Structured company websites showcasing services, proof, and clear contact details with lead forms and WhatsApp buttons.</span></li>
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>WordPress &amp; CMS Sites:</strong> Easy-to-manage platforms allowing your team to update pages, images, and blog posts without relying on a developer.</span></li>
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>E-Commerce Websites:</strong> Full catalogue, cart, checkout, GST invoicing, and order management on Shopify, WooCommerce, or custom builds.</span></li>
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>Next.js &amp; React Platforms:</strong> Server-rendered, fast, secure web platforms with custom APIs, CRM sync, redesigns, migrations, and Hi Papa Cloud SSD hosting.</span></li>
+            </ul>
+            <div class="solution-meta-chips">
+              <span class="solution-chip">Mobile-First &amp; SEO</span>
+              <span class="solution-chip">Hi Papa Cloud SSD</span>
+              <span class="solution-chip">GST E-Commerce</span>
+            </div>
+            <div class="solution-card-actions">
+              <a href="https://web-development.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Explore Web Development <i class="fa-solid fa-arrow-up-right-from-square btn-icon"></i></a>
+              <a href="website-design-bangalore" class="btn btn-secondary">Bangalore Web Proof</a>
+              <span class="solution-domain-note">web-development.sannainnovations.com</span>
+            </div>
+          </article>
+
+          <!-- 3. Web Application Development -->
+          <article class="solution-detail-card animate-in in-view" id="web-app">
+            <div class="solution-card-top">
+              <div>
+                <span class="solution-card-eyebrow">SaaS, Portals, PWAs &amp; Dashboards</span>
+                <h3 class="solution-card-title">Web Application Development</h3>
+              </div>
+              <div class="solution-card-icon"><i class="fa-solid fa-window-maximize"></i></div>
+            </div>
+            <p class="solution-card-lead">Secure, scalable browser-based applications replacing spreadsheets and email chains with one shared system — one login per role, live analytics, and zero-downtime updates, trusted across India, the USA, and the UAE.</p>
+            <ul class="solution-features-list">
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>Multi-Tenant SaaS Platforms:</strong> Isolated tenant data, subscription billing, admin consoles, and usage analytics built for growth.</span></li>
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>Customer, Dealer &amp; Employee Portals:</strong> Self-service portals managing orders, invoices, requests, documents, and multi-stage approvals.</span></li>
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>Role-Based Dashboards &amp; PWAs:</strong> Live charting on D3.js or Recharts, plus installable PWAs with offline access and push notifications using React, Next.js, or Vue.js.</span></li>
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>Startup MVPs, APIs &amp; AI Add-Ons:</strong> Documented REST APIs for payments, ERP, CRM &amp; WhatsApp, Docker/Kubernetes CI/CD, predictive dashboards, risk scoring, and chatbots.</span></li>
+            </ul>
+            <div class="solution-meta-chips">
+              <span class="solution-chip">RBAC Security</span>
+              <span class="solution-chip">Docker &amp; Kubernetes</span>
+              <span class="solution-chip">REST APIs &amp; PWAs</span>
+            </div>
+            <div class="solution-card-actions">
+              <a href="https://web-app.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Explore Web Applications <i class="fa-solid fa-arrow-up-right-from-square btn-icon"></i></a>
+              <a href="#contact" class="btn btn-secondary">Book Consultation</a>
+              <span class="solution-domain-note">web-app.sannainnovations.com</span>
+            </div>
+          </article>
+
+          <!-- 4. Mobile App Development -->
+          <article class="solution-detail-card animate-in in-view" id="mobile-app">
+            <div class="solution-card-top">
+              <div>
+                <span class="solution-card-eyebrow">Android, iOS, Flutter &amp; React Native</span>
+                <h3 class="solution-card-title">Mobile App Development</h3>
+              </div>
+              <div class="solution-card-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+            </div>
+            <p class="solution-card-lead">Android, iOS, and cross-platform apps built for real-world scale — from touch-tested UI/UX screen designs and real-device QA to Play Store and App Store submission published in your name.</p>
+            <ul class="solution-features-list">
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>Native Android &amp; iOS:</strong> Kotlin apps published on Google Play and Swift apps for iPhone and iPad published on the App Store.</span></li>
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>Flutter &amp; React Native:</strong> One shared codebase delivering Android and iOS experiences with near-native performance and faster rollout.</span></li>
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>Enterprise &amp; Field Service Apps:</strong> Sales, delivery, inspection, and service apps with offline data sync, encrypted local storage, and back-office ERP/CRM sync.</span></li>
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>Startup MVPs &amp; IoT Monitoring:</strong> Tight first releases for user testing, healthcare telemedicine, retail apps, and mobile monitoring extending 1,000+ sensor IoT dashboards.</span></li>
+            </ul>
+            <div class="solution-meta-chips">
+              <span class="solution-chip">Offline Field Sync</span>
+              <span class="solution-chip">Real-Device QA</span>
+              <span class="solution-chip">Store Launch</span>
+            </div>
+            <div class="solution-card-actions">
+              <a href="https://mobile-app.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Explore Mobile Apps <i class="fa-solid fa-arrow-up-right-from-square btn-icon"></i></a>
+              <a href="#contact" class="btn btn-secondary">Share Your App Idea</a>
+              <span class="solution-domain-note">mobile-app.sannainnovations.com</span>
+            </div>
+          </article>
+
+          <!-- 5. ERP Software Development -->
+          <article class="solution-detail-card animate-in in-view" id="erp">
+            <div class="solution-card-top">
+              <div>
+                <span class="solution-card-eyebrow">Custom ERP · ERPNext &amp; Odoo</span>
+                <h3 class="solution-card-title">ERP Software Development</h3>
+              </div>
+              <div class="solution-card-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+            </div>
+            <p class="solution-card-lead">One unified ledger from raw material to GST invoice. Choose bespoke custom ERP or open-source ERPNext and Odoo customisation — with clean migration from Tally, Zoho, or Excel verified against closing balances before cut-over.</p>
+            <ul class="solution-features-list">
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>Inventory &amp; Warehouse Management:</strong> Real-time stock levels, multi-warehouse transfers, batch tracking, and automated reorder alerts.</span></li>
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>Procurement &amp; GST Billing:</strong> Purchase requests, approvals, POs, vendor records, goods receipt, quotations, orders, GST invoices, and receivables.</span></li>
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>Finance, HR &amp; Payroll:</strong> Payables, receivables, multi-currency consolidation with Tally/Zoho Books links, plus attendance, leave, and statutory payroll compliance.</span></li>
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>Manufacturing &amp; Industry 4.0:</strong> BOM, MRP, production scheduling, job work, factory-floor IoT (1,000+ sensors), predictive maintenance AI, and computer-vision QA.</span></li>
+            </ul>
+            <div class="solution-meta-chips">
+              <span class="solution-chip">Tally &amp; Zoho Migration</span>
+              <span class="solution-chip">GST &amp; Multi-Currency</span>
+              <span class="solution-chip">ERPNext / Odoo</span>
+            </div>
+            <div class="solution-card-actions">
+              <a href="https://erp.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Explore ERP Software <i class="fa-solid fa-arrow-up-right-from-square btn-icon"></i></a>
+              <a href="#contact" class="btn btn-secondary">Request ERP Demo</a>
+              <span class="solution-domain-note">erp.sannainnovations.com</span>
+            </div>
+          </article>
+
+          <!-- 6. CRM Software Development -->
+          <article class="solution-detail-card animate-in in-view" id="crm">
+            <div class="solution-card-top">
+              <div>
+                <span class="solution-card-eyebrow">Sales CRM &amp; Field Service CRM</span>
+                <h3 class="solution-card-title">CRM Software Development</h3>
+              </div>
+              <div class="solution-card-icon"><i class="fa-solid fa-users-gear"></i></div>
+            </div>
+            <p class="solution-card-lead">Every lead, quote, and ledger in one client-owned CRM built around how you sell — proven on our live multi-tenant platform, SANNA CRM v2.4 Enterprise (astracrm.theastraai.com), with client pipelines and INR/USD financial ledgers.</p>
+            <ul class="solution-features-list">
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>Sales CRM &amp; Lead Capture:</strong> Capture enquiries from website forms, ads, WhatsApp, and calls into visual pipelines shaped to your exact sales stages.</span></li>
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>AI Lead Scoring &amp; Automation:</strong> Rank leads by likelihood to convert, trigger cold-lead alerts, automate WhatsApp/email follow-ups, quotations, forecasts &amp; reports.</span></li>
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>Field Service CRM:</strong> Work orders, ticketing, technician scheduling and dispatch, GPS route tracking, AMC contract renewals, SLA escalation alerts &amp; mobile app.</span></li>
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>System Integrations:</strong> Clean migration from legacy sheets and SaaS tools plus ERP, Tally, and telephony integrations without per-seat SaaS lock-in.</span></li>
+            </ul>
+            <div class="solution-meta-chips">
+              <span class="solution-chip">WhatsApp Automation</span>
+              <span class="solution-chip">AI Lead Scoring</span>
+              <span class="solution-chip">SANNA CRM v2.4</span>
+            </div>
+            <div class="solution-card-actions">
+              <a href="https://crm.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Explore CRM Software <i class="fa-solid fa-arrow-up-right-from-square btn-icon"></i></a>
+              <a href="#contact" class="btn btn-secondary">Plan Your CRM</a>
+              <span class="solution-domain-note">crm.sannainnovations.com</span>
+            </div>
+          </article>
+
+          <!-- 7. Graphic Design & Brand Systems (full width for balanced grid) -->
+          <article class="solution-detail-card wide animate-in in-view" id="graphic-design">
+            <div class="solution-card-top">
+              <div>
+                <span class="solution-card-eyebrow">Print, Packaging &amp; Digital Brand Systems</span>
+                <h3 class="solution-card-title">Graphic Design &amp; Brand Identity</h3>
+              </div>
+              <div class="solution-card-icon"><i class="fa-solid fa-pen-nib"></i></div>
+            </div>
+            <p class="solution-card-lead">Strategic visual identity and marketing creatives that carry seamlessly across print, packaging, websites, apps, and dashboards — delivered by the same Bengaluru team behind our 10-year anniversary 84-page Creative Portfolio, including a 60-page catalogue and 26-page corporate profile for Artikel Inox.</p>
+            <ul class="solution-features-list">
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>Logo Design &amp; Brand Identity:</strong> Distinctive marks built to stay crisp on signboards, packaging, and mobile screens, paired with colours, typography, and brand guideline manuals.</span></li>
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>Brochures, Catalogues &amp; Profiles:</strong> Print-ready and screen-ready corporate profiles, technical catalogues, sales decks, and company brochures.</span></li>
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>Packaging, Labels &amp; Print Collateral:</strong> Retail packaging, product labels, menu cards, and monthly retainers covering social posts, reels, festive campaigns, and ad creatives.</span></li>
+              <li><i class="fa-solid fa-check-circle"></i><span><strong>5-Step Design Process:</strong> Brief, Research &amp; 2–4 concepts, Review &amp; revise, Finalise print/digital files, and Guidelines &amp; rollout templates for your team.</span></li>
+            </ul>
+            <div class="solution-meta-chips">
+              <span class="solution-chip">84-Page Creative Portfolio</span>
+              <span class="solution-chip">Print-Ready &amp; Digital</span>
+              <span class="solution-chip">Monthly Retainers</span>
+            </div>
+            <div class="solution-card-actions">
+              <a href="https://graphic-design.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Explore Graphic Design <i class="fa-solid fa-arrow-up-right-from-square btn-icon"></i></a>
+              <a href="portfolio.html#branding" class="btn btn-secondary">View Brand Portfolio</a>
+              <span class="solution-domain-note">graphic-design.sannainnovations.com</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
     <!-- PROCESS SECTION -->
-    <section class="section dark-section">
+    <section class="section light-section">
       <div class="container">
         <div class="section-header text-center animate-in">
           <span class="section-tag">Our Process</span>
           <h2 class="section-title">From <span style="color: var(--color-accent);">Concept to Deployment</span></h2>
-          <p class="section-desc">A structured, transparent 5-phase delivery methodology refined across 500+ projects.</p>
+          <p class="section-desc">A structured, transparent 5-phase delivery methodology refined across government portals, enterprise platforms, and Bangalore commercial builds since 2015.</p>
         </div>
         <div class="process-line animate-in d2">
           <div class="process-step">
@@ -523,7 +965,7 @@
     </section>
 
     <!-- CERTIFICATIONS -->
-    <section class="section light-section">
+    <section class="section dark-section">
       <div class="container">
         <div class="section-header text-center animate-in">
           <span class="section-tag">Standards &amp; Certifications</span>
@@ -580,8 +1022,12 @@
               <label style="display: block; font-family: var(--font-heading); font-weight: 600; font-size: 0.9rem; margin-bottom: 8px; color: var(--color-charcoal);">Project Scope / Primary Goal</label>
               <select style="width: 100%; padding: 12px; background: #ffffff; border: 1px solid var(--color-border-light); border-radius: var(--border-radius-sm); color: var(--color-charcoal); outline: none; font-family: var(--font-body);">
                 <option>Custom Software Development</option>
-                <option>Enterprise Portal &amp; RBAC Dashboards</option>
-                <option>ERP / Inventory Orchestration</option>
+                <option>Web Development</option>
+                <option>Web Application Development</option>
+                <option>Mobile App Development</option>
+                <option>ERP Software Development</option>
+                <option>CRM Software Development</option>
+                <option>Graphic Design &amp; Brand Identity</option>
                 <option>Secure AES-256 Government Systems</option>
                 <option>Astra AI Suite Integration</option>
               </select>
@@ -660,10 +1106,10 @@
         <div class="footer-col animate-in d1">
           <h4>Ecosystem</h4>
           <ul class="footer-links">
-            <li><a href="solutions">Tech Solutions</a></li>
-            <li><a href="astra">Astra AI Suite</a></li>
-            <li><a href="hipapa">Hi Papa Cloud</a></li>
-            <li><a href="digital">Digital Growth</a></li>
+            <li><a href="solutions.html">Tech Solutions</a></li>
+            <li><a href="astra.html">Astra AI Suite</a></li>
+            <li><a href="hipapa.html">Hi Papa Cloud</a></li>
+            <li><a href="digital.html">Digital Growth</a></li>
           </ul>
         </div>
 
@@ -671,9 +1117,9 @@
         <div class="footer-col animate-in d2">
           <h4>Innovation &amp; Operations</h4>
           <ul class="footer-links">
-            <li><a href="lab">Innovation Lab</a></li>
-            <li><a href="services">Business Services</a></li>
-            <li><a href="industries">Industries Served</a></li>
+            <li><a href="lab.html">Innovation Lab</a></li>
+            <li><a href="services.html">Business Services</a></li>
+            <li><a href="industries.html">Industries Served</a></li>
           </ul>
         </div>
 
@@ -700,14 +1146,14 @@
 
       <!-- Footer Bottom -->
       <div class="footer-bottom animate-in">
-        <p>&copy; 2026 Sanna Innovations. All Rights Reserved. | <a href="admin/index.html">CMS Dashboard</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
+        <p>&copy; 2026 Sanna Innovations. All Rights Reserved. | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
         <div class="built-badge">BUILT IN INDIA. IMPACTING THE WORLD.</div>
       </div>
     </div>
   </footer>
 
   <!-- Scripts -->
-  <script src="js/global.js"></script>
+  <script src="js/global.js?v=20261219-1"></script>
   <script src="js/canvas-animations.js"></script>
 </body>
 </html>

@@ -99,6 +99,9 @@ const MIME_TYPES = {
 
 function serveStaticFile(req, res) {
   let urlPath = req.url.split('?')[0]; // strip query parameters
+  try {
+    urlPath = decodeURIComponent(urlPath);
+  } catch (e) {}
   
   if (urlPath === '/') {
     urlPath = '/index.html';
@@ -187,6 +190,54 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // POST /api/inquiry — Public Lead / Website Proposal Submission
+  if (parsedUrl === '/api/inquiry' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => {
+      body += chunk.toString();
+      if (body.length > 32768) {
+        res.writeHead(413, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ error: 'Payload too large' }));
+        req.destroy();
+      }
+    });
+    req.on('end', () => {
+      try {
+        const payload = JSON.parse(body || '{}');
+        if (!payload.name || !payload.email) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ error: 'Name and email are required.' }));
+          return;
+        }
+        const inquiriesFile = path.join(__dirname, 'data', 'inquiries.json');
+        let list = [];
+        if (fs.existsSync(inquiriesFile)) {
+          try { list = JSON.parse(fs.readFileSync(inquiriesFile, 'utf-8')); } catch (e) {}
+          if (!Array.isArray(list)) list = [];
+        }
+        const entry = {
+          id: crypto.randomBytes(6).toString('hex'),
+          source: String(payload.source || 'website').slice(0, 64),
+          name: String(payload.name || '').slice(0, 120),
+          company: String(payload.company || '').slice(0, 120),
+          phone: String(payload.phone || '').slice(0, 40),
+          email: String(payload.email || '').slice(0, 120),
+          projectType: String(payload.projectType || '').slice(0, 120),
+          notes: String(payload.notes || '').slice(0, 1000),
+          createdAt: new Date().toISOString()
+        };
+        list.unshift(entry);
+        fs.writeFileSync(inquiriesFile, JSON.stringify(list, null, 2), 'utf-8');
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ success: true, id: entry.id }));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ error: 'Invalid JSON payload' }));
+      }
+    });
+    return;
+  }
+
   // GET /api/all-data — Public Read-Only Endpoint for Frontends
   if (parsedUrl === '/api/all-data' && req.method === 'GET') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -210,7 +261,12 @@ const server = http.createServer((req, res) => {
           'seo': 'seo',
           'pricing': 'pricing'
         };
-        const table = tableMap[parts[0]] || parts[0];
+        const table = tableMap[parts[0]];
+        if (!table) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ error: 'Invalid table name.' }));
+          return;
+        }
         const id = parts[1] || null;
 
         // GET requests remain public for frontend reading
@@ -290,7 +346,12 @@ const server = http.createServer((req, res) => {
           'sanna_cms_pricing': 'pricing'
         };
 
-        const targetKey = keyMap[key] || key;
+        const targetKey = keyMap[key];
+        if (!targetKey) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ error: 'Invalid CMS key.' }));
+          return;
+        }
         db.setTable(targetKey, data);
 
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });

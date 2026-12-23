@@ -73,14 +73,38 @@ function setupMobileNav() {
     if (!menu.contains(e.target) && !toggle.contains(e.target)) {
       toggle.classList.remove('active');
       menu.classList.remove('active');
+      menu.querySelectorAll('.nav-item-dropdown.active').forEach(d => d.classList.remove('active'));
     }
   });
 
-  // Close menu when clicking a link
-  menu.querySelectorAll('.nav-link').forEach(link => {
+  // Mobile dropdown toggle (first tap expands submenu; second tap navigates)
+  menu.querySelectorAll('.nav-item-dropdown > .nav-link').forEach(link => {
+    link.addEventListener('click', (e) => {
+      if (window.innerWidth <= 1180) {
+        const parent = link.closest('.nav-item-dropdown');
+        if (parent && !parent.classList.contains('active')) {
+          e.preventDefault();
+          menu.querySelectorAll('.nav-item-dropdown.active').forEach(d => {
+            if (d !== parent) d.classList.remove('active');
+          });
+          parent.classList.add('active');
+          return;
+        }
+      }
+      toggle.classList.remove('active');
+      menu.classList.remove('active');
+    });
+  });
+
+  // Close menu when clicking regular links or dropdown items
+  menu.querySelectorAll('.nav-link, .nav-dropdown-link').forEach(link => {
+    if (link.closest('.nav-item-dropdown') && link.parentElement.classList.contains('nav-item-dropdown')) {
+      return;
+    }
     link.addEventListener('click', () => {
       toggle.classList.remove('active');
       menu.classList.remove('active');
+      menu.querySelectorAll('.nav-item-dropdown.active').forEach(d => d.classList.remove('active'));
     });
   });
 }
@@ -354,8 +378,9 @@ function setupActiveNavLink() {
 /* =========================================================================
    8. SCROLL INTERSECTION OBSERVER ANIMATIONS
    ========================================================================= */
-function setupScrollAnimations() {
-  const animEls = document.querySelectorAll('.animate-in, .animate-left, .animate-right, .animate-scale');
+function setupScrollAnimations(root) {
+  const container = root && root.querySelectorAll ? root : document;
+  const animEls = container.querySelectorAll('.animate-in, .animate-left, .animate-right, .animate-scale');
   if (animEls.length === 0) return;
 
   const observer = new IntersectionObserver((entries) => {
@@ -368,6 +393,7 @@ function setupScrollAnimations() {
 
   animEls.forEach(el => observer.observe(el));
 }
+window.setupScrollAnimations = setupScrollAnimations;
 
 /* =========================================================================
    9. STATS COUNTER ANIMATION
@@ -376,33 +402,14 @@ function setupCounters() {
   const counterEls = document.querySelectorAll('[data-counter]');
   if (counterEls.length === 0) return;
 
-  function runCounter(el) {
+  counterEls.forEach(el => {
     const target = parseInt(el.dataset.target, 10);
+    if (Number.isNaN(target)) return;
     const suffix = el.dataset.suffix || '';
     const prefix = el.dataset.prefix || '';
-    const duration = 2000;
-    const start = performance.now();
-
-    function tick(now) {
-      const elapsed = now - start;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = prefix + Math.round(eased * target).toLocaleString() + suffix;
-      if (progress < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-
-  const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting && !entry.target.dataset.done) {
-        entry.target.dataset.done = 'true';
-        runCounter(entry.target);
-      }
-    });
-  }, { threshold: 0.6 });
-
-  counterEls.forEach(el => counterObserver.observe(el));
+    el.textContent = prefix + target.toLocaleString() + suffix;
+    el.dataset.done = 'true';
+  });
 }
 
 /* =========================================================================
@@ -467,7 +474,7 @@ function setupAstraAIAssistant() {
     { keywords: ['flow', 'content', 'gpt', 'social', 'generate'], text: "<strong>Astra Flow</strong> is a 24/7 AI content engine. It auto-generates, optimizes, and schedules brand-aligned content across social channels, blogs, and marketing platforms with trained brand voice consistency." },
     { keywords: ['crm', 'sales', 'churn', 'lead', 'conversational'], text: "<strong>Astra CRM</strong> combines conversational sales AI, 93%+ accurate revenue forecasting, and predictive churn alerts to guide your sales team with real-time deal coaching." },
     { keywords: ['ads', 'advertising', 'budget', 'bidding', 'meta', 'google'], text: "<strong>Astra Ads</strong> automates campaign spend optimization, lookalike audience discovery, and cross-channel budget synchronization to maximize ROI." },
-    { keywords: ['contact', 'demo', 'book', 'consultation', 'pricing', 'cost'], text: "You can request a live product demo or speak directly with our Senior Technology Architects at <a href='solutions#contact' style='color:var(--color-accent);text-decoration:underline;'>solutions#contact</a> or email <strong>connect@sannainnovations.com</strong>!" },
+    { keywords: ['contact', 'demo', 'book', 'consultation', 'pricing', 'cost'], text: "You can request a live product demo or speak directly with our Senior Technology Architects at <a href='solutions.html#contact' style='color:var(--color-accent);text-decoration:underline;'>solutions.html#contact</a> or email <strong>connect@sannainnovations.com</strong>!" },
     { keywords: ['hipapa', 'cloud', 'hosting', 'server', 'ssl'], text: "<strong>Hi Papa Cloud</strong> provides enterprise-grade SSD cloud hosting, 99.99% uptime SLAs, daily automated backups, and 24/7 priority technical support." }
   ];
 

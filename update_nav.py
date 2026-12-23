@@ -15,7 +15,6 @@ NAV_LINKS = [
     ("industries",  "Industries"),
     ("blog",        "Blog"),
     ("portfolio",   "Portfolio"),
-    ("case-studies","Case Studies"),
 ]
 CTA = ("solutions#contact", "Architects")
 
@@ -32,7 +31,6 @@ PAGE_ACTIVE = {
     "blog.html":         "blog",
     "blog-post.html":    "blog",
     "portfolio.html":    "portfolio",
-    "case-studies.html": "case-studies",
 }
 
 def build_nav(active_href):

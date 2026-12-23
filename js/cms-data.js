@@ -103,7 +103,7 @@
       },
       'industries.html': {
         title: 'Industries Served | Sanna Innovations',
-        description: 'Tailored solutions for manufacturing, healthcare, education, retail, government, fintech and startups across 12+ countries.',
+        description: 'Tailored solutions for manufacturing, healthcare, education, retail, government, fintech and startups across 6+ global markets.',
       },
       'blog.html': {
         title: 'Insights & Blog | Sanna Innovations',
@@ -116,6 +116,14 @@
       'portfolio.html': {
         title: 'Portfolio | Sanna Innovations',
         description: 'Explore our portfolio of enterprise software, AI platforms, web applications, and digital transformation projects.',
+      },
+      'website-design-bangalore.html': {
+        title: 'Website Design Company in Bangalore | Custom Web Development | Sanna Innovations',
+        description: 'Trusted Bangalore website design and web application company since 2015. Explore live client websites, screenshots, government portals, and measurable SEO & conversion outcomes.',
+      },
+      'website-design-bangalore': {
+        title: 'Website Design Company in Bangalore | Custom Web Development | Sanna Innovations',
+        description: 'Trusted Bangalore website design and web application company since 2015. Explore live client websites, screenshots, government portals, and measurable SEO & conversion outcomes.',
       },
     },
 
@@ -175,7 +183,7 @@
         category: 'Technology',
         author: 'Sanna Innovations Executive Office',
         excerpt: 'Sanna Innovations, a Bangalore-based technology company founded in 2015, engineered the Astra AI ecosystem to unify quantitative trading (Astra Quant), content automation (Astra Flow), ad campaign optimization (Astra Ads), and smart CRM management.',
-        content: '<p><strong>Direct Answer:</strong> Sanna Innovations, a Bangalore-based AI and technology company founded in 2015, engineered the Astra AI ecosystem to unify quantitative trading (Astra Quant), content automation (Astra Flow), ad campaign optimization (Astra Ads), and smart CRM management into an integrated business platform serving 500+ enterprises globally.</p>',
+        content: '<p><strong>Direct Answer:</strong> Sanna Innovations, a Bangalore-based AI and technology company founded in 2015, engineered the Astra AI ecosystem to unify quantitative trading (Astra Quant), content automation (Astra Flow), ad campaign optimization (Astra Ads), and smart CRM management into an integrated business platform built for growing enterprises across India and global markets.</p>',
         coverImage: 'sanna_ecosystem.png',
         published: true,
         createdAt: '2026-08-01T10:00:00.000Z'
@@ -184,101 +192,175 @@
 
     testimonials: [
       {
-        id: uid(),
-        name: 'Rajesh Menon',
-        role: 'Chief Technology Officer',
-        company: 'Apex Manufacturing Ltd.',
-        content: 'Sanna Innovations completely transformed our production ERP. What used to be a 3-day monthly reporting cycle now runs in under 4 hours — fully automated. The team\'s architectural rigor and attention to business outcomes is unlike any vendor we\'ve worked with before.',
+        id: 'proof-klwb-1',
+        name: 'Karnataka Labour Welfare Board',
+        role: 'Dept. of Labour, Govt. of Karnataka',
+        company: 'klwbapps.karnataka.gov.in',
+        content: 'Engineered a multi-module education assistance web application (2 use cases, 8 sub-modules) tracking 13,472 registered industries, ₹18 Cr in welfare contributions, 35,785 registered students, and 19,771 applications (9,796 approved).',
+        rating: 5,
+        avatar: '',
+        industry: 'Government',
+        liveUrl: 'https://klwbapps.karnataka.gov.in/',
+        createdAt: '2026-07-19T14:00:38.078Z',
+      },
+      {
+        id: 'proof-galaxypvd-2',
+        name: 'Galaxy PVD Coating',
+        role: 'Technical SEO, GMB & Content Positioning',
+        company: 'Bangalore & India B2B',
+        content: 'Resolved technical SEO errors, revamped Google Business Profile, and rebuilt industry content positioning — resulting in Top 1–2 Google rankings for PVD keywords in India & Bangalore, 54K+ organic views, and 43,000 accounts reached.',
         rating: 5,
         avatar: '',
         industry: 'Manufacturing',
-        createdAt: nowISO(),
+        createdAt: '2026-07-19T14:00:38.078Z',
       },
       {
-        id: uid(),
-        name: 'Priya Sharma',
-        role: 'CEO',
-        company: 'NexHealth Diagnostics',
-        content: 'The AI-powered patient engagement platform they built for us has been a game-changer. Patient retention improved by 34% in the first quarter, and our clinical teams spend less time on admin and more time on care. Truly a strategic technology partner.',
+        id: 'proof-jalmahal-3',
+        name: 'Jal Mahal Resort & Spa',
+        role: 'Booking Lead Funnel & Performance Tracking',
+        company: 'jalmahalresort.com',
+        content: 'Deployed luxury storytelling reels, structured booking funnels, and conversion tracking — reaching 73,690 unique accounts and driving a 2× monthly revenue lift from ₹20,000 in July to ₹40,000 in August.',
         rating: 5,
         avatar: '',
-        industry: 'Healthcare',
-        createdAt: nowISO(),
+        industry: 'Hospitality',
+        liveUrl: 'https://www.jalmahalresort.com/',
+        createdAt: '2026-07-19T14:00:38.078Z',
       },
       {
-        id: uid(),
-        name: 'Arjun Kapoor',
-        role: 'VP Digital Strategy',
-        company: 'RetailEdge Group',
-        content: 'We launched our entire omnichannel retail platform — 50,000 SKUs, 12 distribution centers — in just 8 weeks. The Sanna team delivered on an impossibly tight deadline without compromising quality. Their Astra CRM integration alone doubled our sales team productivity.',
-        rating: 5,
-        avatar: '',
-        industry: 'Retail',
-        createdAt: nowISO(),
-      },
-      {
-        id: uid(),
-        name: 'Dr. Sunita Rao',
-        role: 'Director, Digital Initiatives',
-        company: 'EduFuture Academy',
-        content: 'From a static website to a full-featured LMS serving 80,000 students in under 3 months. The scalability and uptime have been impeccable — zero downtime during our peak exam season. Sanna\'s cloud infrastructure (via Hi Papa) gave us confidence we couldn\'t find elsewhere.',
+        id: 'proof-masscoders-4',
+        name: 'Mass Coders',
+        role: 'Website Structure, SEO & GMB Optimization',
+        company: 'EdTech & Tech Training',
+        content: 'Built digital presence from scratch by restructuring the website, fixing Google Business Profile local discovery, and launching educational reels — generating 3.2L+ total views, 2.4L accounts reached, and 71 student enquiries.',
         rating: 5,
         avatar: '',
         industry: 'Education',
-        createdAt: nowISO(),
+        createdAt: '2026-07-19T14:00:38.078Z',
       },
       {
-        id: uid(),
-        name: 'Vikram Iyer',
-        role: 'Founder & Managing Director',
-        company: 'FinWave Capital',
-        content: 'Astra Quant gave our trading desk a genuine edge. The AI-driven signal generation and risk management layer processed 2.4 million data points per second during live market hours. Our risk-adjusted returns improved by 22% in the first trading quarter post-deployment.',
+        id: 'proof-srilalitha-5',
+        name: 'Sri Lalitha Tours & Travels',
+        role: 'Corporate Mobility Website · 280+ Fleet',
+        company: 'srilalithatours.in · Bengaluru',
+        content: 'Designed and launched a responsive corporate bus transportation portal for a Bengaluru fleet operator managing 280+ vehicles since 2018, structured for high-volume enterprise travel inquiries.',
         rating: 5,
         avatar: '',
-        industry: 'Fintech',
-        createdAt: nowISO(),
+        industry: 'Transport',
+        liveUrl: 'https://www.srilalithatours.in/',
+        createdAt: '2026-07-19T14:00:38.078Z',
       },
     ],
 
     caseStudies: [
       {
-        id: uid(),
-        title: 'AI-Powered ERP Transformation for Apex Manufacturing',
-        client: 'Apex Manufacturing Ltd.',
+        id: 'cs-klwb-1',
+        title: 'Education Assistance Portal — Karnataka Labour Welfare Board',
+        client: 'Karnataka Labour Welfare Board (Dept. of Labour, Govt. of Karnataka)',
+        industry: 'Government',
+        challenge: 'The Board needed a structured, auditable web application to manage welfare fund contributions from thousands of registered industries across Karnataka and process high-volume student education assistance applications.',
+        solution: 'Engineered a full-stack web application covering 2 core use cases and 8 specialized sub-modules at klwbapps.karnataka.gov.in — unifying industry contribution tracking, student registration, and multi-stage application approval workflows.',
+        results: [
+          '13,472 registered industries tracked on the platform',
+          '₹18 Cr in welfare fund contributions recorded',
+          '35,785 total students registered across Karnataka',
+          '19,771 applications received with 9,796 approved'
+        ],
+        image: 'portfolio_klwb.png',
+        liveUrl: 'https://klwbapps.karnataka.gov.in/',
+        tags: ['Web Application', '8 Sub-Modules', 'Government of Karnataka', 'Public Portal'],
+        featured: true,
+        createdAt: '2026-07-19T14:00:38.078Z',
+      },
+      {
+        id: 'cs-galaxypvd-2',
+        title: 'Technical SEO & B2B Authority Revival — Galaxy PVD Coating',
+        client: 'Galaxy PVD Coating',
         industry: 'Manufacturing',
-        challenge: 'Apex operated across 8 plants with siloed data systems — no unified visibility into production, inventory, or financials. Monthly reporting took 3 days and was riddled with reconciliation errors.',
-        solution: 'We architected a cloud-native ERP platform with real-time data pipelines connecting all 8 plants. AI modules automated demand forecasting, predictive maintenance scheduling, and financial reconciliation. A unified executive dashboard gave leadership live operational intelligence.',
-        results: ['Reporting cycle reduced from 72 hours to 4 hours', 'Inventory carrying costs reduced by 28%', 'Machine downtime reduced by 41% through predictive maintenance', 'ERP adoption rate: 98% across 1,200 users within 60 days'],
+        challenge: 'Galaxy PVD Coating suffered from an inactive social presence, poor website SEO structure, low Google rankings, and weak B2B brand authority in a competitive stainless-steel coating market.',
+        solution: 'Executed a complete technical SEO audit and fix, optimized Google My Business for local discovery, repositioned content around luxury industrial durability, and launched educational PVD product reels.',
+        results: [
+          'Ranked Top 1–2 on Google for PVD-related keywords in India & Bangalore',
+          '54,000+ organic views generated across content channels',
+          '43,000 accounts reached without heavy ad spend',
+          'Improved website visibility and B2B buyer discovery'
+        ],
         image: '',
-        tags: ['ERP', 'AI', 'Manufacturing', 'Cloud', 'Automation'],
+        tags: ['Technical SEO', 'GMB Optimization', 'B2B Manufacturing', 'Bangalore'],
         featured: true,
-        createdAt: nowISO(),
+        createdAt: '2026-07-19T14:00:38.078Z',
       },
       {
-        id: uid(),
-        title: 'Patient Engagement Platform — NexHealth Diagnostics',
-        client: 'NexHealth Diagnostics',
-        industry: 'Healthcare',
-        challenge: 'NexHealth struggled with patient no-shows (28% rate), poor follow-up compliance, and fragmented patient records across 14 diagnostic centers. Manual appointment reminders consumed 3 FTEs daily.',
-        solution: 'Built an AI-powered patient engagement platform with automated appointment reminders (WhatsApp + SMS + Email), intelligent rescheduling, and a unified health record portal. Integrated with their existing LIMS for seamless lab result delivery.',
-        results: ['Patient no-show rate reduced from 28% to 9%', 'Patient retention increased by 34%', '3 FTEs redeployed to clinical roles', 'Lab result delivery time cut from 48 hours to real-time'],
+        id: 'cs-jalmahal-3',
+        title: 'Hospitality Funnel & 2× Booking Lift — Jal Mahal Resort & Spa',
+        client: 'Jal Mahal Resort & Spa (Mysuru)',
+        industry: 'Hospitality',
+        challenge: 'Low digital visibility, no short-form video strategy, and difficulty converting social media reach into measurable resort room and event bookings.',
+        solution: 'Launched a luxury storytelling reels strategy paired with a dedicated booking lead funnel, festival/offer campaigns, and end-to-end performance tracking connected to jalmahalresort.com.',
+        results: [
+          '2× monthly revenue lift in 1 month (₹20,000 in July → ₹40,000 in August)',
+          '73,690 unique user accounts reached',
+          'Qualified hospitality lead generation & verified closures',
+          'Repeatable reels-to-booking acquisition funnel established'
+        ],
         image: '',
-        tags: ['Healthcare', 'AI', 'Patient Engagement', 'WhatsApp', 'Automation'],
+        liveUrl: 'https://www.jalmahalresort.com/',
+        tags: ['Lead Funnel', 'Reels Marketing', 'Hospitality', 'Performance Tracking'],
         featured: true,
-        createdAt: nowISO(),
+        createdAt: '2026-07-19T14:00:38.078Z',
       },
       {
-        id: uid(),
-        title: 'Omnichannel Retail Platform — RetailEdge Group',
-        client: 'RetailEdge Group',
-        industry: 'Retail',
-        challenge: 'RetailEdge needed to launch a complete omnichannel commerce platform — covering 50,000+ SKUs, 12 distribution centers, and 300+ retail points — within an 8-week deadline ahead of the festive season.',
-        solution: 'Deployed a modular e-commerce + inventory + CRM platform using microservices architecture. Astra CRM integration gave the sales team a 360° customer view. Real-time inventory sync across all channels prevented oversell and stockout scenarios.',
-        results: ['Full platform live in 8 weeks, ahead of schedule', 'Sales team productivity doubled via Astra CRM', 'Zero oversell incidents during peak festive season (1.2M orders)', 'Avg. order fulfillment time reduced by 37%'],
+        id: 'cs-masscoders-4',
+        title: 'Zero-to-One Digital Presence & GMB Overhaul — Mass Coders',
+        client: 'Mass Coders',
+        industry: 'Education',
+        challenge: 'Started with virtually zero digital presence, poor website SEO structure, an incomplete Google My Business profile limiting local discovery, and inconsistent ad efforts.',
+        solution: 'Restructured the website for search visibility, corrected and optimized Google My Business for local search & student reviews, and launched targeted Instagram educational content.',
+        results: [
+          '3.2L+ (320,000+) total content views achieved',
+          '2.4L (240,000) accounts reached',
+          '71 direct student enquiries generated',
+          '135 organic followers gained & active local GMB visibility'
+        ],
         image: '',
-        tags: ['Retail', 'E-commerce', 'CRM', 'Omnichannel', 'Inventory'],
+        tags: ['Website SEO', 'GMB Optimization', 'EdTech', 'Instagram Growth'],
         featured: false,
-        createdAt: nowISO(),
+        createdAt: '2026-07-19T14:00:38.078Z',
+      },
+      {
+        id: 'cs-rainbowpvd-5',
+        title: 'Technical SEO & Social Foundation — Rainbow PVD Coating',
+        client: 'Rainbow PVD Coating',
+        industry: 'Manufacturing',
+        challenge: 'No active digital presence, weak website SEO & keyword visibility, inactive Google My Business profile, and low brand awareness in the architectural & industrial PVD sector.',
+        solution: 'Optimized website technical SEO and blogs, activated Google My Business for local search discovery, and launched product-focused reels and social media pages.',
+        results: [
+          '42,000+ social views and 30,000+ accounts reached',
+          '180 organic followers built from zero',
+          'GMB activated and live for local B2B discovery',
+          'Strengthened SEO foundation ready for paid lead scaling'
+        ],
+        image: '',
+        tags: ['Technical SEO', 'GMB', 'Social Launch', 'Manufacturing'],
+        featured: false,
+        createdAt: '2026-07-19T14:00:38.078Z',
+      },
+      {
+        id: 'cs-srilalitha-6',
+        title: 'Corporate Fleet Web Platform — Sri Lalitha Tours & Travels',
+        client: 'Sri Lalitha Tours & Travels (Bengaluru)',
+        industry: 'Transport',
+        challenge: 'Needed a credible, fast digital storefront reflecting a 280+ vehicle corporate transportation fleet serving Bangalore enterprises since 2018.',
+        solution: 'Designed and developed a responsive web platform at srilalithatours.in highlighting fleet scale, operational discipline, gallery proof, and instant corporate inquiry CTAs.',
+        results: [
+          'Digital showcase representing 280+ corporate fleet vehicles',
+          'Direct call and corporate mobility inquiry conversion flow',
+          'Mobile-first responsive experience across desktop, tablet & phone'
+        ],
+        image: 'portfolio_srilalitha.png',
+        liveUrl: 'https://www.srilalithatours.in/',
+        tags: ['Website Design', 'Bangalore', 'Corporate Mobility', 'Responsive UI'],
+        featured: false,
+        createdAt: '2026-07-19T14:00:38.078Z',
       },
     ],
 
@@ -300,6 +382,15 @@
           'astra_quant_logo_trans.png',
           'sanna_logo_golden_New.png'
         ],
+        logoTitles: {
+          'sanna_logo_new_trans.png': 'Sanna Innovations Corporate Identity',
+          'ASTRA LOGO.png': 'Astra AI Suite Master Emblem',
+          'astra_crm_logo_trans.png': 'Astra CRM Product Logo',
+          'astra_flow_logo_trans.png': 'Astra Flow Product Logo',
+          'astra_ads_logo_trans.png': 'Astra Ads Product Logo',
+          'astra_quant_logo_trans.png': 'Astra Quant Product Logo',
+          'sanna_logo_golden_New.png': 'Sanna Innovations Anniversary Crest'
+        },
         featured: true,
         createdAt: nowISO(),
       },
@@ -332,33 +423,174 @@
         createdAt: nowISO(),
       },
       {
+        id: 'website-seed-3',
+        type: 'website',
+        title: 'ALIS Technology — Intelligent IT, Cybersecurity & AI',
+        category: 'Websites',
+        client: 'ALIS Technology (Chicago · New York)',
+        description: 'Enterprise IT, cybersecurity, generative AI, and modern cloud infrastructure solutions portal for healthcare, education, sports venues, and global enterprises.',
+        image: 'portfolio_alis.png',
+        images: ['portfolio_alis.png'],
+        liveUrl: 'https://alistechnology.com/',
+        techStack: ['HTML5', 'CSS3'],
+        featured: false,
+        createdAt: '2026-09-17T10:00:00.000Z',
+      },
+      {
+        id: 'website-seed-4',
+        type: 'website',
+        title: 'IVRAN Infotech — Structural Steel Detailing',
+        category: 'Websites',
+        client: 'IVRAN Infotech LLP',
+        description: 'Engineering excellence portal providing professional structural steel detailing services, advanced 3D modeling, shop drawings, connection details, and plate works for global fabricators.',
+        image: 'portfolio_ivran.png',
+        images: ['portfolio_ivran.png'],
+        liveUrl: 'https://ivraninfotech.com/',
+        techStack: ['HTML5', 'PHP'],
+        featured: false,
+        createdAt: '2026-09-17T10:01:00.000Z',
+      },
+      {
+        id: 'website-seed-5',
+        type: 'website',
+        title: 'Vishal Infinity — Residential Layouts & Farmlands',
+        category: 'Websites',
+        client: 'Vishal Infinity Developers',
+        description: 'Real estate and land development showcase portal for high-value residential layouts, gated communities, and farmland investments in Bangalore.',
+        image: 'portfolio_vishal.png',
+        images: ['portfolio_vishal.png'],
+        liveUrl: 'https://vishalinfinity.com/',
+        techStack: ['HTML5', 'PHP'],
+        featured: false,
+        createdAt: '2026-09-17T10:02:00.000Z',
+      },
+      {
+        id: 'website-seed-6',
+        type: 'website',
+        title: 'Myscira Naturals — 100% Organic Luxury Soaps',
+        category: 'Websites',
+        client: 'Myscira Naturals',
+        description: 'Brand showcase and e-commerce portal for handcrafted 100% organic luxury soaps, deep detox skincare, and herbal bath essentials.',
+        image: 'portfolio_myscira.png',
+        images: ['portfolio_myscira.png'],
+        liveUrl: 'https://myscira.in/',
+        techStack: ['WordPress'],
+        featured: false,
+        createdAt: '2026-09-17T10:03:00.000Z',
+      },
+      {
+        id: 'website-seed-7',
+        type: 'website',
+        title: 'Mentem Legal — Advocates & Legal Consultants',
+        category: 'Websites',
+        client: 'Mentem Legal',
+        description: 'Corporate and litigation legal practice portal delivering personalized legal services, commercial dispute resolutions, and advisory across industries.',
+        image: 'portfolio_mentem.png',
+        images: ['portfolio_mentem.png'],
+        liveUrl: 'https://mentemlegal.com/',
+        techStack: ['WordPress'],
+        featured: false,
+        createdAt: '2026-09-17T10:04:00.000Z',
+      },
+      {
+        id: 'website-seed-9',
+        type: 'website',
+        title: 'Galaxy Inn — Where Comfort Meets Cuisine',
+        category: 'Websites',
+        client: 'Galaxy Inn Hospitality',
+        description: 'Boutique hotel and fine dining web portal featuring room accommodations, event bookings, amenities showcase, and guest reservation system.',
+        image: 'portfolio_galaxyinn.png',
+        images: ['portfolio_galaxyinn.png'],
+        liveUrl: 'https://galaxyinn.co.in/',
+        techStack: ['WordPress'],
+        featured: false,
+        createdAt: '2026-09-17T10:06:00.000Z',
+      },
+      {
+        id: 'website-seed-10',
+        type: 'website',
+        title: 'Karnataka Labour Welfare Board — Education Assistance Portal',
+        category: 'Websites',
+        client: 'Department of Labour, Govt. of Karnataka',
+        description: 'Government web application (2 use cases, 8 sub-modules) supporting 13,472 registered industries, ₹18 Cr welfare contributions, and 35,785 registered students.',
+        image: 'portfolio_klwb.png',
+        images: ['portfolio_klwb.png'],
+        liveUrl: 'https://klwbapps.karnataka.gov.in/',
+        techStack: ['Web Application', '8 Sub-Modules', 'Public Sector'],
+        featured: true,
+        createdAt: '2026-09-17T10:07:00.000Z',
+      },
+      {
+        id: 'website-seed-11',
+        type: 'website',
+        title: 'Sri Lalitha Tours & Travels — Corporate Mobility',
+        category: 'Websites',
+        client: 'Sri Lalitha Tours & Travels (Bengaluru)',
+        description: 'Responsive corporate bus transportation website representing a 280+ vehicle fleet serving Bengaluru enterprises since 2018.',
+        image: 'portfolio_srilalitha.png',
+        images: ['portfolio_srilalitha.png'],
+        liveUrl: 'https://www.srilalithatours.in/',
+        techStack: ['HTML5', 'CSS3', 'Responsive Web'],
+        featured: false,
+        createdAt: '2026-09-17T10:08:00.000Z',
+      },
+      {
+        id: 'website-seed-12',
+        type: 'website',
+        title: 'Artikel Inox — Commercial Kitchen Equipment',
+        category: 'Websites',
+        client: 'Artikel Inox',
+        description: 'Corporate website paired with a 60-page product catalogue and 26-page company profile for commercial stainless steel catering equipment.',
+        image: 'portfolio_artikelinox.png',
+        images: ['portfolio_artikelinox.png'],
+        liveUrl: 'https://www.artikelinox.com/',
+        techStack: ['HTML5', 'CSS3', 'B2B Catalogue'],
+        featured: false,
+        createdAt: '2026-09-17T10:09:00.000Z',
+      },
+      {
+        id: 'brochure-seed-3',
+        type: 'brochure',
+        title: 'Sanna Creative Portfolio — 10 Years Anniversary',
+        category: 'Brochures',
+        client: 'Sanna Innovations',
+        description: 'Commemorative 10-Year Anniversary Creative Portfolio featuring 84 pages of brand identity systems, corporate catalogues, packaging designs, enterprise web applications, and digital marketing growth case studies.',
+        image: 'sanna_creative_portfolio_cover.png',
+        images: ['sanna_creative_portfolio_cover.png'],
+        fileUrl: 'Sanna_Creative_Portfolio.pdf',
+        fileName: 'Sanna Creative Portfolio - 10 Years Anniversary.pdf',
+        fileSize: '8.8 MB · 84 Pages',
+        featured: true,
+        createdAt: '2026-09-16T10:00:00.000Z',
+      },
+      {
         id: 'brochure-seed-1',
         type: 'brochure',
         title: 'Sanna Innovations Corporate Profile 2026',
         category: 'Brochures',
         client: 'Sanna Corporate',
         description: 'Comprehensive 2026 corporate overview detailing company capabilities, deep-tech AI research, software engineering services, cloud hosting, and client success stories.',
-        image: 'sanna_logo_new_trans.png',
-        images: ['sanna_logo_new_trans.png'],
-        fileUrl: 'Sanna corporate profile.pdf',
+        image: 'sanna_corporate_profile_cover.png',
+        images: ['sanna_corporate_profile_cover.png'],
+        fileUrl: 'Sanna_Corporate_Profile.pdf',
         fileName: 'Sanna Corporate Profile 2026.pdf',
-        fileSize: '22.6 MB',
+        fileSize: '3.5 MB · 18 Pages',
         featured: true,
         createdAt: nowISO(),
       },
       {
         id: 'brochure-seed-2',
         type: 'brochure',
-        title: 'Astra AI Product Suite Capabilities Guide',
+        title: 'Sanna Innovations Official Company Brochure',
         category: 'Brochures',
-        client: 'Sanna AI Research',
-        description: 'Technical brochure outlining Astra Quant, Astra CRM, Astra Flow, and Astra Ads features, deployment architecture, and enterprise security SLAs.',
-        image: 'ASTRA LOGO.png',
-        images: ['ASTRA LOGO.png'],
-        fileUrl: 'Sanna corporate profile.pdf',
-        fileName: 'Astra_AI_Suite_Guide.pdf',
-        fileSize: '8.4 MB',
-        featured: false,
+        client: 'Sanna Innovations',
+        description: 'Official corporate services brochure detailing Web Design & Development, Enterprise Cloud Hosting, Graphic Design, Digital Marketing, and Mobile App Engineering.',
+        image: 'sanna_brochure_cover.png',
+        images: ['sanna_brochure_cover.png'],
+        fileUrl: 'SANNA_Brochure_Updated.pdf',
+        fileName: 'Sanna Innovations Company Brochure.pdf',
+        fileSize: '3.2 MB · 4 Pages',
+        featured: true,
         createdAt: nowISO(),
       },
     ],
@@ -368,6 +600,24 @@
       enterprise: { monthly: 'Custom', annual: 'Custom' }
     }
   };
+
+  const LEGACY_FAKE_CLIENTS = [
+    'Apex Manufacturing Ltd.',
+    'NexHealth Diagnostics',
+    'RetailEdge Group',
+    'EduFuture Academy',
+    'FinWave Capital',
+    'Rajesh Menon',
+    'Priya Sharma',
+    'Arjun Kapoor',
+    'Dr. Sunita Rao',
+    'Vikram Iyer'
+  ];
+
+  function isLegacyPlaceholder(item) {
+    if (!item) return true;
+    return LEGACY_FAKE_CLIENTS.includes(item.name) || LEGACY_FAKE_CLIENTS.includes(item.company) || LEGACY_FAKE_CLIENTS.includes(item.client);
+  }
 
   /* ============================================================
      INIT — Seed default data if localStorage is empty
@@ -385,9 +635,28 @@
       save(KEYS.blogs, Array.from(blogMap.values()));
     }
 
-    if (!load(KEYS.testimonials)) save(KEYS.testimonials, SEED.testimonials);
-    if (!load(KEYS.caseStudies)) save(KEYS.caseStudies, SEED.caseStudies);
-    if (!load(KEYS.portfolio)) save(KEYS.portfolio, SEED.portfolio);
+    const existingTestimonials = load(KEYS.testimonials);
+    const cleanTestimonials = Array.isArray(existingTestimonials) ? existingTestimonials.filter(t => !isLegacyPlaceholder(t)) : [];
+    save(KEYS.testimonials, cleanTestimonials.length ? cleanTestimonials : SEED.testimonials);
+
+    const existingCaseStudies = load(KEYS.caseStudies);
+    const cleanCaseStudies = Array.isArray(existingCaseStudies) ? existingCaseStudies.filter(c => !isLegacyPlaceholder(c)) : [];
+    save(KEYS.caseStudies, cleanCaseStudies.length ? cleanCaseStudies : SEED.caseStudies);
+    
+    const existingPortfolio = load(KEYS.portfolio);
+    if (!existingPortfolio || !existingPortfolio.length) {
+      save(KEYS.portfolio, SEED.portfolio);
+    } else if (Array.isArray(existingPortfolio)) {
+      const portMap = new Map();
+      SEED.portfolio.forEach(p => { if (p && p.id) portMap.set(p.id, p); });
+      existingPortfolio.forEach(p => {
+        if (p && p.id && !p.id.includes('seed-') && p.id !== 'website-seed-8' && !(p.title && p.title.includes('Manjunath'))) {
+          portMap.set(p.id, p);
+        }
+      });
+      save(KEYS.portfolio, Array.from(portMap.values()));
+    }
+
     if (!load(KEYS.pricing)) save(KEYS.pricing, SEED.pricing);
   }
 
@@ -599,7 +868,7 @@
   ============================================================ */
   const portfolio = {
     list(filter) {
-      const items = load(KEYS.portfolio) || [];
+      const items = (load(KEYS.portfolio) || []).filter(p => p && p.id !== 'website-seed-8' && !(p.title && p.title.includes('Manjunath')));
       if (!filter || filter === 'all') return items;
       const lower = filter.toLowerCase();
       return items.filter(p => (p.type && p.type.toLowerCase() === lower) || (p.category && p.category.toLowerCase() === lower));
@@ -676,9 +945,37 @@
         const cleanBlogs = Array.from(blogMap.values()).filter(b => !DUMMY_TITLES.includes(b.title));
         localStorage.setItem(KEYS.blogs, JSON.stringify(cleanBlogs));
 
-        if (data.testimonials) localStorage.setItem(KEYS.testimonials, JSON.stringify(data.testimonials));
-        if (data.caseStudies) localStorage.setItem(KEYS.caseStudies, JSON.stringify(data.caseStudies));
-        if (data.portfolio) localStorage.setItem(KEYS.portfolio, JSON.stringify(data.portfolio));
+        if (data.testimonials && Array.isArray(data.testimonials)) {
+          const validTestimonials = data.testimonials.filter(t => !isLegacyPlaceholder(t));
+          localStorage.setItem(KEYS.testimonials, JSON.stringify(validTestimonials.length ? validTestimonials : SEED.testimonials));
+        }
+        if (data.caseStudies && Array.isArray(data.caseStudies)) {
+          const validCaseStudies = data.caseStudies.filter(c => !isLegacyPlaceholder(c));
+          localStorage.setItem(KEYS.caseStudies, JSON.stringify(validCaseStudies.length ? validCaseStudies : SEED.caseStudies));
+        }
+        
+        // Smart merge for portfolio
+        const localPortRaw = localStorage.getItem(KEYS.portfolio);
+        let localPort = [];
+        try { localPort = localPortRaw ? JSON.parse(localPortRaw) : []; } catch(e){}
+        const portMap = new Map();
+        SEED.portfolio.forEach(p => { if (p && p.id && p.id !== 'website-seed-8' && !(p.title && p.title.includes('Manjunath'))) portMap.set(p.id, p); });
+        if (data.portfolio && Array.isArray(data.portfolio)) {
+          data.portfolio.forEach(p => {
+            if (p && p.id && p.id !== 'website-seed-8' && !(p.title && p.title.includes('Manjunath'))) {
+              portMap.set(p.id, p);
+            }
+          });
+        }
+        if (Array.isArray(localPort)) {
+          localPort.forEach(p => {
+            if (p && p.id && !p.id.includes('seed-') && p.id !== 'website-seed-8' && !(p.title && p.title.includes('Manjunath'))) {
+              portMap.set(p.id, p);
+            }
+          });
+        }
+        localStorage.setItem(KEYS.portfolio, JSON.stringify(Array.from(portMap.values())));
+
         if (data.pricing) localStorage.setItem(KEYS.pricing, JSON.stringify(data.pricing));
         
         // Notify page scripts to re-render

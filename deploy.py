@@ -22,7 +22,7 @@ EXCLUDE = {
     'deploy.tar.gz', 'deploy_html.tar.gz', 'deploy_nav.tar.gz',
     'test_images.html', 'deploy.sh', 'deploy.py', '__pycache__',
     '.agents', '.vscode', '.idea', 'update_html.py',
-    'old_about.html', 'package-lock.json', 'cms-data.json',
+    'old_about.html', 'package-lock.json',
     'data', 'sanna_cms_db.json'
 }
 
@@ -83,11 +83,18 @@ def upload_directory(sftp, local_path, remote_path, file_count=0):
         else:
             # Upload file
             try:
+                rel = os.path.relpath(local_item, LOCAL_DIR)
+                try:
+                    r_stat = sftp.stat(remote_item)
+                    l_stat = os.stat(local_item)
+                    if r_stat.st_size == l_stat.st_size and int(r_stat.st_mtime) >= int(l_stat.st_mtime):
+                        continue
+                except FileNotFoundError:
+                    pass
+
                 sftp.put(local_item, remote_item)
                 file_count += 1
-                rel = os.path.relpath(local_item, LOCAL_DIR)
-                if file_count % 20 == 0:
-                    print(f"    Uploaded {file_count} files... (latest: {rel})")
+                print(f"    Uploaded: {rel}")
             except Exception as e:
                 print(f"    [!] Failed to upload {local_item}: {e}")
 

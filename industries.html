@@ -1,23 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) for GA4 + Google Ads -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T8NW7LCK6N"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-T8NW7LCK6N');
+    gtag('config', 'AW-18362407543');
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/sanna-icon.png?v=20261210-2" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=20261210-2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261210-2" />
+  <link rel="shortcut icon" href="/favicon.ico?v=20261210-2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261210-2" />
   <title>Industries Served — Tailored Tech &amp; AI Solutions | Sanna Innovations</title>
-  <meta name="description" content="Sanna Innovations serves manufacturing, healthcare, education, retail, corporate, government, fintech, and startup sectors across 12+ countries with tailored AI solutions." />
+  <meta name="description" content="Sanna Innovations serves manufacturing, healthcare, education, retail, corporate, government, fintech, and startup sectors across 6+ global markets with tailored AI solutions." />
   <link rel="canonical" href="https://sannainnovations.com/industries.html" />
 
   <!-- Open Graph / Social Media -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Industries Served — Tailored Tech &amp; AI Solutions | Sanna Innovations">
-  <meta property="og:description" content="Tailored AI and technology solutions for 12+ global industries including manufacturing, healthcare, retail, fintech, and education.">
+  <meta property="og:description" content="Tailored AI and technology solutions for core global industry verticals across 6+ global markets including manufacturing, healthcare, retail, fintech, and education.">
   <meta property="og:url" content="https://sannainnovations.com/industries.html">
   <meta property="og:image" content="https://sannainnovations.com/sanna_logo_new_trans.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Industries Served | Sanna Innovations">
-  <meta name="twitter:description" content="Tailored enterprise technology solutions serving 12+ industries globally.">
+  <meta name="twitter:description" content="Tailored enterprise technology solutions serving 7 core industry verticals across 6+ global markets.">
   <meta name="twitter:image" content="https://sannainnovations.com/sanna_logo_new_trans.png">
 
   <!-- JSON-LD Schema Markup -->
@@ -34,7 +49,7 @@
           "name": "Sanna Innovations",
           "url": "https://sannainnovations.com"
         },
-        "description": "Tailored enterprise solutions for manufacturing, healthcare, education, retail, government, fintech, and startups across 12+ countries.",
+        "description": "Tailored enterprise solutions for manufacturing, healthcare, education, retail, government, fintech, and startups across 6+ global markets.",
         "areaServed": ["India", "UAE", "Singapore", "USA", "EU"]
       },
       {
@@ -50,7 +65,7 @@
   </script>
   
   <!-- CSS Stylesheets -->
-  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/global.css?v=20261219-1" />
   
   <!-- FontAwesome for Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -506,6 +521,9 @@
       .slider-header { flex-direction: column; align-items: flex-start; }
       .grid-4 { grid-template-columns: 1fr; }
     }
+    .industry-detail-panel.is-hidden-panel {
+      display: none;
+    }
   </style>
 </head>
 <body>
@@ -530,17 +548,27 @@
     </button>
     <ul class="nav-menu">
       <li><a href="/" class="nav-link">Home</a></li>
-      <li><a href="solutions" class="nav-link">Solutions</a></li>
-      <li><a href="astra" class="nav-link">Astra Suite</a></li>
-      <li><a href="hipapa" class="nav-link">Hi Papa</a></li>
-      <li><a href="digital" class="nav-link">Digital</a></li>
-      <li><a href="lab" class="nav-link">Lab</a></li>
-      <li><a href="services" class="nav-link">Services</a></li>
-      <li><a href="industries" class="nav-link active">Industries</a></li>
-      <li><a href="blog" class="nav-link">Blog</a></li>
-      <li><a href="portfolio" class="nav-link">Portfolio</a></li>
-      <li><a href="case-studies" class="nav-link">Case Studies</a></li>
-      <li><a href="solutions#contact" class="nav-cta">Architects</a></li>
+      <li class="nav-item-dropdown">
+        <a href="solutions.html" class="nav-link">Solutions <i class="fa-solid fa-chevron-down" style="font-size:0.65rem;margin-left:3px;"></i></a>
+        <ul class="nav-dropdown-menu">
+          <li class="nav-dropdown-item"><a href="https://custom-software.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-code"></i> Custom Software</a></li>
+          <li class="nav-dropdown-item"><a href="https://web-development.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-globe"></i> Web Development</a></li>
+          <li class="nav-dropdown-item"><a href="https://web-app.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-window-maximize"></i> Web Applications</a></li>
+          <li class="nav-dropdown-item"><a href="https://mobile-app.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-mobile-screen-button"></i> Mobile Apps</a></li>
+          <li class="nav-dropdown-item"><a href="https://erp.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-boxes-stacked"></i> ERP Software</a></li>
+          <li class="nav-dropdown-item"><a href="https://crm.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-users-gear"></i> CRM Software</a></li>
+          <li class="nav-dropdown-item"><a href="https://graphic-design.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-pen-nib"></i> Graphic Design</a></li>
+        </ul>
+      </li>
+      <li><a href="astra.html" class="nav-link">Astra Suite</a></li>
+      <li><a href="hipapa.html" class="nav-link">Hi Papa</a></li>
+      <li><a href="digital.html" class="nav-link">Digital</a></li>
+      <li><a href="lab.html" class="nav-link">Lab</a></li>
+      <li><a href="services.html" class="nav-link">Services</a></li>
+      <li><a href="industries.html" class="nav-link active">Industries</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+      <li><a href="solutions.html#contact" class="nav-cta">Architects</a></li>
     </ul>
   </header>
 
@@ -561,7 +589,7 @@
           <span class="tag tag-gold">🇮🇳 India</span>
           <span class="tag tag-crimson">🇦🇪 UAE</span>
           <span class="tag tag-blue">🌏 South East Asia</span>
-          <span class="tag tag-silver">🌍 12+ Countries</span>
+          <span class="tag tag-silver">🌍 6+ Global Markets</span>
         </div>
       </div>
 
@@ -710,72 +738,137 @@
 
         <!-- Slider Dots -->
         <div class="slider-nav" id="ind-slider-nav" role="tablist" aria-label="Industry navigation">
-          <div class="slider-dot active" role="tab" data-idx="0" aria-label="Manufacturing"></div>
-          <div class="slider-dot" role="tab" data-idx="1" aria-label="Healthcare"></div>
-          <div class="slider-dot" role="tab" data-idx="2" aria-label="Education"></div>
-          <div class="slider-dot" role="tab" data-idx="3" aria-label="Retail"></div>
-          <div class="slider-dot" role="tab" data-idx="4" aria-label="Corporate"></div>
-          <div class="slider-dot" role="tab" data-idx="5" aria-label="Government"></div>
-          <div class="slider-dot" role="tab" data-idx="6" aria-label="Startups"></div>
+          <button type="button" class="slider-dot active" role="tab" tabindex="0" aria-selected="true" aria-controls="panel-0" data-idx="0" aria-label="Manufacturing"></button>
+          <button type="button" class="slider-dot" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-1" data-idx="1" aria-label="Healthcare"></button>
+          <button type="button" class="slider-dot" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-2" data-idx="2" aria-label="Education"></button>
+          <button type="button" class="slider-dot" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-3" data-idx="3" aria-label="Retail & E-Commerce"></button>
+          <button type="button" class="slider-dot" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-4" data-idx="4" aria-label="Corporate"></button>
+          <button type="button" class="slider-dot" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-5" data-idx="5" aria-label="Government"></button>
+          <button type="button" class="slider-dot" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-6" data-idx="6" aria-label="Startups & SMEs"></button>
         </div>
 
-        <!-- Industry Detail Panel (updates on card click) -->
-        <div class="industry-detail-panel animate-in" id="industry-detail" aria-live="polite">
-          <div class="detail-left" style="--ind-accent-bg:rgba(var(--color-primary-dark-rgb), 0.04);">
-            <div class="detail-left-icon" id="det-icon">🏭</div>
-            <div class="detail-tagline" id="det-tag">INDUSTRY 4.0 READY</div>
-            <div class="detail-title" id="det-title">Manufacturing</div>
-            <p class="detail-desc" id="det-desc">Smart factories, predictive maintenance, and AI-powered quality control for the modern industrial enterprise.</p>
-            <div class="detail-kpis" id="det-kpis">
-              <span class="kpi-badge">↓ 32% Downtime Reduction</span>
-              <span class="kpi-badge">↑ 28% OEE Improvement</span>
-              <span class="kpi-badge">99.5% QA Accuracy</span>
-            </div>
-            <!-- KPI Progress Bars -->
-            <div class="det-progress" id="det-progress">
-              <div class="det-progress-row">
-                <div class="det-progress-label">Efficiency Gain <span>+32%</span></div>
-                <div class="det-bar-track"><div class="det-bar-fill" style="width:0" data-w="72%"></div></div>
-              </div>
-              <div class="det-progress-row">
-                <div class="det-progress-label">Cost Reduction <span>-28%</span></div>
-                <div class="det-bar-track"><div class="det-bar-fill" style="width:0" data-w="58%"></div></div>
-              </div>
-              <div class="det-progress-row">
-                <div class="det-progress-label">QA Accuracy <span>99.5%</span></div>
-                <div class="det-bar-track"><div class="det-bar-fill" style="width:0" data-w="90%"></div></div>
-              </div>
-            </div>
+        <!-- Industry Detail Panels (all 7 verticals pre-rendered in static HTML) -->
+        <div id="industry-detail-panels" aria-live="polite"><!-- INDUSTRIES_PANELS:START -->
+        <section class="industry-detail-panel animate-in in-view" id="panel-0" data-industry="Manufacturing">
+          <div class="detail-left" style="--ind-accent-bg:rgba(211, 47, 47, 0.04);">
+            <div class="detail-left-icon">🏭</div>
+            <div class="detail-tagline">INDUSTRY 4.0 READY</div>
+            <h3 class="detail-title">Manufacturing</h3>
+            <p class="detail-desc">Smart factories, predictive maintenance, and AI-powered quality control for the modern industrial enterprise.</p>
+            <div class="detail-kpis"><span class="kpi-badge">↓ 32% Downtime Reduction</span><span class="kpi-badge">↑ 28% OEE Improvement</span><span class="kpi-badge">99.5% QA Accuracy</span></div>
+            <div class="det-progress"><div class="det-progress-row"><div class="det-progress-label">Efficiency Gain <span>+32%</span></div><div class="det-bar-track"><div class="det-bar-fill" style="width:72%"></div></div></div><div class="det-progress-row"><div class="det-progress-label">Cost Reduction <span>-28%</span></div><div class="det-bar-track"><div class="det-bar-fill" style="width:58%"></div></div></div><div class="det-progress-row"><div class="det-progress-label">QA Accuracy <span>99.5%</span></div><div class="det-bar-track"><div class="det-bar-fill" style="width:90%"></div></div></div></div>
           </div>
           <div class="detail-right">
-            <div class="detail-solutions-title">Sanna Solutions for This Sector</div>
-            <div id="det-solutions">
-              <div class="detail-solution-item">
-                <span class="solution-bullet">◆</span>
-                <div><strong style="color:var(--color-charcoal);">Predictive Maintenance AI</strong> — Sensor-driven ML models that predict equipment failure 72 hours in advance, eliminating unplanned downtime</div>
-              </div>
-              <div class="detail-solution-item">
-                <span class="solution-bullet">◆</span>
-                <div><strong style="color:var(--color-charcoal);">Computer Vision Quality Control</strong> — Real-time defect detection on production lines with &gt;99.5% precision using edge AI cameras</div>
-              </div>
-              <div class="detail-solution-item">
-                <span class="solution-bullet">◆</span>
-                <div><strong style="color:var(--color-charcoal);">Smart Inventory &amp; Supply Chain ERP</strong> — Unified real-time tracking of raw materials, WIP, and finished goods with AI-driven demand forecasting</div>
-              </div>
-              <div class="detail-solution-item">
-                <span class="solution-bullet">◆</span>
-                <div><strong style="color:var(--color-charcoal);">IoT Factory Floor Monitoring</strong> — Dashboard connecting 1000+ sensors for real-time OEE, energy efficiency, and production KPI tracking</div>
-              </div>
-              <div class="detail-solution-item">
-                <span class="solution-bullet">◆</span>
-                <div><strong style="color:var(--color-charcoal);">Digital Twin Simulations</strong> — Virtual factory models for production optimization, capacity planning, and new product line validation</div>
-              </div>
-            </div>
+            <div class="detail-solutions-title">Sanna Solutions for Manufacturing</div>
+            <div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Predictive Maintenance AI</strong> — Sensor-driven ML models that predict equipment failure 72 hours in advance, eliminating unplanned downtime</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Computer Vision Quality Control</strong> — Real-time defect detection on production lines with &gt;99.5% precision using edge AI cameras</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Smart Inventory &amp; Supply Chain ERP</strong> — Unified real-time tracking of raw materials, WIP, and finished goods with AI-driven demand forecasting</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">IoT Factory Floor Monitoring</strong> — Dashboard connecting 1000+ sensors for real-time OEE, energy efficiency, and production KPI tracking</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Digital Twin Simulations</strong> — Virtual factory models for production optimization, capacity planning, and new product line validation</div></div></div>
             <div style="margin-top:25px;">
-              <a href="solutions#contact" class="btn btn-primary" id="ind-cta-btn">Get Industry proposal</a>
+              <a href="solutions.html#contact" class="btn btn-primary">Get Manufacturing Proposal</a>
             </div>
           </div>
-        </div>
+        </section>
+        <section class="industry-detail-panel animate-in in-view is-hidden-panel" id="panel-1" data-industry="Healthcare">
+          <div class="detail-left" style="--ind-accent-bg:rgba(211, 47, 47, 0.04);">
+            <div class="detail-left-icon">🏥</div>
+            <div class="detail-tagline">DIGITAL HEALTH INNOVATION</div>
+            <h3 class="detail-title">Healthcare</h3>
+            <p class="detail-desc">Patient management, AI diagnostics, and HIPAA-compliant health data systems for modern healthcare providers.</p>
+            <div class="detail-kpis"><span class="kpi-badge">3× Faster Diagnostics</span><span class="kpi-badge">45% Admin Cost Reduction</span><span class="kpi-badge">HIPAA Compliant</span></div>
+            <div class="det-progress"><div class="det-progress-row"><div class="det-progress-label">Diagnostic Speed <span>3×</span></div><div class="det-bar-track"><div class="det-bar-fill" style="width:85%"></div></div></div><div class="det-progress-row"><div class="det-progress-label">Admin Reduction <span>45%</span></div><div class="det-bar-track"><div class="det-bar-fill" style="width:65%"></div></div></div><div class="det-progress-row"><div class="det-progress-label">Compliance Score <span>100%</span></div><div class="det-bar-track"><div class="det-bar-fill" style="width:95%"></div></div></div></div>
+          </div>
+          <div class="detail-right">
+            <div class="detail-solutions-title">Sanna Solutions for Healthcare</div>
+            <div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Hospital Management Information System (HMIS)</strong> — End-to-end patient lifecycle management — from OPD scheduling to billing, discharge, and insurance claims</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">AI-Assisted Diagnostics</strong> — Deep learning models for radiology image analysis, pathology slide reading, and early disease detection</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Telemedicine Platform</strong> — HIPAA-compliant video consultations, e-prescriptions, and remote patient monitoring with wearable integration</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Healthcare Analytics Dashboard</strong> — Population health management, clinical outcome tracking, and resource utilization optimization for hospital administration</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Electronic Health Records (EHR)</strong> — HL7 FHIR-compliant interoperable patient records with AI-powered clinical decision support</div></div></div>
+            <div style="margin-top:25px;">
+              <a href="solutions.html#contact" class="btn btn-primary">Get Healthcare Proposal</a>
+            </div>
+          </div>
+        </section>
+        <section class="industry-detail-panel animate-in in-view is-hidden-panel" id="panel-2" data-industry="Education">
+          <div class="detail-left" style="--ind-accent-bg:rgba(211, 47, 47, 0.04);">
+            <div class="detail-left-icon">🎓</div>
+            <div class="detail-tagline">EDTECH TRANSFORMATION</div>
+            <h3 class="detail-title">Education</h3>
+            <p class="detail-desc">LMS platforms, AI adaptive learning, and institutional ERP solutions for modern educational institutions.</p>
+            <div class="detail-kpis"><span class="kpi-badge">2.8× Learning Outcomes</span><span class="kpi-badge">60% Admin Automation</span><span class="kpi-badge">40% Dropout Reduction</span></div>
+            <div class="det-progress"><div class="det-progress-row"><div class="det-progress-label">Learning Outcomes <span>2.8×</span></div><div class="det-bar-track"><div class="det-bar-fill" style="width:78%"></div></div></div><div class="det-progress-row"><div class="det-progress-label">Admin Automated <span>60%</span></div><div class="det-bar-track"><div class="det-bar-fill" style="width:60%"></div></div></div><div class="det-progress-row"><div class="det-progress-label">Dropout Reduced <span>40%</span></div><div class="det-bar-track"><div class="det-bar-fill" style="width:55%"></div></div></div></div>
+          </div>
+          <div class="detail-right">
+            <div class="detail-solutions-title">Sanna Solutions for Education</div>
+            <div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Learning Management System (LMS)</strong> — Scalable LMS supporting 100K+ concurrent learners with course authoring, assessments, and progress tracking</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">AI Adaptive Learning Engine</strong> — Personalized learning paths that adapt in real-time based on student performance, learning style, and pace</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Institution ERP</strong> — Unified management of admissions, attendance, fee collection, timetabling, and parent-teacher communication</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Student Analytics &amp; Early Warning System</strong> — ML models identifying at-risk students before dropout using engagement, performance, and behavioral signals</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Virtual Classroom &amp; Proctoring</strong> — Secure online examination platform with AI-based proctoring, plagiarism detection, and auto-grading</div></div></div>
+            <div style="margin-top:25px;">
+              <a href="solutions.html#contact" class="btn btn-primary">Get Education Proposal</a>
+            </div>
+          </div>
+        </section>
+        <section class="industry-detail-panel animate-in in-view is-hidden-panel" id="panel-3" data-industry="Retail &amp; E-Commerce">
+          <div class="detail-left" style="--ind-accent-bg:rgba(228, 37, 37, 0.04);">
+            <div class="detail-left-icon">🛒</div>
+            <div class="detail-tagline">OMNI-CHANNEL COMMERCE</div>
+            <h3 class="detail-title">Retail &amp; E-Commerce</h3>
+            <p class="detail-desc">Scalable commerce platforms, AI recommendations, and performance marketing for modern retailers.</p>
+            <div class="detail-kpis"><span class="kpi-badge">Omnichannel Web &amp; CRM</span><span class="kpi-badge">GA4 Conversion Tracking</span><span class="kpi-badge">Automated Lead Capture</span></div>
+            <div class="det-progress"><div class="det-progress-row"><div class="det-progress-label">Storefront Readiness <span>WooCommerce / Custom</span></div><div class="det-bar-track"><div class="det-bar-fill" style="width:88%"></div></div></div><div class="det-progress-row"><div class="det-progress-label">Attribution Stack <span>GA4 + Google Ads</span></div><div class="det-bar-track"><div class="det-bar-fill" style="width:92%"></div></div></div><div class="det-progress-row"><div class="det-progress-label">Inventory &amp; CRM <span>Astra CRM Sync</span></div><div class="det-bar-track"><div class="det-bar-fill" style="width:85%"></div></div></div></div>
+          </div>
+          <div class="detail-right">
+            <div class="detail-solutions-title">Sanna Solutions for Retail &amp; E-Commerce</div>
+            <div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Headless E-Commerce Platform</strong> — Lightning-fast, API-first commerce infrastructure supporting web, mobile, PWA, and social commerce simultaneously</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">AI Recommendation Engine</strong> — Collaborative filtering and deep learning models delivering hyper-personalized product recommendations at scale</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Omni-Channel Inventory Management</strong> — Real-time stock synchronization across all sales channels — online, offline, and marketplace</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Performance Marketing Suite</strong> — Google, Meta, and programmatic campaigns optimized by AI for maximum ROAS with automated bidding strategies</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Customer Loyalty &amp; Retention Platform</strong> — Astra CRM-powered churn prediction, personalized loyalty programs, and automated re-engagement campaigns</div></div></div>
+            <div style="margin-top:25px;">
+              <a href="solutions.html#contact" class="btn btn-primary">Get Retail &amp; E-Commerce Proposal</a>
+            </div>
+          </div>
+        </section>
+        <section class="industry-detail-panel animate-in in-view is-hidden-panel" id="panel-4" data-industry="Corporate">
+          <div class="detail-left" style="--ind-accent-bg:rgba(211, 47, 47, 0.04);">
+            <div class="detail-left-icon">🏢</div>
+            <div class="detail-tagline">ENTERPRISE-GRADE OPERATIONS</div>
+            <h3 class="detail-title">Corporate</h3>
+            <p class="detail-desc">Enterprise portals, HRMS, BI dashboards, and workflow automation for large-scale organizations.</p>
+            <div class="detail-kpis"><span class="kpi-badge">40% Productivity Gain</span><span class="kpi-badge">3.5× Data Visibility</span><span class="kpi-badge">60% Process Automation</span></div>
+            <div class="det-progress"><div class="det-progress-row"><div class="det-progress-label">Productivity Gain <span>40%</span></div><div class="det-bar-track"><div class="det-bar-fill" style="width:70%"></div></div></div><div class="det-progress-row"><div class="det-progress-label">Data Visibility <span>3.5×</span></div><div class="det-bar-track"><div class="det-bar-fill" style="width:75%"></div></div></div><div class="det-progress-row"><div class="det-progress-label">Process Automation <span>60%</span></div><div class="det-bar-track"><div class="det-bar-fill" style="width:60%"></div></div></div></div>
+          </div>
+          <div class="detail-right">
+            <div class="detail-solutions-title">Sanna Solutions for Corporate</div>
+            <div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Enterprise Employee Portal</strong> — Self-service HRMS portal with payroll, leave management, performance reviews, and L&amp;D integration</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Business Intelligence Dashboard</strong> — Real-time KPI monitoring with multi-source data aggregation, drill-down analytics, and executive reporting</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Workflow &amp; Process Automation</strong> — RPA and intelligent automation eliminating manual processes across procurement, approvals, and compliance</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Secure Collaboration Platform</strong> — Enterprise-grade intranet, document management, and communication tools with SSO and RBAC controls</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Vendor &amp; Procurement Management</strong> — End-to-end vendor lifecycle management with automated RFQ, contract management, and invoice processing</div></div></div>
+            <div style="margin-top:25px;">
+              <a href="solutions.html#contact" class="btn btn-primary">Get Corporate Proposal</a>
+            </div>
+          </div>
+        </section>
+        <section class="industry-detail-panel animate-in in-view is-hidden-panel" id="panel-5" data-industry="Government">
+          <div class="detail-left" style="--ind-accent-bg:rgba(211, 47, 47, 0.04);">
+            <div class="detail-left-icon">🏛️</div>
+            <div class="detail-tagline">DIGITAL PUBLIC SERVICES</div>
+            <h3 class="detail-title">Government</h3>
+            <p class="detail-desc">Secure e-governance platforms, citizen service portals, and compliance-first digital infrastructure.</p>
+            <div class="detail-kpis"><span class="kpi-badge">AES-256 Encrypted</span><span class="kpi-badge">TLS 1.3 Secured</span><span class="kpi-badge">Zero-Trust Architecture</span></div>
+            <div class="det-progress"><div class="det-progress-row"><div class="det-progress-label">Security Rating <span>100%</span></div><div class="det-bar-track"><div class="det-bar-fill" style="width:95%"></div></div></div><div class="det-progress-row"><div class="det-progress-label">Uptime SLA <span>99.9%</span></div><div class="det-bar-track"><div class="det-bar-fill" style="width:92%"></div></div></div><div class="det-progress-row"><div class="det-progress-label">Compliance Score <span>A+</span></div><div class="det-bar-track"><div class="det-bar-fill" style="width:88%"></div></div></div></div>
+          </div>
+          <div class="detail-right">
+            <div class="detail-solutions-title">Sanna Solutions for Government</div>
+            <div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Citizen Services Portal</strong> — Unified digital interface for G2C services — applications, status tracking, document issuance, and grievance redressal</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Secure e-Governance Infrastructure</strong> — AES-256 encrypted, zero-trust architecture platforms meeting NIC and CERT-In compliance standards</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Public Data Analytics Platform</strong> — Big data systems for population analytics, resource allocation optimization, and policy impact assessment</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Digital Payment &amp; Revenue Collection</strong> — PCI-DSS compliant payment gateways for tax collection, fee payments, and government revenue management</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Emergency Response &amp; Crisis Management</strong> — Real-time incident management systems for disaster response coordination and public safety operations</div></div></div>
+            <div style="margin-top:25px;">
+              <a href="solutions.html#contact" class="btn btn-primary">Get Government Proposal</a>
+            </div>
+          </div>
+        </section>
+        <section class="industry-detail-panel animate-in in-view is-hidden-panel" id="panel-6" data-industry="Startups &amp; SMEs">
+          <div class="detail-left" style="--ind-accent-bg:rgba(211, 47, 47, 0.04);">
+            <div class="detail-left-icon">🚀</div>
+            <div class="detail-tagline">LAUNCH &amp; SCALE FAST</div>
+            <h3 class="detail-title">Startups &amp; SMEs</h3>
+            <p class="detail-desc">MVP development, cloud setup, growth marketing, and branding — everything to go from idea to market.</p>
+            <div class="detail-kpis"><span class="kpi-badge">6-Week MVP Launch</span><span class="kpi-badge">10× Cost Efficiency</span><span class="kpi-badge">3× Faster Growth</span></div>
+            <div class="det-progress"><div class="det-progress-row"><div class="det-progress-label">Time to Market <span>6wk</span></div><div class="det-bar-track"><div class="det-bar-fill" style="width:88%"></div></div></div><div class="det-progress-row"><div class="det-progress-label">Cost Efficiency <span>10×</span></div><div class="det-bar-track"><div class="det-bar-fill" style="width:80%"></div></div></div><div class="det-progress-row"><div class="det-progress-label">Growth Rate <span>3×</span></div><div class="det-bar-track"><div class="det-bar-fill" style="width:70%"></div></div></div></div>
+          </div>
+          <div class="detail-right">
+            <div class="detail-solutions-title">Sanna Solutions for Startups &amp; SMEs</div>
+            <div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">MVP Development Sprint</strong> — 6-week rapid product development using agile methodology — from wireframes to production-deployed MVP with user testing</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Cloud Architecture &amp; Setup</strong> — Cost-optimized cloud infrastructure on AWS/GCP with auto-scaling, monitoring, and DevOps pipelines from day one</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Brand Identity &amp; Go-To-Market</strong> — Complete brand system creation, website development, and GTM strategy including SEO, content, and paid acquisition</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Growth Hacking &amp; Performance Marketing</strong> — Data-driven digital marketing campaigns with rapid A/B testing, conversion optimization, and channel scaling</div></div><div class="detail-solution-item"><span class="solution-bullet">◆</span><div><strong style="color:var(--color-charcoal);">Startup Tech Advisory</strong> — CTO-as-a-service, technology stack consultation, investor pitch preparation, and scaling roadmap development</div></div></div>
+            <div style="margin-top:25px;">
+              <a href="solutions.html#contact" class="btn btn-primary">Get Startups &amp; SMEs Proposal</a>
+            </div>
+          </div>
+        </section>
+        <!-- INDUSTRIES_PANELS:END --></div>
 
       </div><!-- /slider-section -->
     </section>
@@ -830,7 +923,7 @@
             <div style="font-size:2.2rem;margin-bottom:10px;">➕</div>
             <div style="font-family:var(--font-heading);font-weight:700;margin-bottom:5px;color:var(--color-primary-dark);">Your Industry</div>
             <div style="font-size:0.82rem;color:var(--color-gray);margin-bottom:15px;">We build tailored solutions for any vertical</div>
-            <a href="solutions#contact" class="btn btn-primary btn-sm" id="custom-ind-btn">Let's Talk</a>
+            <a href="solutions.html#contact" class="btn btn-primary btn-sm" id="custom-ind-btn">Let's Talk</a>
           </div>
 
         </div>
@@ -871,27 +964,27 @@
               </div>
             </div>
           </div>
-          <a href="solutions#contact" class="btn btn-primary btn-lg" style="margin-top:2rem;" id="global-cta-btn">
+          <a href="solutions.html#contact" class="btn btn-primary btn-lg" style="margin-top:2rem;" id="global-cta-btn">
             Start Your Journey
           </a>
         </div>
         <div class="animate-right">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:30px;">
             <div style="background:var(--glass-bg-light);border:1px solid var(--glass-border-light);border-radius:var(--border-radius-lg);padding:30px;text-align:center;box-shadow:var(--glass-shadow);">
-              <div class="stat-value" data-counter data-target="12" data-suffix="+">0+</div>
-              <div class="stat-label">Countries</div>
+              <div class="stat-value" data-counter data-target="6" data-suffix="+">6+</div>
+              <div class="stat-label">Global Markets</div>
             </div>
             <div style="background:var(--glass-bg-light);border:1px solid var(--glass-border-light);border-radius:var(--border-radius-lg);padding:30px;text-align:center;box-shadow:var(--glass-shadow);">
-              <div class="stat-value" data-counter data-target="7" data-suffix="">0</div>
+              <div class="stat-value" data-counter data-target="7" data-suffix="">7</div>
               <div class="stat-label">Industry Verticals</div>
             </div>
             <div style="background:var(--glass-bg-light);border:1px solid var(--glass-border-light);border-radius:var(--border-radius-lg);padding:30px;text-align:center;box-shadow:var(--glass-shadow);">
-              <div class="stat-value" data-counter data-target="500" data-suffix="+">0+</div>
-              <div class="stat-label">Projects Delivered</div>
+              <div class="stat-value">2015</div>
+              <div class="stat-label">Founded in Bengaluru</div>
             </div>
             <div style="background:var(--glass-bg-light);border:1px solid var(--glass-border-light);border-radius:var(--border-radius-lg);padding:30px;text-align:center;box-shadow:var(--glass-shadow);">
-              <div class="stat-value" data-counter data-target="97" data-suffix="%">0%</div>
-              <div class="stat-label">Client Retention</div>
+              <div class="stat-value">84p</div>
+              <div class="stat-label">Published Portfolio</div>
             </div>
           </div>
           <!-- Why Sanna pills -->
@@ -926,10 +1019,10 @@
         <div class="footer-col animate-in d1">
           <h4>Ecosystem</h4>
           <ul class="footer-links">
-            <li><a href="solutions">Tech Solutions</a></li>
-            <li><a href="astra">Astra AI Suite</a></li>
-            <li><a href="hipapa">Hi Papa Cloud</a></li>
-            <li><a href="digital">Digital Growth</a></li>
+            <li><a href="solutions.html">Tech Solutions</a></li>
+            <li><a href="astra.html">Astra AI Suite</a></li>
+            <li><a href="hipapa.html">Hi Papa Cloud</a></li>
+            <li><a href="digital.html">Digital Growth</a></li>
           </ul>
         </div>
 
@@ -937,9 +1030,9 @@
         <div class="footer-col animate-in d2">
           <h4>Innovation &amp; Operations</h4>
           <ul class="footer-links">
-            <li><a href="lab">Innovation Lab</a></li>
-            <li><a href="services">Business Services</a></li>
-            <li><a href="industries">Industries Served</a></li>
+            <li><a href="lab.html">Innovation Lab</a></li>
+            <li><a href="services.html">Business Services</a></li>
+            <li><a href="industries.html">Industries Served</a></li>
           </ul>
         </div>
 
@@ -967,7 +1060,7 @@
 
       <!-- Footer Bottom -->
       <div class="footer-bottom animate-in">
-        <p>&copy; 2026 Sanna Innovations. All Rights Reserved. | <a href="admin/index.html">CMS Dashboard</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
+        <p>&copy; 2026 Sanna Innovations. All Rights Reserved. | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
         <div class="built-badge">BUILT IN INDIA. IMPACTING THE WORLD.</div>
       </div>
     </div>
@@ -976,7 +1069,7 @@
   <!-- Scripts -->
   <script src="js/cms-data.js"></script>
   <script src="js/seo-injector.js"></script>
-  <script src="js/global.js"></script>
+  <script src="js/global.js?v=20261219-1"></script>
   <script src="js/canvas-animations.js"></script>
 
   <!-- ═══════════════════════════════════════
@@ -984,240 +1077,84 @@
        ═══════════════════════════════════════ -->
   <script>
   (function () {
-    'use strict';
-
-    var INDUSTRIES = [
-      {
-        icon: '🏭', tag: 'INDUSTRY 4.0 READY', title: 'Manufacturing',
-        desc: 'Smart factories, predictive maintenance, and AI-powered quality control for the modern industrial enterprise.',
-        kpis: ['↓ 32% Downtime Reduction', '↑ 28% OEE Improvement', '99.5% QA Accuracy'],
-        progress: [
-          { label: 'Efficiency Gain', val: '+32%', w: '72%' },
-          { label: 'Cost Reduction',  val: '-28%', w: '58%' },
-          { label: 'QA Accuracy',     val: '99.5%', w: '90%' }
-        ],
-        accent: 'rgba(211, 47, 47, 0.04)',
-        solutions: [
-          { title: 'Predictive Maintenance AI', desc: 'Sensor-driven ML models that predict equipment failure 72 hours in advance, eliminating unplanned downtime' },
-          { title: 'Computer Vision Quality Control', desc: 'Real-time defect detection on production lines with >99.5% precision using edge AI cameras' },
-          { title: 'Smart Inventory & Supply Chain ERP', desc: 'Unified real-time tracking of raw materials, WIP, and finished goods with AI-driven demand forecasting' },
-          { title: 'IoT Factory Floor Monitoring', desc: 'Dashboard connecting 1000+ sensors for real-time OEE, energy efficiency, and production KPI tracking' },
-          { title: 'Digital Twin Simulations', desc: 'Virtual factory models for production optimization, capacity planning, and new product line validation' }
-        ]
-      },
-      {
-        icon: '🏥', tag: 'DIGITAL HEALTH INNOVATION', title: 'Healthcare',
-        desc: 'Patient management, AI diagnostics, and HIPAA-compliant health data systems for modern healthcare providers.',
-        kpis: ['3× Faster Diagnostics', '45% Admin Cost Reduction', 'HIPAA Compliant'],
-        progress: [
-          { label: 'Diagnostic Speed', val: '3×',   w: '85%' },
-          { label: 'Admin Reduction',  val: '45%',  w: '65%' },
-          { label: 'Compliance Score', val: '100%', w: '95%' }
-        ],
-        accent: 'rgba(211, 47, 47, 0.04)',
-        solutions: [
-          { title: 'Hospital Management Information System (HMIS)', desc: 'End-to-end patient lifecycle management — from OPD scheduling to billing, discharge, and insurance claims' },
-          { title: 'AI-Assisted Diagnostics', desc: 'Deep learning models for radiology image analysis, pathology slide reading, and early disease detection' },
-          { title: 'Telemedicine Platform', desc: 'HIPAA-compliant video consultations, e-prescriptions, and remote patient monitoring with wearable integration' },
-          { title: 'Healthcare Analytics Dashboard', desc: 'Population health management, clinical outcome tracking, and resource utilization optimization for hospital administration' },
-          { title: 'Electronic Health Records (EHR)', desc: 'HL7 FHIR-compliant interoperable patient records with AI-powered clinical decision support' }
-        ]
-      },
-      {
-        icon: '🎓', tag: 'EDTECH TRANSFORMATION', title: 'Education',
-        desc: 'LMS platforms, AI adaptive learning, and institutional ERP solutions for modern educational institutions.',
-        kpis: ['2.8× Learning Outcomes', '60% Admin Automation', '40% Dropout Reduction'],
-        progress: [
-          { label: 'Learning Outcomes', val: '2.8×', w: '78%' },
-          { label: 'Admin Automated',   val: '60%',  w: '60%' },
-          { label: 'Dropout Reduced',   val: '40%',  w: '55%' }
-        ],
-        accent: 'rgba(211, 47, 47, 0.04)',
-        solutions: [
-          { title: 'Learning Management System (LMS)', desc: 'Scalable LMS supporting 100K+ concurrent learners with course authoring, assessments, and progress tracking' },
-          { title: 'AI Adaptive Learning Engine', desc: 'Personalized learning paths that adapt in real-time based on student performance, learning style, and pace' },
-          { title: 'Institution ERP', desc: 'Unified management of admissions, attendance, fee collection, timetabling, and parent-teacher communication' },
-          { title: 'Student Analytics & Early Warning System', desc: 'ML models identifying at-risk students before dropout using engagement, performance, and behavioral signals' },
-          { title: 'Virtual Classroom & Proctoring', desc: 'Secure online examination platform with AI-based proctoring, plagiarism detection, and auto-grading' }
-        ]
-      },
-      {
-        icon: '🛒', tag: 'OMNI-CHANNEL COMMERCE', title: 'Retail & E-Commerce',
-        desc: 'Scalable commerce platforms, AI recommendations, and performance marketing for modern retailers.',
-        kpis: ['↑ 38% Conversion Rate', '4.2× Marketing ROAS', '65% Cart Recovery'],
-        progress: [
-          { label: 'Conversion Rate', val: '+38%', w: '68%' },
-          { label: 'Marketing ROAS',  val: '4.2×', w: '82%' },
-          { label: 'Cart Recovery',   val: '65%',  w: '65%' }
-        ],
-        accent: 'rgba(228, 37, 37, 0.04)',
-        solutions: [
-          { title: 'Headless E-Commerce Platform', desc: 'Lightning-fast, API-first commerce infrastructure supporting web, mobile, PWA, and social commerce simultaneously' },
-          { title: 'AI Recommendation Engine', desc: 'Collaborative filtering and deep learning models delivering hyper-personalized product recommendations at scale' },
-          { title: 'Omni-Channel Inventory Management', desc: 'Real-time stock synchronization across all sales channels — online, offline, and marketplace' },
-          { title: 'Performance Marketing Suite', desc: 'Google, Meta, and programmatic campaigns optimized by AI for maximum ROAS with automated bidding strategies' },
-          { title: 'Customer Loyalty & Retention Platform', desc: 'Astra CRM-powered churn prediction, personalized loyalty programs, and automated re-engagement campaigns' }
-        ]
-      },
-      {
-        icon: '🏢', tag: 'ENTERPRISE-GRADE OPERATIONS', title: 'Corporate',
-        desc: 'Enterprise portals, HRMS, BI dashboards, and workflow automation for large-scale organizations.',
-        kpis: ['40% Productivity Gain', '3.5× Data Visibility', '60% Process Automation'],
-        progress: [
-          { label: 'Productivity Gain',   val: '40%',  w: '70%' },
-          { label: 'Data Visibility',     val: '3.5×', w: '75%' },
-          { label: 'Process Automation',  val: '60%',  w: '60%' }
-        ],
-        accent: 'rgba(211, 47, 47, 0.04)',
-        solutions: [
-          { title: 'Enterprise Employee Portal', desc: 'Self-service HRMS portal with payroll, leave management, performance reviews, and L&D integration' },
-          { title: 'Business Intelligence Dashboard', desc: 'Real-time KPI monitoring with multi-source data aggregation, drill-down analytics, and executive reporting' },
-          { title: 'Workflow & Process Automation', desc: 'RPA and intelligent automation eliminating manual processes across procurement, approvals, and compliance' },
-          { title: 'Secure Collaboration Platform', desc: 'Enterprise-grade intranet, document management, and communication tools with SSO and RBAC controls' },
-          { title: 'Vendor & Procurement Management', desc: 'End-to-end vendor lifecycle management with automated RFQ, contract management, and invoice processing' }
-        ]
-      },
-      {
-        icon: '🏛️', tag: 'DIGITAL PUBLIC SERVICES', title: 'Government',
-        desc: 'Secure e-governance platforms, citizen service portals, and compliance-first digital infrastructure.',
-        kpis: ['AES-256 Encrypted', 'TLS 1.3 Secured', 'Zero-Trust Architecture'],
-        progress: [
-          { label: 'Security Rating',  val: '100%', w: '95%' },
-          { label: 'Uptime SLA',       val: '99.9%',w: '92%' },
-          { label: 'Compliance Score', val: 'A+',   w: '88%' }
-        ],
-        accent: 'rgba(211, 47, 47, 0.04)',
-        solutions: [
-          { title: 'Citizen Services Portal', desc: 'Unified digital interface for G2C services — applications, status tracking, document issuance, and grievance redressal' },
-          { title: 'Secure e-Governance Infrastructure', desc: 'AES-256 encrypted, zero-trust architecture platforms meeting NIC and CERT-In compliance standards' },
-          { title: 'Public Data Analytics Platform', desc: 'Big data systems for population analytics, resource allocation optimization, and policy impact assessment' },
-          { title: 'Digital Payment & Revenue Collection', desc: 'PCI-DSS compliant payment gateways for tax collection, fee payments, and government revenue management' },
-          { title: 'Emergency Response & Crisis Management', desc: 'Real-time incident management systems for disaster response coordination and public safety operations' }
-        ]
-      },
-      {
-        icon: '🚀', tag: 'LAUNCH & SCALE FAST', title: 'Startups & SMEs',
-        desc: 'MVP development, cloud setup, growth marketing, and branding — everything to go from idea to market.',
-        kpis: ['6-Week MVP Launch', '10× Cost Efficiency', '3× Faster Growth'],
-        progress: [
-          { label: 'Time to Market', val: '6wk', w: '88%' },
-          { label: 'Cost Efficiency', val: '10×', w: '80%' },
-          { label: 'Growth Rate',    val: '3×',  w: '70%' }
-        ],
-        accent: 'rgba(211, 47, 47, 0.04)',
-        solutions: [
-          { title: 'MVP Development Sprint', desc: '6-week rapid product development using agile methodology — from wireframes to production-deployed MVP with user testing' },
-          { title: 'Cloud Architecture & Setup', desc: 'Cost-optimized cloud infrastructure on AWS/GCP with auto-scaling, monitoring, and DevOps pipelines from day one' },
-          { title: 'Brand Identity & Go-To-Market', desc: 'Complete brand system creation, website development, and GTM strategy including SEO, content, and paid acquisition' },
-          { title: 'Growth Hacking & Performance Marketing', desc: 'Data-driven digital marketing campaigns with rapid A/B testing, conversion optimization, and channel scaling' },
-          { title: 'Startup Tech Advisory', desc: 'CTO-as-a-service, technology stack consultation, investor pitch preparation, and scaling roadmap development' }
-        ]
-      }
-    ];
-
+    "use strict";
     var currentIdx = 0;
+    var panels = document.querySelectorAll("#industry-detail-panels .industry-detail-panel");
+    var totalPanels = panels.length || 7;
 
-    function updateDetail(idx) {
-      var ind = INDUSTRIES[idx];
-      if (!ind) return;
+    function updateDetail(idx, focusTab) {
+      if (idx < 0 || idx >= totalPanels) return;
       currentIdx = idx;
-
-      document.getElementById('det-icon').textContent  = ind.icon;
-      document.getElementById('det-tag').textContent   = ind.tag;
-      document.getElementById('det-title').textContent = ind.title;
-      document.getElementById('det-desc').textContent  = ind.desc;
-
-      // KPIs
-      var kpisEl = document.getElementById('det-kpis');
-      kpisEl.innerHTML = ind.kpis.map(function (k) {
-        return '<span class="kpi-badge">' + k + '</span>';
-      }).join('');
-
-      // KPI Progress Bars
-      var progEl = document.getElementById('det-progress');
-      if (progEl && ind.progress) {
-        progEl.innerHTML = ind.progress.map(function(p) {
-          return '<div class="det-progress-row">' +
-            '<div class="det-progress-label">' + p.label + ' <span>' + p.val + '</span></div>' +
-            '<div class="det-bar-track"><div class="det-bar-fill" style="width:0" data-w="' + p.w + '"></div></div>' +
-            '</div>';
-        }).join('');
-        // Animate bars after a short delay
-        setTimeout(function() {
-          progEl.querySelectorAll('.det-bar-fill').forEach(function(bar) {
-            bar.style.width = bar.getAttribute('data-w');
-          });
-        }, 80);
-      }
-
-      // Solutions
-      var solEl = document.getElementById('det-solutions');
-      solEl.innerHTML = ind.solutions.map(function (s) {
-        return '<div class="detail-solution-item">' +
-          '<span class="solution-bullet">◆</span>' +
-          '<div><strong style="color:var(--color-charcoal);">' + s.title + '</strong> — ' + s.desc + '</div>' +
-          '</div>';
-      }).join('');
-
-      // Accent bg
-      var leftEl = document.querySelector('.detail-left');
-      if (leftEl) leftEl.style.setProperty('--ind-accent-bg', ind.accent);
-
-      // Highlight active card
-      document.querySelectorAll('.industry-card').forEach(function (c) {
-        c.classList.remove('active-ind');
+      panels.forEach(function (panel, i) {
+        panel.classList.toggle("is-hidden-panel", i !== idx);
       });
-      var activeCard = document.getElementById('ind-card-' + idx);
-      if (activeCard) {
-        activeCard.classList.add('active-ind');
-      }
-
-      // Dots
-      document.querySelectorAll('#ind-slider-nav .slider-dot').forEach(function (d, i) {
-        d.classList.toggle('active', i === idx);
+      document.querySelectorAll(".industry-card").forEach(function (c, i) {
+        var isActive = (i === idx);
+        c.classList.toggle("active-ind", isActive);
+        c.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+      var dots = document.querySelectorAll("#ind-slider-nav .slider-dot");
+      dots.forEach(function (d, i) {
+        var isActive = (i === idx);
+        d.classList.toggle("active", isActive);
+        d.setAttribute("aria-selected", isActive ? "true" : "false");
+        d.setAttribute("tabindex", isActive ? "0" : "-1");
+        if (focusTab && isActive) d.focus();
       });
     }
 
-    // Card click
-    INDUSTRIES.forEach(function (_, i) {
-      var card = document.getElementById('ind-card-' + i);
-      if (card) {
-        card.addEventListener('click', function () { updateDetail(i); });
-      }
+    document.querySelectorAll(".industry-card").forEach(function (card, i) {
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+      card.addEventListener("click", function () { updateDetail(i); });
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          updateDetail(i);
+        }
+      });
     });
 
-    // Arrow buttons
-    var prevBtn = document.getElementById('slide-prev');
-    var nextBtn = document.getElementById('slide-next');
-    var track   = document.getElementById('industry-slider');
+    var prevBtn = document.getElementById("slide-prev");
+    var nextBtn = document.getElementById("slide-next");
+    var track = document.getElementById("industry-slider");
 
     if (prevBtn && track) {
-      prevBtn.addEventListener('click', function () {
-        var newIdx = (currentIdx - 1 + INDUSTRIES.length) % INDUSTRIES.length;
-        var items  = track.querySelectorAll('.h-slider-item');
-        if (items[newIdx]) track.scrollTo({ left: items[newIdx].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+      prevBtn.addEventListener("click", function () {
+        var newIdx = (currentIdx - 1 + totalPanels) % totalPanels;
+        var items = track.querySelectorAll(".h-slider-item");
+        if (items[newIdx]) track.scrollTo({ left: items[newIdx].offsetLeft - track.offsetLeft, behavior: "smooth" });
         updateDetail(newIdx);
       });
     }
     if (nextBtn && track) {
-      nextBtn.addEventListener('click', function () {
-        var newIdx = (currentIdx + 1) % INDUSTRIES.length;
-        var items  = track.querySelectorAll('.h-slider-item');
-        if (items[newIdx]) track.scrollTo({ left: items[newIdx].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+      nextBtn.addEventListener("click", function () {
+        var newIdx = (currentIdx + 1) % totalPanels;
+        var items = track.querySelectorAll(".h-slider-item");
+        if (items[newIdx]) track.scrollTo({ left: items[newIdx].offsetLeft - track.offsetLeft, behavior: "smooth" });
         updateDetail(newIdx);
       });
     }
 
-    // Dot nav
-    document.querySelectorAll('#ind-slider-nav .slider-dot').forEach(function (dot, i) {
-      dot.addEventListener('click', function () {
-        var items = track.querySelectorAll('.h-slider-item');
-        if (items[i]) track.scrollTo({ left: items[i].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+    var dotTabs = Array.from(document.querySelectorAll("#ind-slider-nav .slider-dot"));
+    dotTabs.forEach(function (dot, i) {
+      dot.addEventListener("click", function () {
+        var items = track ? track.querySelectorAll(".h-slider-item") : [];
+        if (items[i]) track.scrollTo({ left: items[i].offsetLeft - track.offsetLeft, behavior: "smooth" });
         updateDetail(i);
+      });
+      dot.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          updateDetail((i + 1) % dotTabs.length, true);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          updateDetail((i - 1 + dotTabs.length) % dotTabs.length, true);
+        }
       });
     });
 
-    // Init first card highlight
     updateDetail(0);
   })();
   </script>

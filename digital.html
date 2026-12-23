@@ -1,8 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) for GA4 + Google Ads -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T8NW7LCK6N"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-T8NW7LCK6N');
+    gtag('config', 'AW-18362407543');
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/sanna-icon.png?v=20261210-2" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=20261210-2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261210-2" />
+  <link rel="shortcut icon" href="/favicon.ico?v=20261210-2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261210-2" />
   <title>Digital Growth — Marketing, SEO &amp; Creative | Sanna Innovations</title>
   <meta name="description" content="Sanna Innovations Digital Growth — branding, performance marketing, SEO, social media, and creative design that drive measurable results." />
   <link rel="canonical" href="https://sannainnovations.com/digital.html" />
@@ -51,7 +66,7 @@
   </script>
   
   <!-- CSS Stylesheets -->
-  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/global.css?v=20261219-1" />
   
   <!-- FontAwesome for Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -290,17 +305,27 @@
     </button>
     <ul class="nav-menu">
       <li><a href="/" class="nav-link">Home</a></li>
-      <li><a href="solutions" class="nav-link">Solutions</a></li>
-      <li><a href="astra" class="nav-link">Astra Suite</a></li>
-      <li><a href="hipapa" class="nav-link">Hi Papa</a></li>
-      <li><a href="digital" class="nav-link active">Digital</a></li>
-      <li><a href="lab" class="nav-link">Lab</a></li>
-      <li><a href="services" class="nav-link">Services</a></li>
-      <li><a href="industries" class="nav-link">Industries</a></li>
-      <li><a href="blog" class="nav-link">Blog</a></li>
-      <li><a href="portfolio" class="nav-link">Portfolio</a></li>
-      <li><a href="case-studies" class="nav-link">Case Studies</a></li>
-      <li><a href="solutions#contact" class="nav-cta">Architects</a></li>
+      <li class="nav-item-dropdown">
+        <a href="solutions.html" class="nav-link">Solutions <i class="fa-solid fa-chevron-down" style="font-size:0.65rem;margin-left:3px;"></i></a>
+        <ul class="nav-dropdown-menu">
+          <li class="nav-dropdown-item"><a href="https://custom-software.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-code"></i> Custom Software</a></li>
+          <li class="nav-dropdown-item"><a href="https://web-development.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-globe"></i> Web Development</a></li>
+          <li class="nav-dropdown-item"><a href="https://web-app.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-window-maximize"></i> Web Applications</a></li>
+          <li class="nav-dropdown-item"><a href="https://mobile-app.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-mobile-screen-button"></i> Mobile Apps</a></li>
+          <li class="nav-dropdown-item"><a href="https://erp.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-boxes-stacked"></i> ERP Software</a></li>
+          <li class="nav-dropdown-item"><a href="https://crm.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-users-gear"></i> CRM Software</a></li>
+          <li class="nav-dropdown-item"><a href="https://graphic-design.sannainnovations.com" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link"><i class="fa-solid fa-pen-nib"></i> Graphic Design</a></li>
+        </ul>
+      </li>
+      <li><a href="astra.html" class="nav-link">Astra Suite</a></li>
+      <li><a href="hipapa.html" class="nav-link">Hi Papa</a></li>
+      <li><a href="digital.html" class="nav-link active">Digital</a></li>
+      <li><a href="lab.html" class="nav-link">Lab</a></li>
+      <li><a href="services.html" class="nav-link">Services</a></li>
+      <li><a href="industries.html" class="nav-link">Industries</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+      <li><a href="solutions.html#contact" class="nav-cta">Architects</a></li>
     </ul>
   </header>
 
@@ -324,15 +349,17 @@
 
   <!-- PAGE HEADER -->
   <header class="page-header" style="position:relative; padding:60px 2rem 40px; text-align:center;" aria-label="Digital Growth">
-    <div class="page-header-content">
+      <div class="page-header-content">
       <span class="section-tag animate-in">📈 Digital Growth</span>
       <h1 class="animate-in d1" style="margin-top:1rem;">
         From Invisible to <span style="color: var(--color-accent);">Unstoppable</span><br />Digital Presence
       </h1>
       <p class="animate-in d2" style="color:var(--color-gray);max-width:620px;margin:1.25rem auto 0;font-size:1.05rem;line-height:1.8;">
-        Comprehensive digital growth strategies crafted by creative strategists, performance marketers,
-        and data analysts — all under one Sanna roof.
+        Comprehensive website design, SEO, and performance marketing strategies crafted in Bengaluru — backed by verifiable client rankings, reach, and booking growth.
       </p>
+      <div style="margin-top:1.5rem;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="website-design-bangalore" class="btn btn-primary">Bangalore Website Design &amp; Proof</a>
+      </div>
     </div>
   </header>
 
@@ -391,8 +418,8 @@
                 <li>▸ Conversion Rate Optimization (CRO)</li>
               </ul>
               <div class="dg-card-metrics">
-                <span class="metric-chip crimson">Avg 4.2× ROAS</span>
-                <span class="metric-chip">Google Certified</span>
+                <span class="metric-chip crimson">Full-Funnel Attribution</span>
+                <span class="metric-chip">Google &amp; Meta Ads</span>
               </div>
             </div>
           </div>
@@ -416,7 +443,8 @@
                 <li>▸ Local SEO &amp; Google Business Profile</li>
               </ul>
               <div class="dg-card-metrics">
-                <span class="metric-chip blue">Avg 280% Traffic Increase</span>
+                <span class="metric-chip blue">Top 1–2 Rank Achieved (Galaxy PVD)</span>
+                <span class="metric-chip">Technical SEO &amp; GMB</span>
               </div>
             </div>
           </div>
@@ -481,31 +509,73 @@
             <p style="font-size:0.88rem;color:var(--color-gray);line-height:1.7;margin-bottom:1.5rem;">
               Get a free digital audit and growth roadmap tailored to your business goals and competitive landscape.
             </p>
-            <a href="solutions#contact" class="btn btn-primary" id="digital-cta-btn">Get Free Audit</a>
+            <a href="solutions.html#contact" class="btn btn-primary" id="digital-cta-btn">Get Free Audit</a>
           </div>
 
         </div>
       </div>
     </section>
 
-    <!-- RESULTS STRIP -->
+    <!-- VERIFIED GROWTH PROOF -->
+    <section class="section" style="background: var(--color-off-white); border-top: 1px solid var(--color-border-light);">
+      <div class="container">
+        <div class="section-header text-center animate-in">
+          <span class="section-tag">Documented Client Outcomes</span>
+          <h2 class="section-title">Real Campaigns. <span style="color: var(--color-accent);">Verifiable Growth.</span></h2>
+          <p class="section-desc">Published metrics from Sanna Innovations' client growth engagements across Bangalore and Mysuru.</p>
+        </div>
+        <div class="grid-3" style="gap: 1.5rem; display: grid; grid-template-columns: repeat(3, 1fr);">
+          <article class="glass-panel" style="padding: 26px; background: #fff;">
+            <div class="tag tag-blue">Technical SEO &amp; GMB</div>
+            <h3 style="font-family: var(--font-heading); font-size: 1.15rem; margin-bottom: 8px; color: var(--color-charcoal);">Galaxy PVD Coating</h3>
+            <p style="font-size: 0.88rem; color: var(--color-gray); line-height: 1.65; margin-bottom: 14px;">Fixed technical SEO errors, revamped GMB listing, and positioned luxury industrial content for India &amp; Bangalore discovery.</p>
+            <div class="dg-card-metrics">
+              <span class="metric-chip crimson">Top 1–2 Google Rank</span>
+              <span class="metric-chip">54K+ Organic Views</span>
+              <span class="metric-chip">43K Accounts Reached</span>
+            </div>
+          </article>
+          <article class="glass-panel" style="padding: 26px; background: #fff;">
+            <div class="tag tag-crimson">Funnel &amp; Reels Growth</div>
+            <h3 style="font-family: var(--font-heading); font-size: 1.15rem; margin-bottom: 8px; color: var(--color-charcoal);">Jal Mahal Resort &amp; Spa</h3>
+            <p style="font-size: 0.88rem; color: var(--color-gray); line-height: 1.65; margin-bottom: 14px;">Launched luxury storytelling reels, booking lead funnel, and conversion tracking at <a href="https://www.jalmahalresort.com/" target="_blank" rel="noopener noreferrer" style="color:var(--color-accent);font-weight:700;">jalmahalresort.com</a>.</p>
+            <div class="dg-card-metrics">
+              <span class="metric-chip crimson">2× Monthly Revenue (₹20K → ₹40K)</span>
+              <span class="metric-chip">73,690 Unique Reach</span>
+            </div>
+          </article>
+          <article class="glass-panel" style="padding: 26px; background: #fff;">
+            <div class="tag tag-gold">SEO + Local Discovery</div>
+            <h3 style="font-family: var(--font-heading); font-size: 1.15rem; margin-bottom: 8px; color: var(--color-charcoal);">Mass Coders</h3>
+            <p style="font-size: 0.88rem; color: var(--color-gray); line-height: 1.65; margin-bottom: 14px;">Improved website structure, optimized Google Business Profile for local search &amp; reviews, and scaled educational reels.</p>
+            <div class="dg-card-metrics">
+              <span class="metric-chip crimson">3.2L+ Total Views</span>
+              <span class="metric-chip">2.4L Reach</span>
+              <span class="metric-chip">71 Student Enquiries</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS STRIP (Static real values — zero-free SSR & crawler safe) -->
     <div class="results-strip">
       <div class="results-inner">
         <div class="animate-scale d1">
-          <div class="stat-value" data-counter data-target="4" data-suffix=".2×">0×</div>
-          <div class="stat-label">Average ROAS</div>
+          <div class="stat-value">Top 1–2</div>
+          <div class="stat-label">Google India &amp; BLR Rank (Galaxy PVD)</div>
         </div>
         <div class="animate-scale d2">
-          <div class="stat-value" data-counter data-target="280" data-suffix="%">0%</div>
-          <div class="stat-label">Avg SEO Traffic Lift</div>
+          <div class="stat-value">2× Lift</div>
+          <div class="stat-label">1-Month Booking Revenue (Jal Mahal)</div>
         </div>
         <div class="animate-scale d3">
-          <div class="stat-value" data-counter data-target="150" data-suffix="+">0+</div>
-          <div class="stat-label">Brands Transformed</div>
+          <div class="stat-value">3.2L+</div>
+          <div class="stat-label">Organic Campaign Views (Mass Coders)</div>
         </div>
         <div class="animate-scale d4">
-          <div class="stat-value" data-counter data-target="48" data-suffix="h">0h</div>
-          <div class="stat-label">Strategy Delivery SLA</div>
+          <div class="stat-value">73,690</div>
+          <div class="stat-label">Unique Accounts Reached (Jal Mahal)</div>
         </div>
       </div>
     </div>
@@ -526,10 +596,10 @@
         <div class="footer-col animate-in d1">
           <h4>Ecosystem</h4>
           <ul class="footer-links">
-            <li><a href="solutions">Tech Solutions</a></li>
-            <li><a href="astra">Astra AI Suite</a></li>
-            <li><a href="hipapa">Hi Papa Cloud</a></li>
-            <li><a href="digital">Digital Growth</a></li>
+            <li><a href="solutions.html">Tech Solutions</a></li>
+            <li><a href="astra.html">Astra AI Suite</a></li>
+            <li><a href="hipapa.html">Hi Papa Cloud</a></li>
+            <li><a href="digital.html">Digital Growth</a></li>
           </ul>
         </div>
 
@@ -537,9 +607,9 @@
         <div class="footer-col animate-in d2">
           <h4>Innovation &amp; Operations</h4>
           <ul class="footer-links">
-            <li><a href="lab">Innovation Lab</a></li>
-            <li><a href="services">Business Services</a></li>
-            <li><a href="industries">Industries Served</a></li>
+            <li><a href="lab.html">Innovation Lab</a></li>
+            <li><a href="services.html">Business Services</a></li>
+            <li><a href="industries.html">Industries Served</a></li>
           </ul>
         </div>
 
@@ -567,7 +637,7 @@
 
       <!-- Footer Bottom -->
       <div class="footer-bottom animate-in">
-        <p>&copy; 2026 Sanna Innovations. All Rights Reserved. | <a href="admin/index.html">CMS Dashboard</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
+        <p>&copy; 2026 Sanna Innovations. All Rights Reserved. | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
         <div class="built-badge">BUILT IN INDIA. IMPACTING THE WORLD.</div>
       </div>
     </div>
@@ -576,7 +646,7 @@
   <!-- Scripts -->
   <script src="js/cms-data.js"></script>
   <script src="js/seo-injector.js"></script>
-  <script src="js/global.js"></script>
+  <script src="js/global.js?v=20261219-1"></script>
   <script src="js/canvas-animations.js"></script>
 </body>
 </html>
