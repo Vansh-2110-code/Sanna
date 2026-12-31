@@ -19,20 +19,20 @@
   <link rel="shortcut icon" href="/favicon.ico?v=20261210-2" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261210-2" />
   <title>Astra AI Suite — Enterprise AI Platforms | Sanna Innovations</title>
-  <meta name="description" content="Astra AI is an enterprise AI suite built by Sanna Innovations featuring Astra Flow (content automation), Astra Quant (algorithmic trading), Astra Ads (ad optimization), and Astra CRM." />
+  <meta name="description" content="Astra AI is an enterprise AI suite built by Sanna Innovations featuring Astra Quant, Astra Flow, Astra CRM, Astra Ads, Astra Linkora (SEO & backlink AI), and Astra Leads (B2B lead discovery & outreach)." />
   <link rel="canonical" href="https://sannainnovations.com/astra.html" />
 
   <!-- Open Graph / Social Media -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Astra AI Suite — Enterprise AI Platforms | Sanna Innovations">
-  <meta property="og:description" content="Astra AI Suite includes Astra Flow, Astra Quant, Astra Ads, and Astra CRM developed by Sanna Innovations in Bangalore.">
+  <meta property="og:description" content="Astra AI Suite includes Astra Quant, Astra Flow, Astra CRM, Astra Ads, Astra Linkora, and Astra Leads developed by Sanna Innovations in Bangalore.">
   <meta property="og:url" content="https://sannainnovations.com/astra.html">
   <meta property="og:image" content="https://sannainnovations.com/ASTRA%20LOGO.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Astra AI Suite — Enterprise AI Platforms | Sanna Innovations">
-  <meta name="twitter:description" content="Four AI-powered enterprise platforms for content automation, trading algorithms, ad management, and CRM.">
+  <meta name="twitter:description" content="Six AI-powered enterprise platforms for quantitative trading, content automation, sales CRM, ad management, SEO backlinks, and B2B lead outreach.">
   <meta name="twitter:image" content="https://sannainnovations.com/ASTRA%20LOGO.png">
 
   <!-- JSON-LD Schema Markup -->
@@ -46,7 +46,7 @@
         "name": "Astra AI Suite",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
-        "description": "Suite of four AI-powered enterprise platforms: Astra Flow, Astra Quant, Astra Ads, and Astra CRM.",
+        "description": "Suite of six AI-powered enterprise platforms: Astra Quant, Astra Flow, Astra CRM, Astra Ads, Astra Linkora, and Astra Leads.",
         "url": "https://theastraai.com",
         "creator": {
           "@type": "Organization",
@@ -54,10 +54,12 @@
           "url": "https://sannainnovations.com"
         },
         "featureList": [
-          "AI Content Generation & Smart Scheduling",
           "Quantitative Trading & Risk Engine",
+          "AI Content Generation & Smart Scheduling",
+          "Predictive Lead Scoring CRM",
           "Ad Campaign Optimization",
-          "Predictive Lead Scoring CRM"
+          "AI SEO & Backlink Monitoring (Astra Linkora)",
+          "AI B2B Lead Discovery & 5-Channel Outreach (Astra Leads)"
         ]
       },
       {
@@ -77,7 +79,7 @@
             "name": "What is Astra AI?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Astra AI is a suite of four AI-powered business platforms developed by Sanna Innovations: Astra Flow (content automation), Astra Quant (algorithmic trading), Astra Ads (ad campaign management), and Astra CRM (customer relationship management)."
+              "text": "Astra AI is a suite of six AI-powered business platforms developed by Sanna Innovations: Astra Quant (algorithmic trading), Astra Flow (content automation), Astra CRM (customer relationship management), Astra Ads (ad campaign management), Astra Linkora (SEO & backlink management), and Astra Leads (B2B lead discovery, scoring & 5-channel outreach)."
             }
           },
           {
@@ -102,6 +104,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Astra Quant uses RandomForest + Reinforcement Learning algorithms with dynamic stop-loss mechanisms and runs on dedicated VPS infrastructure for 24/7 institutional-grade security."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does Astra Linkora do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Astra Linkora is an AI-powered SEO and backlink management platform that verifies domains via DNS TXT or Google Search Console, monitors live and dropped backlinks, analyzes competitor link profiles, and automates outreach campaigns."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Astra Leads automate B2B outreach?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Astra Leads discovers B2B prospects, runs automated background research with 0–100 AI lead scoring, drafts personalized messages across 5 channels (Email, WhatsApp, Calls, Social DMs, and Contact Forms), and executes autopilot campaigns from a unified workspace."
             }
           }
         ]
@@ -157,10 +175,13 @@
     .d1 { transition-delay: 0.1s !important; }
     .d2 { transition-delay: 0.2s !important; }
     .d3 { transition-delay: 0.3s !important; }
+    .d4 { transition-delay: 0.1s !important; }
+    .d5 { transition-delay: 0.2s !important; }
+    .d6 { transition-delay: 0.3s !important; }
 
     .ai-hero {
       position: relative;
-      padding: 160px 2rem 80px;
+      padding: 150px 2rem 80px;
       text-align: center;
       background: radial-gradient(ellipse at 50% 60%, rgba(112,4,4,0.1) 0%, rgba(228,37,37,0.06) 40%, transparent 70%),
                   radial-gradient(circle at bottom left, var(--color-primary-light) 0%, #e2e4e8 100%);
@@ -177,13 +198,41 @@
       );
       pointer-events: none;
     }
-    .astra-logo-mark {
-      width: 90px; height: 90px;
-      margin: 0 auto 1.5rem;
+    .astra-logo-badge {
+      width: 168px;
+      height: 168px;
+      margin: 0 auto 1.75rem;
       border-radius: 50%;
+      background: #ffffff;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(var(--color-primary-dark-rgb), 0.14);
+      box-shadow: 0 12px 36px rgba(var(--color-primary-dark-rgb), 0.22), 0 0 0 6px rgba(255, 255, 255, 0.55);
+      box-sizing: border-box;
+    }
+    .astra-logo-mark {
+      width: 100%;
+      height: 100%;
       display: block;
-      box-shadow: 0 0 30px rgba(var(--color-primary-dark-rgb),0.4);
       object-fit: contain;
+    }
+
+    .astra-products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    @media (max-width: 1080px) {
+      .astra-products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 680px) {
+      .astra-products-grid {
+        grid-template-columns: 1fr;
+      }
     }
     
     /* Product cards visual areas */
@@ -253,9 +302,9 @@
       border: 1px solid var(--color-border-light);
     }
     .compare-table th, .compare-table td {
-      padding: 1.1rem 1.4rem;
+      padding: 0.95rem 1.05rem;
       text-align: left;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       border-bottom: 1px solid rgba(169, 20, 20, 0.08);
     }
     .compare-table th {
@@ -384,14 +433,16 @@
 
   <!-- HERO -->
   <header class="ai-hero" aria-label="AI-Powered Suite — Astra">
-    <img src="astra_logo_cropped.png" alt="Astra Suite Logo" class="astra-logo-mark">
+    <div class="astra-logo-badge animate-scale">
+      <img src="astra_logo_cropped.png" alt="Astra Suite Logo" class="astra-logo-mark">
+    </div>
     <span class="section-tag animate-in">🧠 AI-Powered Suite</span>
     <h1 class="animate-in d1" style="margin-top:1rem;">
       Meet <span style="color: var(--color-accent);">Astra</span><br />Intelligence at Scale
     </h1>
-    <p class="animate-in d2" style="color:var(--color-gray);max-width:620px;margin:1.25rem auto 0;font-size:1.05rem;line-height:1.8;">
-      Four breakthrough AI products purpose-built for quantitative precision, content velocity,
-      conversational sales mastery, and automated advertising optimization — the Astra suite transforms how enterprises operate intelligently.
+    <p class="animate-in d2" style="color:var(--color-gray);max-width:680px;margin:1.25rem auto 0;font-size:1.05rem;line-height:1.8;">
+      Six breakthrough AI products purpose-built for quantitative precision, content velocity,
+      conversational sales mastery, automated advertising optimization, SEO backlink authority, and B2B lead outreach — the Astra suite transforms how enterprises operate intelligently.
     </p>
   </header>
 
@@ -399,7 +450,7 @@
   <main>
     <section class="section light-section">
       <div class="container">
-        <div style="gap:2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+        <div class="astra-products-grid">
 
           <!-- Astra Quant -->
           <article class="glass-panel product-card animate-in d1" id="astra-quant" style="display: flex; flex-direction: column;">
@@ -513,6 +564,62 @@
             </div>
           </article>
 
+          <!-- Astra Linkora -->
+          <article class="glass-panel product-card animate-in d5" id="astra-linkora" style="display: flex; flex-direction: column;">
+            <div class="product-card-visual linkora-visual" style="height: 200px; border-radius: var(--border-radius-md) var(--border-radius-md) 0 0; overflow: hidden; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.03); padding: 20px;">
+              <img src="astra_linkora_logo_trans.png" alt="Astra Linkora Logo" style="height: 120px; width: auto; object-fit: contain;">
+            </div>
+            <div class="product-card-body" style="padding: 30px; flex-grow: 1; display: flex; flex-direction: column;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+                <div>
+                  <div class="product-card-sub" style="font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-gray); font-weight: 600;">Astra Suite</div>
+                  <div class="product-card-title" style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-charcoal);">Astra Linkora</div>
+                </div>
+                <span class="tag" style="background: rgba(169,20,20,0.1); color: var(--color-primary-dark); border-color: rgba(169,20,20,0.2);">SEO &amp; Backlink AI</span>
+              </div>
+              <p class="product-card-desc" style="color: var(--color-gray); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1;">
+                AI-powered SEO &amp; backlink management platform. Verify domains, monitor live &amp; lost backlinks, analyze competitor link profiles, and automate outreach from a single dashboard.
+              </p>
+              <div class="product-feature-list" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 25px;">
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> DNS TXT &amp; Google Search Console verification</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Continuous live &amp; dropped backlink monitoring</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Competitor link profile &amp; authority analysis</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Anchor text, link type &amp; link health tracking</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Prospect pipeline with bulk status management</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Automated outreach queues &amp; follow-up sequences</div>
+              </div>
+              <a href="solutions.html#contact" class="btn btn-primary w-full" style="justify-content:center;">Request Astra Linkora Demo</a>
+            </div>
+          </article>
+
+          <!-- Astra Leads -->
+          <article class="glass-panel product-card animate-in d6" id="astra-leads" style="display: flex; flex-direction: column;">
+            <div class="product-card-visual leads-visual" style="height: 200px; border-radius: var(--border-radius-md) var(--border-radius-md) 0 0; overflow: hidden; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.03); padding: 20px;">
+              <img src="astra_leads_logo_trans.png" alt="Astra Leads Logo" style="height: 120px; width: auto; object-fit: contain;">
+            </div>
+            <div class="product-card-body" style="padding: 30px; flex-grow: 1; display: flex; flex-direction: column;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+                <div>
+                  <div class="product-card-sub" style="font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-gray); font-weight: 600;">Astra Suite</div>
+                  <div class="product-card-title" style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-charcoal);">Astra Leads</div>
+                </div>
+                <span class="tag" style="background: rgba(169,20,20,0.1); color: var(--color-primary-dark); border-color: rgba(169,20,20,0.2);">Lead Gen AI</span>
+              </div>
+              <p class="product-card-desc" style="color: var(--color-gray); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1;">
+                AI-powered B2B lead discovery, research, and multi-channel outreach platform. Score prospects automatically, draft across 5 channels, and run autopilot campaigns from one workspace.
+              </p>
+              <div class="product-feature-list" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 25px;">
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Automated B2B lead discovery &amp; enrichment</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Background AI research &amp; 0–100 lead scoring</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> 5-channel drafting (Email, WhatsApp, Call, DM, Form)</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Autopilot multi-step campaigns &amp; batch sends</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Unified tracker with WhatsApp &amp; call logging</div>
+                <div class="product-feature" style="font-size: 0.85rem; color: var(--color-gray); display: flex; gap: 8px;"><span style="color: var(--color-accent);">◆</span> Team owner assignments &amp; pipeline analytics</div>
+              </div>
+              <a href="solutions.html#contact" class="btn btn-primary w-full" style="justify-content:center;">Request Astra Leads Demo</a>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
@@ -533,17 +640,19 @@
                 <th>Astra Flow</th>
                 <th>Astra CRM</th>
                 <th>Astra Ads</th>
+                <th>Astra Linkora</th>
+                <th>Astra Leads</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td>Real-time AI Processing</td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td></tr>
-              <tr><td>Deep Learning Models</td><td><span class="c-check">✓ Advanced</span></td><td><span class="c-check">✓ GPT-based</span></td><td><span class="c-check">✓ Behavioral</span></td><td><span class="c-check">✓ Deep Learning</span></td></tr>
-              <tr><td>Automated Scheduling</td><td><span class="c-cross">—</span></td><td><span class="c-check">✓ Multi-channel</span></td><td><span class="c-check">✓ Follow-ups</span></td><td><span class="c-check">✓ Ads Budget Sync</span></td></tr>
-              <tr><td>Predictive Analytics</td><td><span class="c-check">✓ Primary</span></td><td><span class="c-check">✓ SEO/Perf</span></td><td><span class="c-check">✓ Churn/Revenue</span></td><td><span class="c-check">✓ Bid/ROI Optimization</span></td></tr>
-              <tr><td>API Integration</td><td><span class="c-check">✓ Full REST</span></td><td><span class="c-check">✓ Full REST</span></td><td><span class="c-check">✓ Full REST</span></td><td><span class="c-check">✓ Full REST</span></td></tr>
-              <tr><td>White-label Available</td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td></tr>
-              <tr><td>On-premise Deployment</td><td><span class="c-check">✓ Yes</span></td><td><span class="c-cross">Cloud only</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-cross">Cloud only</span></td></tr>
-              <tr><td>24/7 AI Availability</td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td></tr>
+              <tr><td>Real-time AI Processing</td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td></tr>
+              <tr><td>Deep Learning Models</td><td><span class="c-check">✓ Advanced</span></td><td><span class="c-check">✓ GPT-based</span></td><td><span class="c-check">✓ Behavioral</span></td><td><span class="c-check">✓ Deep Learning</span></td><td><span class="c-check">✓ SEO / NLP</span></td><td><span class="c-check">✓ Research &amp; Scoring</span></td></tr>
+              <tr><td>Automated Scheduling</td><td><span class="c-cross">—</span></td><td><span class="c-check">✓ Multi-channel</span></td><td><span class="c-check">✓ Follow-ups</span></td><td><span class="c-check">✓ Ads Budget Sync</span></td><td><span class="c-check">✓ Outreach Queues</span></td><td><span class="c-check">✓ 5-Channel Autopilot</span></td></tr>
+              <tr><td>Predictive Analytics</td><td><span class="c-check">✓ Primary</span></td><td><span class="c-check">✓ SEO/Perf</span></td><td><span class="c-check">✓ Churn/Revenue</span></td><td><span class="c-check">✓ Bid/ROI Optimization</span></td><td><span class="c-check">✓ Link &amp; Authority</span></td><td><span class="c-check">✓ 0–100 Lead Scoring</span></td></tr>
+              <tr><td>API Integration</td><td><span class="c-check">✓ Full REST</span></td><td><span class="c-check">✓ Full REST</span></td><td><span class="c-check">✓ Full REST</span></td><td><span class="c-check">✓ Full REST</span></td><td><span class="c-check">✓ GSC &amp; REST</span></td><td><span class="c-check">✓ CRM &amp; REST</span></td></tr>
+              <tr><td>White-label Available</td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td></tr>
+              <tr><td>On-premise Deployment</td><td><span class="c-check">✓ Yes</span></td><td><span class="c-cross">Cloud only</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-cross">Cloud only</span></td><td><span class="c-cross">Cloud only</span></td><td><span class="c-cross">Cloud only</span></td></tr>
+              <tr><td>24/7 AI Availability</td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td><td><span class="c-check">✓ Yes</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -567,7 +676,7 @@
               <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; color: var(--color-accent);"></i>
             </summary>
             <p style="margin-top: 16px; font-size: 0.95rem; color: var(--color-gray-dark); line-height: 1.7;">
-              Astra AI is a suite of four AI-powered business platforms developed by Sanna Innovations: Astra Flow (content automation), Astra Quant (algorithmic trading), Astra Ads (ad campaign management), and Astra CRM (customer relationship management).
+              Astra AI is a suite of six AI-powered business platforms developed by Sanna Innovations: Astra Quant (algorithmic trading), Astra Flow (content automation), Astra CRM (customer relationship management), Astra Ads (ad campaign management), Astra Linkora (SEO &amp; backlink management), and Astra Leads (B2B lead discovery, scoring &amp; 5-channel outreach).
             </p>
           </details>
 
@@ -598,6 +707,26 @@
             </summary>
             <p style="margin-top: 16px; font-size: 0.95rem; color: var(--color-gray-dark); line-height: 1.7;">
               Astra Quant uses RandomForest + Reinforcement Learning algorithms with dynamic stop-loss mechanisms and runs on dedicated VPS infrastructure for 24/7 institutional-grade security.
+            </p>
+          </details>
+
+          <details class="faq-item animate-in" style="background: var(--glass-bg-light); border: 1px solid var(--glass-border-light); border-radius: var(--border-radius-sm); margin-bottom: 16px; padding: 20px 24px;">
+            <summary style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--color-charcoal); cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+              What does Astra Linkora do?
+              <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; color: var(--color-accent);"></i>
+            </summary>
+            <p style="margin-top: 16px; font-size: 0.95rem; color: var(--color-gray-dark); line-height: 1.7;">
+              Astra Linkora is an AI-powered SEO and backlink management platform that verifies domains via DNS TXT or Google Search Console, monitors live and dropped backlinks, analyzes competitor link profiles, and automates outreach campaigns.
+            </p>
+          </details>
+
+          <details class="faq-item animate-in" style="background: var(--glass-bg-light); border: 1px solid var(--glass-border-light); border-radius: var(--border-radius-sm); margin-bottom: 16px; padding: 20px 24px;">
+            <summary style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--color-charcoal); cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+              How does Astra Leads automate B2B outreach?
+              <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; color: var(--color-accent);"></i>
+            </summary>
+            <p style="margin-top: 16px; font-size: 0.95rem; color: var(--color-gray-dark); line-height: 1.7;">
+              Astra Leads discovers B2B prospects, runs automated background research with 0–100 AI lead scoring, drafts personalized messages across 5 channels (Email, WhatsApp, Phone Calls, LinkedIn/Social DMs, and Contact Forms), and executes autopilot campaigns from a unified workspace.
             </p>
           </details>
         </div>
@@ -674,7 +803,7 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/cms-data.js"></script>
+  <script src="js/cms-data.js?v=20261231-2"></script>
   <script src="js/seo-injector.js"></script>
   <script src="js/global.js?v=20261219-1"></script>
   <script src="js/canvas-animations.js"></script>

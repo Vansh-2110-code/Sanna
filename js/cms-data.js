@@ -83,7 +83,7 @@
       },
       'astra.html': {
         title: 'Astra AI Suite | Sanna Innovations',
-        description: 'Purpose-built AI platforms — Astra Quant, Astra CRM, Astra Flow & Astra Ads — for intelligent trading, sales automation and advertising.',
+        description: 'Purpose-built AI platforms — Astra Quant, Astra Flow, Astra CRM, Astra Ads, Astra Linkora & Astra Leads — for trading, content, sales, ads, SEO backlinks, and B2B outreach.',
       },
       'hipapa.html': {
         title: 'Hi Papa Cloud | Sanna Innovations',
@@ -373,6 +373,8 @@
           'astra_flow_logo_trans.png',
           'astra_ads_logo_trans.png',
           'astra_quant_logo_trans.png',
+          'astra_linkora_logo_trans.png',
+          'astra_leads_logo_trans.png',
           'sanna_logo_golden_New.png'
         ],
         logoTitles: {
@@ -382,6 +384,8 @@
           'astra_flow_logo_trans.png': 'Astra Flow Product Logo',
           'astra_ads_logo_trans.png': 'Astra Ads Product Logo',
           'astra_quant_logo_trans.png': 'Astra Quant Product Logo',
+          'astra_linkora_logo_trans.png': 'Astra Linkora Product Logo',
+          'astra_leads_logo_trans.png': 'Astra Leads Product Logo',
           'sanna_logo_golden_New.png': 'Sanna Innovations Anniversary Crest'
         },
         featured: true,
@@ -598,7 +602,7 @@
     return LEGACY_FAKE_CLIENTS.includes(item.name) || LEGACY_FAKE_CLIENTS.includes(item.company) || LEGACY_FAKE_CLIENTS.includes(item.client);
   }
 
-  const CMS_CACHE_VERSION = '2026-12-31';
+  const CMS_CACHE_VERSION = '2026-12-31-b';
 
   /* ============================================================
      INIT — Seed default data if localStorage is empty

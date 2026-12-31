@@ -10,7 +10,7 @@
     },
     "astra.html": {
       "title": "Astra AI Suite | Sanna Innovations",
-      "description": "Purpose-built AI platforms — Astra Quant, Astra CRM, Astra Flow & Astra Ads — for intelligent trading, sales automation and advertising."
+      "description": "Purpose-built AI platforms — Astra Quant, Astra Flow, Astra CRM, Astra Ads, Astra Linkora & Astra Leads — for trading, content, sales, ads, SEO backlinks, and B2B outreach."
     },
     "hipapa.html": {
       "title": "Hi Papa Cloud | Sanna Innovations",
@@ -321,6 +321,8 @@
         "astra_flow_logo_trans.png",
         "astra_ads_logo_trans.png",
         "astra_quant_logo_trans.png",
+        "astra_linkora_logo_trans.png",
+        "astra_leads_logo_trans.png",
         "sanna_logo_golden_New.png"
       ],
       "logoTitles": {
@@ -330,10 +332,12 @@
         "astra_flow_logo_trans.png": "Astra Flow Product Logo",
         "astra_ads_logo_trans.png": "Astra Ads Product Logo",
         "astra_quant_logo_trans.png": "Astra Quant Product Logo",
+        "astra_linkora_logo_trans.png": "Astra Linkora Product Logo",
+        "astra_leads_logo_trans.png": "Astra Leads Product Logo",
         "sanna_logo_golden_New.png": "Sanna Innovations Anniversary Crest"
       },
       "featured": true,
-      "createdAt": "2026-12-31T07:23:18.042Z"
+      "createdAt": "2026-12-31T07:59:39.786Z"
     },
     {
       "id": "website-seed-1",
@@ -354,7 +358,7 @@
         "Node.js"
       ],
       "featured": true,
-      "createdAt": "2026-12-31T07:23:18.070Z"
+      "createdAt": "2026-12-31T07:59:39.800Z"
     },
     {
       "id": "website-seed-2",
@@ -374,7 +378,7 @@
         "Cloud Hosting"
       ],
       "featured": true,
-      "createdAt": "2026-12-31T07:23:18.070Z"
+      "createdAt": "2026-12-31T07:59:39.800Z"
     },
     {
       "id": "website-seed-3",
@@ -559,7 +563,7 @@
       "fileName": "Sanna Corporate Profile 2026.pdf",
       "fileSize": "3.5 MB · 18 Pages",
       "featured": true,
-      "createdAt": "2026-12-31T07:23:18.070Z"
+      "createdAt": "2026-12-31T07:59:39.800Z"
     },
     {
       "id": "brochure-seed-2",
@@ -576,7 +580,7 @@
       "fileName": "Sanna Innovations Company Brochure.pdf",
       "fileSize": "3.2 MB · 4 Pages",
       "featured": true,
-      "createdAt": "2026-12-31T07:23:18.070Z"
+      "createdAt": "2026-12-31T07:59:39.800Z"
     }
   ],
   "pricing": {
