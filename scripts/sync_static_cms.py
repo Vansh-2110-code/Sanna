@@ -80,7 +80,8 @@ def replace_between(text: str, marker: str, replacement: str) -> str:
 def fmt_date(iso_str: str, fmt: str = "%-d %b %Y") -> str:
     try:
         dt = datetime.fromisoformat(iso_str.replace("Z", "+00:00"))
-        return dt.strftime(fmt)
+        safe_fmt = fmt.replace("%-d", str(dt.day))
+        return dt.strftime(safe_fmt)
     except Exception:
         return ""
 
@@ -149,9 +150,9 @@ def render_blog_preview(blogs: list[dict]) -> str:
             f'<a href="blog/{quote(slug)}.html" class="blog-preview-card animate-in in-view" data-blog-slug="{esc(slug)}">\n'
             f'          <div class="bp-cover">\n'
             f'            {cover_html}\n'
-            f'            {cat_html}\n'
             f'          </div>\n'
             f'          <div class="bp-body">\n'
+            f'            {cat_html}\n'
             f'            <div class="bp-date"><i class="fa-regular fa-calendar" style="color:var(--color-accent);margin-right:5px;"></i>{esc(date_txt)}</div>\n'
             f'            <h3 class="bp-title">{esc(p.get("title", ""))}</h3>\n'
             f'            <p class="bp-excerpt">{esc(excerpt)}...</p>\n'
@@ -360,8 +361,9 @@ def render_blog_index(blogs: list[dict]) -> tuple[str, str]:
         author_html = f'<span><i class="fa-regular fa-user"></i> {esc(author)}</span>' if author else ""
         cards.append(
             f'<article class="blog-card animate-in in-view" data-blog-slug="{esc(slug)}" data-category="{esc(cat)}">\n'
-            f'  <div class="blog-cover">{cover_html}{cat_badge}</div>\n'
+            f'  <div class="blog-cover">{cover_html}</div>\n'
             f'  <div class="blog-body">\n'
+            f'    {cat_badge}\n'
             f'    <div class="blog-meta"><span><i class="fa-regular fa-calendar"></i> {esc(date_txt)}</span>{author_html}</div>\n'
             f'    <h2 class="blog-card-title">{esc(title)}</h2>\n'
             f'    <p class="blog-card-excerpt">{esc(p.get("excerpt", ""))}</p>\n'
@@ -496,7 +498,7 @@ def build_static_blog_page(post: dict) -> str:
     .post-cover {{
       max-width: 800px; margin: 30px auto 0; padding: 0 4%;
     }}
-    .post-cover img {{ width: 100%; max-height: 380px; object-fit: contain; border-radius: var(--border-radius-md); background: #fff; border: 1px solid var(--color-border-light); padding: 24px; }}
+    .post-cover img {{ display: block; width: auto; max-width: 100%; max-height: 680px; margin: 0 auto; object-fit: contain; border-radius: var(--border-radius-md); background: #061539; box-shadow: 0 20px 48px rgba(6, 21, 57, 0.18); }}
     .post-cover-placeholder {{
       width: 100%; height: 320px;
       background: linear-gradient(135deg, var(--color-primary-dark) 0%, rgba(228,37,37,0.2) 100%);
@@ -632,7 +634,7 @@ def build_static_blog_page(post: dict) -> str:
     </div>
   </footer>
 
-  <script src="/js/cms-data.js"></script>
+  <script src="/js/cms-data.js?v=20261231-1"></script>
   <script src="/js/global.js?v=20261219-1"></script>
 </body>
 </html>
@@ -719,14 +721,19 @@ def main() -> None:
     blog_html = replace_between(blog_html, "BLOG_LIST", blog_cards)
     blog_path.write_text(blog_html, "utf-8")
 
-    # 5. Static /blog/<slug>.html pages
+    # 5. Static /blog/<slug>.html pages (remove stale old blog files)
     blog_dir = ROOT / "blog"
     blog_dir.mkdir(exist_ok=True)
+    active_files = set()
     for post in seed["blogs"]:
         if post.get("published", True) is False:
             continue
         out_file = blog_dir / f"{post['slug']}.html"
         out_file.write_text(build_static_blog_page(post), "utf-8")
+        active_files.add(out_file.name)
+    for stale in blog_dir.glob("*.html"):
+        if stale.name not in active_files:
+            stale.unlink()
 
     # 6. sitemap.xml
     update_sitemap(seed["blogs"])

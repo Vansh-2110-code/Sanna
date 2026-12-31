@@ -101,12 +101,17 @@
     }
     .blog-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(var(--color-primary-dark-rgb), 0.12); border-color: var(--color-accent); }
     .blog-cover {
-      height: 200px;
-      background: linear-gradient(135deg, var(--color-primary-dark) 0%, #2d3748 100%);
+      aspect-ratio: 4 / 5;
+      height: auto;
+      max-height: 440px;
+      background: linear-gradient(135deg, #061539 0%, #0d2b6b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       position: relative;
       overflow: hidden;
     }
-    .blog-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .blog-cover img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .blog-cover-placeholder {
       width: 100%; height: 100%;
       display: flex; align-items: center; justify-content: center;
@@ -114,10 +119,12 @@
       background: linear-gradient(135deg, var(--color-primary-dark) 0%, rgba(var(--color-accent-rgb, 228,37,37), 0.3) 100%);
     }
     .blog-cat-badge {
-      position: absolute; top: 16px; left: 16px;
+      display: inline-block;
+      align-self: flex-start;
       background: var(--color-accent); color: var(--color-white);
       padding: 4px 12px; border-radius: 50px;
       font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 10px;
     }
     .blog-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
     .blog-meta { display: flex; align-items: center; gap: 16px; font-size: 0.78rem; color: var(--color-gray); margin-bottom: 12px; }
@@ -191,58 +198,87 @@
       <h1>The Sanna Innovation Blog</h1>
       <p>Expert insights, AI research, digital strategy, and technology deep-dives from our team of innovators.</p>
       <div class="filter-bar" id="filter-bar"><!-- BLOG_FILTERS:START --><button class="filter-btn active" data-cat="all">All Posts</button>
-        <button class="filter-btn" data-cat="Artificial Intelligence">Artificial Intelligence</button>
-        <button class="filter-btn" data-cat="Technology">Technology</button>
-        <button class="filter-btn" data-cat="Digital Marketing">Digital Marketing</button><!-- BLOG_FILTERS:END --></div>
+        <button class="filter-btn" data-cat="Software Development">Software Development</button>
+        <button class="filter-btn" data-cat="IT &amp; SaaS">IT &amp; SaaS</button>
+        <button class="filter-btn" data-cat="Fitness &amp; Wellness">Fitness &amp; Wellness</button>
+        <button class="filter-btn" data-cat="Hospitality">Hospitality</button>
+        <button class="filter-btn" data-cat="Education">Education</button>
+        <button class="filter-btn" data-cat="Manufacturing">Manufacturing</button>
+        <button class="filter-btn" data-cat="Professional Services">Professional Services</button><!-- BLOG_FILTERS:END --></div>
     </div>
   </section>
 
   <!-- Blog Listing -->
   <section class="section light-section">
     <div class="container">
-      <div class="blog-grid" id="blog-grid"><!-- BLOG_LIST:START --><article class="blog-card animate-in in-view" data-blog-slug="what-is-ai-powered-social-media-automation" data-category="Artificial Intelligence">
-  <div class="blog-cover"><img src="astra_flow_logo_trans.png" alt="What is AI-Powered Social Media Automation?" loading="lazy"><span class="blog-cat-badge">Artificial Intelligence</span></div>
+      <div class="blog-grid" id="blog-grid"><!-- BLOG_LIST:START --><article class="blog-card animate-in in-view" data-blog-slug="software-development-cost-in-india-2027" data-category="Software Development">
+  <div class="blog-cover"><img src="images/blog/software-development-cost-in-india-2027.jpg" alt="Software Development Cost in India (2027): Comprehensive Guide" loading="lazy"></div>
   <div class="blog-body">
-    <div class="blog-meta"><span><i class="fa-regular fa-calendar"></i> 15 Jul 2026</span><span><i class="fa-regular fa-user"></i> Astra AI Team</span></div>
-    <h2 class="blog-card-title">What is AI-Powered Social Media Automation?</h2>
-    <p class="blog-card-excerpt">AI-powered social media automation uses machine learning and natural language algorithms to generate multi-format posts, optimize posting times across platforms, analyze audience engagement, and trigger automated lead capture without manual intervention.</p>
-    <a href="blog/what-is-ai-powered-social-media-automation.html" class="blog-card-link">Read Article <i class="fa-solid fa-arrow-right"></i></a>
+    <span class="blog-cat-badge">Software Development</span>
+    <div class="blog-meta"><span><i class="fa-regular fa-calendar"></i> 30 Dec 2026</span><span><i class="fa-regular fa-user"></i> Sanna Innovations Engineering Team</span></div>
+    <h2 class="blog-card-title">Software Development Cost in India (2027): Comprehensive Guide</h2>
+    <p class="blog-card-excerpt">Discover estimated software development costs in India for 2027, key pricing factors, developer hourly rates, engagement models, and practical budgeting tips for startups and growing businesses.</p>
+    <a href="blog/software-development-cost-in-india-2027.html" class="blog-card-link">Read Article <i class="fa-solid fa-arrow-right"></i></a>
   </div>
 </article>
-      <article class="blog-card animate-in in-view" data-blog-slug="how-does-algorithmic-trading-work" data-category="Technology">
-  <div class="blog-cover"><img src="astra_quant_logo_trans.png" alt="How Does Algorithmic Trading Work? A Beginner&#x27;s Guide" loading="lazy"><span class="blog-cat-badge">Technology</span></div>
+      <article class="blog-card animate-in in-view" data-blog-slug="it-and-saas-digital-growth-and-ai-guide" data-category="IT &amp; SaaS">
+  <div class="blog-cover"><img src="images/blog/it-saas-digital-growth.jpg" alt="How IT &amp; SaaS Companies Can Build, Launch, and Scale with Digital Growth &amp; AI" loading="lazy"></div>
   <div class="blog-body">
-    <div class="blog-meta"><span><i class="fa-regular fa-calendar"></i> 20 Jul 2026</span><span><i class="fa-regular fa-user"></i> Quantitative Engineering Group</span></div>
-    <h2 class="blog-card-title">How Does Algorithmic Trading Work? A Beginner&#x27;s Guide</h2>
-    <p class="blog-card-excerpt">Algorithmic trading utilizes quantitative mathematical models, historical backtesting, and automated execution engines to execute financial orders at high speeds. Platforms like Astra Quant integrate RandomForest and reinforcement learning.</p>
-    <a href="blog/how-does-algorithmic-trading-work.html" class="blog-card-link">Read Article <i class="fa-solid fa-arrow-right"></i></a>
+    <span class="blog-cat-badge">IT &amp; SaaS</span>
+    <div class="blog-meta"><span><i class="fa-regular fa-calendar"></i> 23 Dec 2026</span><span><i class="fa-regular fa-user"></i> Sanna Innovations Engineering Team</span></div>
+    <h2 class="blog-card-title">How IT &amp; SaaS Companies Can Build, Launch, and Scale with Digital Growth &amp; AI</h2>
+    <p class="blog-card-excerpt">From conversion-ready product websites and custom SaaS development to AI automation, SEO, and managed cloud hosting — how technology companies accelerate product launches and recurring growth.</p>
+    <a href="blog/it-and-saas-digital-growth-and-ai-guide.html" class="blog-card-link">Read Article <i class="fa-solid fa-arrow-right"></i></a>
   </div>
 </article>
-      <article class="blog-card animate-in in-view" data-blog-slug="astra-flow-vs-buffer-vs-hootsuite" data-category="Artificial Intelligence">
-  <div class="blog-cover"><img src="sanna_logo_new_trans.png" alt="Astra Flow vs Buffer vs Hootsuite: Which AI Content Tool is Best in 2026?" loading="lazy"><span class="blog-cat-badge">Artificial Intelligence</span></div>
+      <article class="blog-card animate-in in-view" data-blog-slug="digital-growth-guide-for-fitness-and-wellness-brands" data-category="Fitness &amp; Wellness">
+  <div class="blog-cover"><img src="images/blog/fitness-wellness-growth.jpg" alt="How Fitness &amp; Wellness Brands Attract More Members and Scale Digitally" loading="lazy"></div>
   <div class="blog-body">
-    <div class="blog-meta"><span><i class="fa-regular fa-calendar"></i> 25 Jul 2026</span><span><i class="fa-regular fa-user"></i> Sanna Tech Analysts</span></div>
-    <h2 class="blog-card-title">Astra Flow vs Buffer vs Hootsuite: Which AI Content Tool is Best in 2026?</h2>
-    <p class="blog-card-excerpt">Astra Flow distinguishes itself from legacy tools like Buffer and Hootsuite by combining AI content creation, automated image generation, cross-channel smart scheduling, and direct CRM lead integration into a single platform.</p>
-    <a href="blog/astra-flow-vs-buffer-vs-hootsuite.html" class="blog-card-link">Read Article <i class="fa-solid fa-arrow-right"></i></a>
+    <span class="blog-cat-badge">Fitness &amp; Wellness</span>
+    <div class="blog-meta"><span><i class="fa-regular fa-calendar"></i> 22 Dec 2026</span><span><i class="fa-regular fa-user"></i> Sanna Digital Growth Team</span></div>
+    <h2 class="blog-card-title">How Fitness &amp; Wellness Brands Attract More Members and Scale Digitally</h2>
+    <p class="blog-card-excerpt">How gyms, studios, and wellness brands combine mobile-first booking apps, local SEO, automated member CRM, and high-impact workout content to convert local discovery into loyal communities.</p>
+    <a href="blog/digital-growth-guide-for-fitness-and-wellness-brands.html" class="blog-card-link">Read Article <i class="fa-solid fa-arrow-right"></i></a>
   </div>
 </article>
-      <article class="blog-card animate-in in-view" data-blog-slug="what-is-an-ai-powered-crm" data-category="Digital Marketing">
-  <div class="blog-cover"><img src="astra_crm_logo_trans.png" alt="What is an AI-Powered CRM? Benefits and Features Explained" loading="lazy"><span class="blog-cat-badge">Digital Marketing</span></div>
+      <article class="blog-card animate-in in-view" data-blog-slug="digital-marketing-and-booking-growth-for-restaurants-and-hospitality" data-category="Hospitality">
+  <div class="blog-cover"><img src="images/blog/restaurants-hospitality-growth.jpg" alt="How Restaurants &amp; Hospitality Brands Boost Direct Bookings and Guest Loyalty" loading="lazy"></div>
   <div class="blog-body">
-    <div class="blog-meta"><span><i class="fa-regular fa-calendar"></i> 28 Jul 2026</span><span><i class="fa-regular fa-user"></i> Enterprise CRM Specialists</span></div>
-    <h2 class="blog-card-title">What is an AI-Powered CRM? Benefits and Features Explained</h2>
-    <p class="blog-card-excerpt">An AI-powered CRM automatically logs customer interactions, predicts lead conversion probabilities using machine learning, automates email follow-ups, and prioritizes deal pipelines so sales teams focus strictly on high-intent prospects.</p>
-    <a href="blog/what-is-an-ai-powered-crm.html" class="blog-card-link">Read Article <i class="fa-solid fa-arrow-right"></i></a>
+    <span class="blog-cat-badge">Hospitality</span>
+    <div class="blog-meta"><span><i class="fa-regular fa-calendar"></i> 21 Dec 2026</span><span><i class="fa-regular fa-user"></i> Sanna Digital Growth Team</span></div>
+    <h2 class="blog-card-title">How Restaurants &amp; Hospitality Brands Boost Direct Bookings and Guest Loyalty</h2>
+    <p class="blog-card-excerpt">Bring more guests, increase direct room and table bookings, and reduce aggregator dependence with conversion-focused hospitality websites, local SEO, visual storytelling, and guest CRM.</p>
+    <a href="blog/digital-marketing-and-booking-growth-for-restaurants-and-hospitality.html" class="blog-card-link">Read Article <i class="fa-solid fa-arrow-right"></i></a>
   </div>
 </article>
-      <article class="blog-card animate-in in-view" data-blog-slug="how-sanna-innovations-built-astra-ai-ecosystem" data-category="Technology">
-  <div class="blog-cover"><img src="sanna_ecosystem.png" alt="How Sanna Innovations Built the Astra AI Ecosystem" loading="lazy"><span class="blog-cat-badge">Technology</span></div>
+      <article class="blog-card animate-in in-view" data-blog-slug="how-education-and-coaching-brands-scale-student-enrolments" data-category="Education">
+  <div class="blog-cover"><img src="images/blog/education-coaching-growth.jpg" alt="How Education &amp; Coaching Businesses Attract Students and Scale Globally" loading="lazy"></div>
   <div class="blog-body">
-    <div class="blog-meta"><span><i class="fa-regular fa-calendar"></i> 1 Aug 2026</span><span><i class="fa-regular fa-user"></i> Sanna Innovations Executive Office</span></div>
-    <h2 class="blog-card-title">How Sanna Innovations Built the Astra AI Ecosystem</h2>
-    <p class="blog-card-excerpt">Sanna Innovations, a Bangalore-based technology company founded in 2015, engineered the Astra AI ecosystem to unify quantitative trading (Astra Quant), content automation (Astra Flow), ad campaign optimization (Astra Ads), and smart CRM management.</p>
-    <a href="blog/how-sanna-innovations-built-astra-ai-ecosystem.html" class="blog-card-link">Read Article <i class="fa-solid fa-arrow-right"></i></a>
+    <span class="blog-cat-badge">Education</span>
+    <div class="blog-meta"><span><i class="fa-regular fa-calendar"></i> 20 Dec 2026</span><span><i class="fa-regular fa-user"></i> Sanna EdTech &amp; Growth Team</span></div>
+    <h2 class="blog-card-title">How Education &amp; Coaching Businesses Attract Students and Scale Globally</h2>
+    <p class="blog-card-excerpt">From scalable LMS platforms and student enrolment CRMs to local discovery, course mobile apps, and AI-assisted learning — a practical blueprint for schools, institutes, and coaching brands.</p>
+    <a href="blog/how-education-and-coaching-brands-scale-student-enrolments.html" class="blog-card-link">Read Article <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+</article>
+      <article class="blog-card animate-in in-view" data-blog-slug="manufacturing-and-industrial-digital-transformation-guide" data-category="Manufacturing">
+  <div class="blog-cover"><img src="images/blog/manufacturing-industrial-growth.jpg" alt="Digital Transformation for Manufacturing &amp; Industrial Brands: B2B Leads, Portals &amp; ERP" loading="lazy"></div>
+  <div class="blog-body">
+    <span class="blog-cat-badge">Manufacturing</span>
+    <div class="blog-meta"><span><i class="fa-regular fa-calendar"></i> 19 Dec 2026</span><span><i class="fa-regular fa-user"></i> Sanna Enterprise Solutions Team</span></div>
+    <h2 class="blog-card-title">Digital Transformation for Manufacturing &amp; Industrial Brands: B2B Leads, Portals &amp; ERP</h2>
+    <p class="blog-card-excerpt">How industrial companies combine high-ranking B2B websites, product catalogues, dealer CRM portals, plant photography, and ERPNext/custom ERP systems to win buyers and unify operations.</p>
+    <a href="blog/manufacturing-and-industrial-digital-transformation-guide.html" class="blog-card-link">Read Article <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+</article>
+      <article class="blog-card animate-in in-view" data-blog-slug="how-professional-services-firms-build-authority-and-win-high-value-clients" data-category="Professional Services">
+  <div class="blog-cover"><img src="images/blog/professional-services-growth.jpg" alt="How Professional Services Firms Build Digital Authority and Attract High-Value Clients" loading="lazy"></div>
+  <div class="blog-body">
+    <span class="blog-cat-badge">Professional Services</span>
+    <div class="blog-meta"><span><i class="fa-regular fa-calendar"></i> 18 Dec 2026</span><span><i class="fa-regular fa-user"></i> Sanna Digital Strategy Team</span></div>
+    <h2 class="blog-card-title">How Professional Services Firms Build Digital Authority and Attract High-Value Clients</h2>
+    <p class="blog-card-excerpt">How legal, consulting, advisory, and B2B service firms combine credible websites, corporate branding, CRM pipelines, thought leadership, and secure cloud hosting to win enterprise retainers.</p>
+    <a href="blog/how-professional-services-firms-build-authority-and-win-high-value-clients.html" class="blog-card-link">Read Article <i class="fa-solid fa-arrow-right"></i></a>
   </div>
 </article><!-- BLOG_LIST:END --></div>
     </div>
@@ -309,7 +345,7 @@
     </div>
   </footer>
 
-  <script src="js/cms-data.js"></script>
+  <script src="js/cms-data.js?v=20261231-1"></script>
   <script src="js/seo-injector.js"></script>
   <script src="js/global.js?v=20261219-1"></script>
   <script>
@@ -344,9 +380,9 @@
         <article class="blog-card animate-in in-view" data-blog-slug="${p.slug}" data-category="${p.category || ''}">
           <div class="blog-cover">
             ${p.coverImage ? `<img src="${p.coverImage}" alt="${p.title}" loading="lazy">` : `<div class="blog-cover-placeholder">${icons[p.category] || '📝'}</div>`}
-            ${p.category ? `<span class="blog-cat-badge">${p.category}</span>` : ''}
           </div>
           <div class="blog-body">
+            ${p.category ? `<span class="blog-cat-badge">${p.category}</span>` : ''}
             <div class="blog-meta">
               <span><i class="fa-regular fa-calendar"></i> ${new Date(p.createdAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</span>
               ${p.author ? `<span><i class="fa-regular fa-user"></i> ${p.author}</span>` : ''}
